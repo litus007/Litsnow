@@ -43,7 +43,7 @@ jobs:
           LINUX_ARM64_HOST: ${{ inputs.linux_arm64_host }}
         run: |
           case "$LINUX_ARM64_HOST" in native|x64) ;; *) exit 1 ;; esac
-          version=$(python3 opennow-qt/packaging/nightly_release.py version \
+          version=$(python3 litsnow-qt/packaging/nightly_release.py version \
             --run "$GITHUB_RUN_NUMBER" --attempt "$GITHUB_RUN_ATTEMPT" \
             --channel "$BUILD_CHANNEL")
           echo "version=$version" >> "$GITHUB_OUTPUT"
@@ -127,12 +127,12 @@ jobs:
     env:
       CARGO_TERM_COLOR: always
       SDL_VERSION: release-3.2.20
-      OPENNOW_BUILD_VERSION: ${{ needs.metadata.outputs.version }}
-      OPENNOW_UPDATE_PUBLIC_KEY: ${{ inputs.update_public_key }}
+      LITSNOW_BUILD_VERSION: ${{ needs.metadata.outputs.version }}
+      LITSNOW_UPDATE_PUBLIC_KEY: ${{ inputs.update_public_key }}
       MACOSX_DEPLOYMENT_TARGET: ${{ startsWith(matrix.label, 'macos-') && '13.0' || '' }}
-      OPENNOW_MACOS_ARCH: ${{ matrix.macos-arch }}
-      OPENNOW_MACOS_HOST_ARCH: ${{ startsWith(matrix.label, 'macos-') && 'arm64' || '' }}
-      OPENNOW_PACKAGE_ARCH: ${{ matrix.package-arch }}
+      LITSNOW_MACOS_ARCH: ${{ matrix.macos-arch }}
+      LITSNOW_MACOS_HOST_ARCH: ${{ startsWith(matrix.label, 'macos-') && 'arm64' || '' }}
+      LITSNOW_PACKAGE_ARCH: ${{ matrix.package-arch }}
 
     steps:
       - name: Checkout
@@ -163,12 +163,12 @@ jobs:
       - name: Test Windows release package contract
         if: runner.os == 'Windows'
         shell: pwsh
-        run: opennow-qt/tests/test_windows_release.ps1
+        run: litsnow-qt/tests/test_windows_release.ps1
 
       - name: Test Windows update helper dependency policy
         if: matrix.label == 'windows-x64'
         shell: pwsh
-        run: opennow-qt/tests/test_windows_helper_dependencies.ps1
+        run: litsnow-qt/tests/test_windows_helper_dependencies.ps1
 
       - name: Add package Rust target
         if: matrix.rust-target != ''
@@ -257,7 +257,7 @@ jobs:
       - name: Remember Windows host Qt path
         if: matrix.label == 'windows-arm64'
         shell: bash
-        run: echo "OPENNOW_QT_HOST_PATH=$QT_ROOT_DIR" >> "$GITHUB_ENV"
+        run: echo "LITSNOW_QT_HOST_PATH=$QT_ROOT_DIR" >> "$GITHUB_ENV"
 
       - name: Install Qt
         uses: jurplel/install-qt-action@v4
@@ -282,12 +282,12 @@ jobs:
           shared-key: ${{ runner.os == 'macOS' && format('qt-ci-{0}', matrix.label) || format('qt-ci-{0}-{1}', matrix.os, matrix.label) }}
           save-if: ${{ github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/main' }}
           workspaces: |
-            native/opennow-core -> target
-            native/opennow-streamer -> target
-            native/opennow-core -> ../../build/opennow-qt-release/rust-target
-            native/opennow-core -> ../../build/opennow-qt-release/update-helper-rust-target
-            native/opennow-streamer -> ../../build/opennow-qt-release/peer-probe-rust-target
-            native/opennow-streamer -> ../../build/opennow-qt-release/streamer-rust-target
+            native/litsnow-core -> target
+            native/litsnow-streamer -> target
+            native/litsnow-core -> ../../build/litsnow-qt-release/rust-target
+            native/litsnow-core -> ../../build/litsnow-qt-release/update-helper-rust-target
+            native/litsnow-streamer -> ../../build/litsnow-qt-release/peer-probe-rust-target
+            native/litsnow-streamer -> ../../build/litsnow-qt-release/streamer-rust-target
 
       - name: Cache Qt C++ compilation
         uses: hendrikmuhs/ccache-action@5ebbd400eff9e74630f759d94ddd7b6c26299639
@@ -316,49 +316,49 @@ jobs:
       - name: Windows decoder regression tests
         if: matrix.label == 'windows-x64'
         shell: bash
-        run: cargo test --locked --manifest-path native/opennow-streamer/Cargo.toml -p opennow-streamer-platform-windows --lib
+        run: cargo test --locked --manifest-path native/litsnow-streamer/Cargo.toml -p litsnow-streamer-platform-windows --lib
 
       - name: Configure Qt release
         if: runner.os != 'macOS'
         shell: bash
         run: |
-          OPENNOW_CMAKE_ARGS=()
+          LITSNOW_CMAKE_ARGS=()
           if [[ "$RUNNER_OS" == Windows ]]; then
             cd /o
-            OPENNOW_CMAKE_ARGS+=(-G "Ninja Multi-Config" -DCMAKE_C_COMPILER=cl -DCMAKE_CXX_COMPILER=cl)
+            LITSNOW_CMAKE_ARGS+=(-G "Ninja Multi-Config" -DCMAKE_C_COMPILER=cl -DCMAKE_CXX_COMPILER=cl)
             if [[ "${{ matrix.cmake-arch }}" == ARM64 ]]; then
-              OPENNOW_CMAKE_ARGS+=(-DCMAKE_SYSTEM_NAME=Windows -DCMAKE_SYSTEM_PROCESSOR=ARM64)
+              LITSNOW_CMAKE_ARGS+=(-DCMAKE_SYSTEM_NAME=Windows -DCMAKE_SYSTEM_PROCESSOR=ARM64)
             fi
           fi
           if [[ -n "${{ matrix.rust-target }}" ]]; then
-            OPENNOW_CMAKE_ARGS+=("-DOPENNOW_RUST_TARGET=${{ matrix.rust-target }}")
+            LITSNOW_CMAKE_ARGS+=("-DLITSNOW_RUST_TARGET=${{ matrix.rust-target }}")
           fi
-          if [[ -n "${OPENNOW_QT_HOST_PATH:-}" ]]; then
-            OPENNOW_CMAKE_ARGS+=("-DQT_HOST_PATH=${OPENNOW_QT_HOST_PATH}")
+          if [[ -n "${LITSNOW_QT_HOST_PATH:-}" ]]; then
+            LITSNOW_CMAKE_ARGS+=("-DQT_HOST_PATH=${LITSNOW_QT_HOST_PATH}")
           fi
           if [[ "$RUNNER_OS" == Linux ]]; then
-            OPENNOW_CMAKE_ARGS+=(-DCMAKE_INSTALL_LIBDIR=lib)
+            LITSNOW_CMAKE_ARGS+=(-DCMAKE_INSTALL_LIBDIR=lib)
           fi
-          cmake -S opennow-qt -B build/opennow-qt-release \
+          cmake -S litsnow-qt -B build/litsnow-qt-release \
             -DCMAKE_BUILD_TYPE=Release \
             -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache \
-            -DOPENNOW_BUILD_VERSION="$OPENNOW_BUILD_VERSION" \
-            -DOPENNOW_UPDATE_ED25519_PUBLIC_KEY="$OPENNOW_UPDATE_PUBLIC_KEY" \
+            -DLITSNOW_BUILD_VERSION="$LITSNOW_BUILD_VERSION" \
+            -DLITSNOW_UPDATE_ED25519_PUBLIC_KEY="$LITSNOW_UPDATE_PUBLIC_KEY" \
             -DCMAKE_PREFIX_PATH="$RUNNER_TEMP/SDL-install" \
-            "${OPENNOW_CMAKE_ARGS[@]}"
+            "${LITSNOW_CMAKE_ARGS[@]}"
 
       - name: Build Qt release
         if: runner.os != 'macOS'
         shell: bash
         run: |
           if [[ "$RUNNER_OS" == Windows ]]; then cd /o; fi
-          cmake --build build/opennow-qt-release --config Release --parallel "${{ matrix.build-parallel }}"
+          cmake --build build/litsnow-qt-release --config Release --parallel "${{ matrix.build-parallel }}"
 
       - name: Test Qt shell
         id: qt-tests
         if: runner.os == 'Linux'
         shell: bash
-        run: ctest --test-dir build/opennow-qt-release -C Release --output-on-failure --parallel ${{ matrix.build-parallel }} --no-tests=error -LE interactive-desktop
+        run: ctest --test-dir build/litsnow-qt-release -C Release --output-on-failure --parallel ${{ matrix.build-parallel }} --no-tests=error -LE interactive-desktop
 
       - name: Create unsigned package
         if: runner.os == 'Windows'
@@ -368,7 +368,7 @@ jobs:
         run: |
           if [[ "$RUNNER_OS" == Windows ]]; then cd /o; fi
           mkdir -p build/qt-packages
-          cpack --config build/opennow-qt-release/CPackConfig.cmake \
+          cpack --config build/litsnow-qt-release/CPackConfig.cmake \
             -C Release \
             -G "$PACKAGE_GENERATOR" \
             -B build/qt-packages
@@ -378,12 +378,12 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = "Stop"
-          . ./opennow-qt/packaging/windows-release.ps1
+          . ./litsnow-qt/packaging/windows-release.ps1
           $zip = @(Get-ChildItem build/qt-packages -Filter *.zip)
           if ($zip.Count -ne 1) { throw "Expected one ZIP" }
           $zipExpanded = Join-Path $env:RUNNER_TEMP "nightly-zip-expanded"
           Expand-Archive $zip[0].FullName $zipExpanded
-          Assert-OpenNowPackagePayload -Root $zipExpanded -DeploymentRoot build/opennow-qt-release/Release
+          Assert-LitsnowPackagePayload -Root $zipExpanded -DeploymentRoot build/litsnow-qt-release/Release
 
       - name: Build setup.exe
         if: runner.os == 'Windows'
@@ -399,7 +399,7 @@ jobs:
           if (Test-Path $payload) { Remove-Item $payload -Recurse -Force }
           Expand-Archive $zip[0].FullName $payload
           $setup = Join-Path (Resolve-Path build/qt-packages) ([IO.Path]::GetFileNameWithoutExtension($zip[0].Name) + "-setup.exe")
-          ./opennow-qt/packaging/windows/build-setup.ps1 -Payload $payload -Version $env:SETUP_VERSION -Arch $env:SETUP_ARCH -OutputFile $setup
+          ./litsnow-qt/packaging/windows/build-setup.ps1 -Payload $payload -Version $env:SETUP_VERSION -Arch $env:SETUP_ARCH -OutputFile $setup
 
       - name: Create Linux AppImage and bundled DEB and smoke-test
         if: runner.os == 'Linux'
@@ -412,7 +412,7 @@ jobs:
         if: runner.os != 'macOS'
         uses: actions/upload-artifact@v4
         with:
-          name: opennow-qt-${{ matrix.label }}-unsigned
+          name: litsnow-qt-${{ matrix.label }}-unsigned
           path: |
             build/qt-packages/*.AppImage
             build/qt-packages/*.AppImage.zsync
@@ -428,98 +428,98 @@ jobs:
         if: runner.os == 'macOS'
         shell: bash
         run: |
-          [[ "$(uname -m)" == "$OPENNOW_MACOS_HOST_ARCH" ]]
-          python3 -m unittest discover -s opennow-qt/tests -p test_macos_build.py
-          python3 -m unittest discover -s opennow-qt/packaging -p test_macos_awdl.py
+          [[ "$(uname -m)" == "$LITSNOW_MACOS_HOST_ARCH" ]]
+          python3 -m unittest discover -s litsnow-qt/tests -p test_macos_build.py
+          python3 -m unittest discover -s litsnow-qt/packaging -p test_macos_awdl.py
           rust_test_target=()
-          if [[ "$OPENNOW_MACOS_HOST_ARCH" != "$OPENNOW_MACOS_ARCH" ]]; then
+          if [[ "$LITSNOW_MACOS_HOST_ARCH" != "$LITSNOW_MACOS_ARCH" ]]; then
             rust_test_target=(--target "${{ matrix.rust-target }}")
           fi
-          cargo test --manifest-path native/opennow-core/Cargo.toml --locked "${rust_test_target[@]}"
-          cargo test --manifest-path native/opennow-streamer/Cargo.toml --locked "${rust_test_target[@]}" \
-            -p opennow-streamer-platform-macos -p opennow-streamer-protocol -p opennow-streamer-ffi -p opennow-awdl-helper
+          cargo test --manifest-path native/litsnow-core/Cargo.toml --locked "${rust_test_target[@]}"
+          cargo test --manifest-path native/litsnow-streamer/Cargo.toml --locked "${rust_test_target[@]}" \
+            -p litsnow-streamer-platform-macos -p litsnow-streamer-protocol -p litsnow-streamer-ffi -p litsnow-awdl-helper
       - name: Configure and build Qt native release
         if: runner.os == 'macOS'
         shell: bash
         run: |
-          cmake -S opennow-qt -B build/opennow-qt-release \
-            -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES="$OPENNOW_MACOS_ARCH" \
+          cmake -S litsnow-qt -B build/litsnow-qt-release \
+            -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES="$LITSNOW_MACOS_ARCH" \
             -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache \
             -DCMAKE_OSX_DEPLOYMENT_TARGET="$MACOSX_DEPLOYMENT_TARGET" \
-            -DOPENNOW_MACOS_ADHOC_SIGN=ON \
-            -DOPENNOW_BUILD_VERSION="$OPENNOW_BUILD_VERSION" \
-            -DOPENNOW_UPDATE_ED25519_PUBLIC_KEY="$OPENNOW_UPDATE_PUBLIC_KEY" \
+            -DLITSNOW_MACOS_ADHOC_SIGN=ON \
+            -DLITSNOW_BUILD_VERSION="$LITSNOW_BUILD_VERSION" \
+            -DLITSNOW_UPDATE_ED25519_PUBLIC_KEY="$LITSNOW_UPDATE_PUBLIC_KEY" \
             -DCMAKE_PREFIX_PATH="$RUNNER_TEMP/SDL-install"
-          cmake --build build/opennow-qt-release --parallel 3
+          cmake --build build/litsnow-qt-release --parallel 3
       - name: Test Qt shell and embedded runtime offscreen
         if: runner.os == 'macOS'
         shell: bash
         run: |
-          ctest --test-dir build/opennow-qt-release --output-on-failure --parallel ${{ matrix.label == 'macos-x64' && 2 || matrix.build-parallel }} --no-tests=error -LE interactive-desktop \
-            -R '^opennow-.*-tests$|^opennow-acceptance-verifier-help$|^qml-(desktop-route-(home|settings|stream)|fullscreen-.*stats-shortcut|desktop-stream-.*|streamer-event-contract)$'
+          ctest --test-dir build/litsnow-qt-release --output-on-failure --parallel ${{ matrix.label == 'macos-x64' && 2 || matrix.build-parallel }} --no-tests=error -LE interactive-desktop \
+            -R '^litsnow-.*-tests$|^litsnow-acceptance-verifier-help$|^qml-(desktop-route-(home|settings|stream)|fullscreen-.*stats-shortcut|desktop-stream-.*|streamer-event-contract)$'
       - name: Package unsigned macOS DMG and validation ZIP
         if: runner.os == 'macOS'
         shell: bash
         run: |
           mkdir -p build/qt-packages
-          cpack --config build/opennow-qt-release/CPackConfig.cmake \
+          cpack --config build/litsnow-qt-release/CPackConfig.cmake \
             -G 'DragNDrop;ZIP' -B build/qt-packages
       - name: Test relocated bundle without development libraries
         if: runner.os == 'macOS'
         shell: bash
         run: |
-          packages=(build/qt-packages/OpenNOW-Qt-*-Darwin-"$OPENNOW_PACKAGE_ARCH".zip)
+          packages=(build/qt-packages/Litsnow-Qt-*-Darwin-"$LITSNOW_PACKAGE_ARCH".zip)
           [[ ${#packages[@]} -eq 1 && -f "${packages[0]}" ]]
           ditto -x -k "${packages[0]}" "$RUNNER_TEMP/zip-relocated"
-          zip_app=$(find "$RUNNER_TEMP/zip-relocated" -name OpenNOW.app -type d -print -quit)
+          zip_app=$(find "$RUNNER_TEMP/zip-relocated" -name Litsnow.app -type d -print -quit)
           [[ -n "$zip_app" ]]
-          dmgs=(build/qt-packages/OpenNOW-Qt-*-Darwin-"$OPENNOW_PACKAGE_ARCH".dmg)
+          dmgs=(build/qt-packages/Litsnow-Qt-*-Darwin-"$LITSNOW_PACKAGE_ARCH".dmg)
           [[ ${#dmgs[@]} -eq 1 && -f "${dmgs[0]}" ]]
           hdiutil verify "${dmgs[0]}"
-          mount="$RUNNER_TEMP/opennow-dmg"
+          mount="$RUNNER_TEMP/litsnow-dmg"
           mkdir -p "$mount" "$RUNNER_TEMP/dmg-relocated"
           hdiutil attach "${dmgs[0]}" -readonly -nobrowse -mountpoint "$mount"
           trap 'hdiutil detach "$mount"' EXIT
-          test -d "$mount/OpenNOW.app"
-          ditto "$mount/OpenNOW.app" "$RUNNER_TEMP/dmg-relocated/OpenNOW.app"
+          test -d "$mount/Litsnow.app"
+          ditto "$mount/Litsnow.app" "$RUNNER_TEMP/dmg-relocated/Litsnow.app"
           hdiutil detach "$mount"
           trap - EXIT
-          for app in "$zip_app" "$RUNNER_TEMP/dmg-relocated/OpenNOW.app"; do
+          for app in "$zip_app" "$RUNNER_TEMP/dmg-relocated/Litsnow.app"; do
             /usr/bin/codesign --verify --deep --strict "$app"
-            [[ $(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Contents/Info.plist") == io.github.opencloudgaming.OpenNOW ]]
+            [[ $(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Contents/Info.plist") == io.github.litus007.Litsnow ]]
             identity=$(/usr/bin/codesign --display --verbose=4 "$app" 2>&1)
-            printf '%s\n' "$identity" | grep -Fx 'Identifier=io.github.opencloudgaming.OpenNOW'
+            printf '%s\n' "$identity" | grep -Fx 'Identifier=io.github.litus007.Litsnow'
             printf '%s\n' "$identity" | grep -Fx 'Signature=adhoc'
             printf '%s\n' "$identity" | grep -Fx 'TeamIdentifier=not set'
             bin="$app/Contents/MacOS"
-            for executable in OpenNOW opennow-core opennow-acceptance-verify opennow-update-helper opennow-streamer; do
+            for executable in Litsnow litsnow-core litsnow-acceptance-verify litsnow-update-helper litsnow-streamer; do
               test -x "$bin/$executable"
-              lipo "$bin/$executable" -verify_arch "$OPENNOW_MACOS_ARCH"
+              lipo "$bin/$executable" -verify_arch "$LITSNOW_MACOS_ARCH"
             done
-            test -x "$app/Contents/Helpers/opennow-awdl-helper"
-            lipo "$app/Contents/Helpers/opennow-awdl-helper" -verify_arch "$OPENNOW_MACOS_ARCH"
-            /usr/bin/codesign --verify --strict "$app/Contents/Helpers/opennow-awdl-helper"
-            /usr/bin/codesign --display --verbose=4 "$app/Contents/Helpers/opennow-awdl-helper" 2>&1 \
-              | grep -Fx 'Identifier=io.github.opencloudgaming.OpenNOW.awdl-helper'
-            plutil -lint "$app/Contents/Resources/opennow-awdl.plist"
-            test -f "$bin/libopennow_streamer_ffi.dylib"
-            lipo "$bin/libopennow_streamer_ffi.dylib" -verify_arch "$OPENNOW_MACOS_ARCH"
-            otool -D "$bin/libopennow_streamer_ffi.dylib" \
-              | grep -Fx '@rpath/libopennow_streamer_ffi.dylib'
+            test -x "$app/Contents/Helpers/litsnow-awdl-helper"
+            lipo "$app/Contents/Helpers/litsnow-awdl-helper" -verify_arch "$LITSNOW_MACOS_ARCH"
+            /usr/bin/codesign --verify --strict "$app/Contents/Helpers/litsnow-awdl-helper"
+            /usr/bin/codesign --display --verbose=4 "$app/Contents/Helpers/litsnow-awdl-helper" 2>&1 \
+              | grep -Fx 'Identifier=io.github.litus007.Litsnow.awdl-helper'
+            plutil -lint "$app/Contents/Resources/litsnow-awdl.plist"
+            test -f "$bin/liblitsnow_streamer_ffi.dylib"
+            lipo "$bin/liblitsnow_streamer_ffi.dylib" -verify_arch "$LITSNOW_MACOS_ARCH"
+            otool -D "$bin/liblitsnow_streamer_ffi.dylib" \
+              | grep -Fx '@rpath/liblitsnow_streamer_ffi.dylib'
             test -f "$app/Contents/Resources/licenses/THIRD_PARTY_NOTICES"
             test -f "$app/Contents/PlugIns/imageformats/libqsvg.dylib"
             restore() {
-              for path in "$PWD/build/opennow-qt-release" "$QT_ROOT_DIR" "$RUNNER_TEMP/SDL-install"; do
+              for path in "$PWD/build/litsnow-qt-release" "$QT_ROOT_DIR" "$RUNNER_TEMP/SDL-install"; do
                 if [[ -d "$path.unavailable" ]]; then mv "$path.unavailable" "$path"; fi
               done
             }
             trap restore EXIT
-            mv build/opennow-qt-release build/opennow-qt-release.unavailable
+            mv build/litsnow-qt-release build/litsnow-qt-release.unavailable
             mv "$QT_ROOT_DIR" "$QT_ROOT_DIR.unavailable"
             mv "$RUNNER_TEMP/SDL-install" "$RUNNER_TEMP/SDL-install.unavailable"
             unset QT_PLUGIN_PATH QT_QPA_PLATFORM_PLUGIN_PATH QML2_IMPORT_PATH QML_IMPORT_PATH
             unset DYLD_LIBRARY_PATH DYLD_FRAMEWORK_PATH DYLD_FALLBACK_LIBRARY_PATH DYLD_FALLBACK_FRAMEWORK_PATH
-            "$bin/opennow-acceptance-verify" --help
+            "$bin/litsnow-acceptance-verify" --help
             python3 - "$bin" <<'PY'
           import json
           import os
@@ -529,23 +529,23 @@ jobs:
           import sys
           import tempfile
 
-          sys.path.insert(0, str(Path.cwd() / "opennow-qt/packaging"))
+          sys.path.insert(0, str(Path.cwd() / "litsnow-qt/packaging"))
           from macos_release import verified_bundle_targets
 
           bin_dir = Path(sys.argv[1])
-          verified_bundle_targets(bin_dir.parent.parent, os.environ["OPENNOW_MACOS_ARCH"])
-          for name in ("OpenNOW", "opennow-core", "opennow-acceptance-verify",
-                       "opennow-update-helper", "opennow-streamer", "libopennow_streamer_ffi.dylib",
-                       "../Helpers/opennow-awdl-helper"):
+          verified_bundle_targets(bin_dir.parent.parent, os.environ["LITSNOW_MACOS_ARCH"])
+          for name in ("Litsnow", "litsnow-core", "litsnow-acceptance-verify",
+                       "litsnow-update-helper", "litsnow-streamer", "liblitsnow_streamer_ffi.dylib",
+                       "../Helpers/litsnow-awdl-helper"):
               dependencies = subprocess.check_output(["otool", "-L", bin_dir / name], text=True)
               for line in dependencies.splitlines()[1:]:
                   dependency = line.strip().split(" (", 1)[0]
-                  if name == "../Helpers/opennow-awdl-helper":
+                  if name == "../Helpers/litsnow-awdl-helper":
                       assert dependency.startswith(("/System/Library/", "/usr/lib/")), (name, dependency)
                   assert not dependency.startswith("/") or dependency.startswith(
                       ("/System/Library/", "/usr/lib/")), (name, dependency)
           probe = subprocess.run(
-              [bin_dir / "opennow-streamer"],
+              [bin_dir / "litsnow-streamer"],
               input='{"id":"package-probe","type":"hello","protocolVersion":8}\n'
                     '{"id":"package-shutdown","type":"shutdown"}\n',
               text=True, capture_output=True, check=True, timeout=30)
@@ -555,7 +555,7 @@ jobs:
           assert any(b.get("backend") == "videotoolbox" for b in ready["capabilities"]["videoBackends"])
           with tempfile.TemporaryDirectory() as data_dir:
               core = subprocess.Popen(
-                  [bin_dir / "opennow-core", "--data-dir", data_dir],
+                  [bin_dir / "litsnow-core", "--data-dir", data_dir],
                   stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
               try:
                   core.stdin.write('{"type":"request","id":"package-core","method":"core.hello",'
@@ -569,7 +569,7 @@ jobs:
                   core.kill()
                   core.communicate(timeout=5)
           subprocess.run(
-              [bin_dir / "OpenNOW", "--smoke-test", "--allow-multiple-instances",
+              [bin_dir / "Litsnow", "--smoke-test", "--allow-multiple-instances",
                "--desktop", "--route", "home", "--reduced-motion"],
               env={**os.environ, "QT_QPA_PLATFORM": "cocoa"}, check=True, timeout=30)
           PY
@@ -580,7 +580,7 @@ jobs:
         if: runner.os == 'macOS'
         uses: actions/upload-artifact@v4
         with:
-          name: opennow-${{ matrix.label }}-validation
+          name: litsnow-${{ matrix.label }}-validation
           path: build/qt-packages/*.zip
           if-no-files-found: error
           retention-days: 14
@@ -590,7 +590,7 @@ jobs:
         if: runner.os == 'macOS'
         uses: actions/upload-artifact@v4
         with:
-          name: opennow-qt-${{ matrix.label }}-unsigned
+          name: litsnow-qt-${{ matrix.label }}-unsigned
           path: build/qt-packages/*.dmg
           if-no-files-found: error
           retention-days: 14
@@ -623,12 +623,12 @@ jobs:
           ref: ${{ github.sha }}
       - uses: actions/download-artifact@v4
         with:
-          pattern: opennow-qt-*-unsigned
+          pattern: litsnow-qt-*-unsigned
           path: unsigned-artifacts
       - name: Verify the complete package set, including setup.exe, and prepare release checksums
         shell: bash
         run: |
-          python3 opennow-qt/packaging/nightly_release.py assemble \
+          python3 litsnow-qt/packaging/nightly_release.py assemble \
             --source unsigned-artifacts --destination unsigned-packages \
             --version "$RELEASE_VERSION" --commit "$SOURCE_SHA" --channel "$BUILD_CHANNEL"
           (cd unsigned-packages && sha256sum --check --strict SHA256SUMS)
@@ -636,7 +636,7 @@ jobs:
         if: inputs.upload_complete
         uses: actions/upload-artifact@v4
         with:
-          name: opennow-qt-${{ needs.metadata.outputs.version }}-complete-unsigned
+          name: litsnow-qt-${{ needs.metadata.outputs.version }}-complete-unsigned
           path: unsigned-packages/
           if-no-files-found: error
           retention-days: 14

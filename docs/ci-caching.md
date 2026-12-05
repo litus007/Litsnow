@@ -33,7 +33,7 @@ builds all three platforms on x64 and ARM64.
 Nightly package jobs and release candidates share one cache namespace per
 platform: a candidate restores the dependency and compiler caches the nightly
 package job saved for the same target, and a nightly build restores what a
-candidate saved. `opennow-qt/tests/test_ci_workflow.py` pins that alignment.
+candidate saved. `litsnow-qt/tests/test_ci_workflow.py` pins that alignment.
 All compiler and dependency caches distinguish the target architecture,
 including cross-builds on the same host. Keep Blacksmith's **Branch Protected
 Caches** setting enabled to preserve GitHub-style branch isolation; shared
@@ -43,7 +43,7 @@ remain unchanged.
 
 ## Verify the improvement
 
-The successful [baseline run 34043105324](https://github.com/opencloudgaming/opennow/actions/runs/34043105324)
+The successful [baseline run 34043105324](https://github.com/litus007/Litsnow/actions/runs/34043105324)
 spent 452–453 seconds in `Build Qt release` on Windows and 422 seconds on Linux
 ARM64. Linux ARM64 also spent 88 seconds in Rust formatting/Clippy and 140 seconds
 in Rust tests. SDL compilation took 19–43 seconds across the six targets. These

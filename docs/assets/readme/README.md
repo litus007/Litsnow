@@ -1,6 +1,6 @@
 # README design images
 
-These images are exports of editable artboards in the **OpenNOW Socket** Paper file,
+These images are exports of editable artboards in the **Lits now Socket** Paper file,
 not screenshots of the running application. The three source artboards were updated
 to follow the current Qt desktop and console layouts, retaining illustrative catalog data.
 
@@ -11,8 +11,8 @@ to follow the current Qt desktop and console layouts, retaining illustrative cat
 | `console-home.webp` | [Console (1920)](https://app.paper.design/file/01M11SPTRPMYQB9S9AX948A6WH/3-0) | V3 · 01 Home · Current Qt | `1GJ-0` |
 
 Layout reference: Qt nightly `1.0.0-nightly.225.1`, built from `dev` commit
-[`502cff45`](https://github.com/OpenCloudGaming/OpenNOW/commit/502cff452f5b94d9fc89a78e6b4026a6b317e590)
-in [CI run 34203221079](https://github.com/OpenCloudGaming/OpenNOW/actions/runs/34203221079).
+[`502cff45`](https://github.com/litus007/Litsnow/commit/502cff452f5b94d9fc89a78e6b4026a6b317e590)
+in [CI run 34203221079](https://github.com/litus007/Litsnow/actions/runs/34203221079).
 The packaged Qt application was rendered with an isolated mock core and sample
 catalog, without signing in or starting gameplay. Layout and control details were
 also checked against the desktop Home, Library, Sidebar, console Home, GameTile,

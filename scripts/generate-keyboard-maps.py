@@ -27,7 +27,7 @@ PRINTABLE_SCANCODES = (
     | set(range(43, 54)) | {0x56}
 )
 INTERNATIONAL_SCANCODES = {0x70: 93, 0x73: 89, 0x79: 92, 0x7B: 94, 0x7D: 124, 0x7E: 121}
-OUTPUT = Path(__file__).resolve().parents[1] / "opennow-qt/src/streaming/PhysicalKeyMapData.h"
+OUTPUT = Path(__file__).resolve().parents[1] / "litsnow-qt/src/streaming/PhysicalKeyMapData.h"
 
 
 def read_layout(driver, source_dir):

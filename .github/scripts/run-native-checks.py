@@ -25,8 +25,8 @@ def budgets(parallel, count):
 
 
 def make_lanes(phase, parallel, environment):
-    core = ["--locked", "--manifest-path", "native/opennow-core/Cargo.toml"]
-    streamer = ["--locked", "--manifest-path", "native/opennow-streamer/Cargo.toml"]
+    core = ["--locked", "--manifest-path", "native/litsnow-core/Cargo.toml"]
+    streamer = ["--locked", "--manifest-path", "native/litsnow-streamer/Cargo.toml"]
     if phase == "lint":
         commands = [
             ("core", [["cargo", "clippy", *core, "--all-targets", "--", "-D", "warnings"]]),
@@ -34,7 +34,7 @@ def make_lanes(phase, parallel, environment):
         ]
     elif phase == "build":
         configure = [
-            "cmake", "-S", "opennow-qt", "-B", "build/opennow-qt-checks", "-G", "Ninja",
+            "cmake", "-S", "litsnow-qt", "-B", "build/litsnow-qt-checks", "-G", "Ninja",
             "-DCMAKE_BUILD_TYPE=Debug", "-DCMAKE_C_COMPILER_LAUNCHER=ccache",
             "-DCMAKE_CXX_COMPILER_LAUNCHER=ccache",
             f"-DCMAKE_PREFIX_PATH={environment['RUNNER_TEMP']}/SDL-install",
@@ -49,13 +49,13 @@ def make_lanes(phase, parallel, environment):
         commands = [
             ("core", [["cargo", "test", *core, "--no-run", "--timings"]]),
             ("streamer", [["cargo", "test", *streamer, "--workspace", "--no-run", "--timings"]]),
-            ("qt", [configure, ["cmake", "--build", "build/opennow-qt-checks", "--target", "opennow-ci-unit-tests"]]),
+            ("qt", [configure, ["cmake", "--build", "build/litsnow-qt-checks", "--target", "litsnow-ci-unit-tests"]]),
         ]
     elif phase == "test":
         commands = [
-            ("core", [["cargo", "test", *core], [sys.executable, "opennow-qt/tests/run_update_helper_integration.py"]]),
+            ("core", [["cargo", "test", *core], [sys.executable, "litsnow-qt/tests/run_update_helper_integration.py"]]),
             ("streamer", [["cargo", "test", *streamer, "--workspace"]]),
-            ("qt", [["ctest", "--test-dir", "build/opennow-qt-checks", "--output-on-failure", "--no-tests=error",
+            ("qt", [["ctest", "--test-dir", "build/litsnow-qt-checks", "--output-on-failure", "--no-tests=error",
                 "-L", "ci-unit", "--output-junit", "qt-unit-tests.xml"]]),
         ]
     else:
@@ -69,7 +69,7 @@ def make_lanes(phase, parallel, environment):
         if name == "qt":
             tasks[-1].extend(["--parallel", str(jobs)])
         if name == "core" and phase == "test":
-            env["OPENNOW_UPDATE_TEST_TARGET_DIR"] = str(Path(environment["OPENNOW_CHECKOUT"]) / "native/opennow-core/target")
+            env["LITSNOW_UPDATE_TEST_TARGET_DIR"] = str(Path(environment["LITSNOW_CHECKOUT"]) / "native/litsnow-core/target")
         lanes.append(Lane(name, tasks, env))
     return lanes
 
@@ -113,7 +113,7 @@ def run_lanes(lanes, log_directory):
                     print(f"::error::{name} failed with exit code {code}", flush=True)
                     if name == "qt":
                         for filename in ("LastTestsFailed.log", "LastTest.log"):
-                            path = Path("build/opennow-qt-checks/Testing/Temporary") / filename
+                            path = Path("build/litsnow-qt-checks/Testing/Temporary") / filename
                             if path.is_file():
                                 print(path.read_text(encoding="utf-8", errors="replace"), flush=True)
                 results.append({"lane": name, "exit_code": code, "seconds": seconds})

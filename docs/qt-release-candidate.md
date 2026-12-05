@@ -15,20 +15,20 @@ For credential provisioning and the first release, follow
 
 Create a GitHub environment named `qt-production-release`, require reviewer approval, and define
 the platform-signing secrets below. Create a second environment named `qt-update-signing` containing
-only `OPENNOW_UPDATE_ED25519_PRIVATE_KEY`. The separate inventory-signing job runs on
+only `LITSNOW_UPDATE_ED25519_PRIVATE_KEY`. The separate inventory-signing job runs on
 `blacksmith-2vcpu-ubuntu-2404`, without a workspace cache or any platform build steps.
 
 | Secret | Purpose |
 | --- | --- |
-| `OPENNOW_UPDATE_ED25519_PRIVATE_KEY` | Base64 32-byte offline update-signing seed (`qt-update-signing` only) |
-| `OPENNOW_WINDOWS_SIGNING_PFX_BASE64` | Base64 Authenticode certificate and private key; required only for `authenticode` mode |
-| `OPENNOW_WINDOWS_SIGNING_PFX_PASSWORD` | PFX password; required only for `authenticode` mode |
-| `OPENNOW_MACOS_DEVELOPER_ID_P12_BASE64` | Base64 Developer ID Application certificate |
-| `OPENNOW_MACOS_DEVELOPER_ID_P12_PASSWORD` | P12 password |
-| `OPENNOW_MACOS_SIGN_IDENTITY` | Exact Developer ID Application identity |
-| `OPENNOW_APPLE_API_KEY_BASE64` | Base64 App Store Connect notarization `.p8` key |
-| `OPENNOW_APPLE_API_KEY_ID` | Notarization API key ID |
-| `OPENNOW_APPLE_API_ISSUER_ID` | Notarization issuer ID |
+| `LITSNOW_UPDATE_ED25519_PRIVATE_KEY` | Base64 32-byte offline update-signing seed (`qt-update-signing` only) |
+| `LITSNOW_WINDOWS_SIGNING_PFX_BASE64` | Base64 Authenticode certificate and private key; required only for `authenticode` mode |
+| `LITSNOW_WINDOWS_SIGNING_PFX_PASSWORD` | PFX password; required only for `authenticode` mode |
+| `LITSNOW_MACOS_DEVELOPER_ID_P12_BASE64` | Base64 Developer ID Application certificate |
+| `LITSNOW_MACOS_DEVELOPER_ID_P12_PASSWORD` | P12 password |
+| `LITSNOW_MACOS_SIGN_IDENTITY` | Exact Developer ID Application identity |
+| `LITSNOW_APPLE_API_KEY_BASE64` | Base64 App Store Connect notarization `.p8` key |
+| `LITSNOW_APPLE_API_KEY_ID` | Notarization API key ID |
+| `LITSNOW_APPLE_API_ISSUER_ID` | Notarization issuer ID |
 
 Select `windows_signing_mode=unsigned` to build without a Windows certificate or paid signing
 service. Select `authenticode` explicitly to use exportable PFX credentials. Missing credentials
@@ -39,7 +39,7 @@ token, HSM, or cloud signing service, integrate its signing client before dispat
 The PFX inputs are not a way to export a hardware-protected private key.
 
 The matching Ed25519 public key is a workflow input, not a secret. It defaults to the existing
-production key in `opennow-qt/packaging/update-public-key.base64`; preflight rejects a different
+production key in `litsnow-qt/packaging/update-public-key.base64`; preflight rejects a different
 key to preserve compatibility with deployed clients. The workflow embeds that exact
 value into every core. Ordinary Linux, Windows and macOS build workers never receive the update
 private seed. After their platform artifacts are uploaded, the isolated signer downloads
@@ -57,7 +57,7 @@ the update-signing seed, and does not require a manually registered runner.
   diagnostics, telemetry and updater selection.
 - Windows x64/ARM64 packages use the explicit `windows_signing_mode` choice, defaulting to
   `unsigned`. Both modes require the binaries listed in
-  `opennow-qt/packaging/windows-release-binaries.txt`, including the capability probe, standalone
+  `litsnow-qt/packaging/windows-release-binaries.txt`, including the capability probe, standalone
   update helper, and embedded streamer DLL. The extracted ZIP payload must match the deployment
   copies byte-for-byte, and the helper must depend only on system DLLs. In `authenticode` mode,
   first-party binaries and setup.exe are signed and timestamped, and the extracted payload also
@@ -74,7 +74,7 @@ the update-signing seed, and does not require a manually registered runner.
   embedded streamer enable `linux-vaapi` and `linux-ffmpeg-bundled`. Native VAAPI supports H.264
   only; HEVC/AV1 remain available through other backends, including bundled FFmpeg software decode.
   Builds require libva/libva-drm development headers and libclang for generated bindings. Release
-  DEBs reuse the deployed AppImage runtime, including Qt and SDL3, under `/opt/opennow` and depend
+  DEBs reuse the deployed AppImage runtime, including Qt and SDL3, under `/opt/litsnow` and depend
   on the host libva and libva-drm. AppImages load the host libva when the loader cache has it and
   fall back to their bundled copy otherwise; usable GPU hardware and a host VAAPI driver are still
   required for hardware decode.

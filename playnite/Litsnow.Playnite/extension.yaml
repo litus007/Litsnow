@@ -1,0 +1,14 @@
+Id: Litsnow_Library
+Name: Lits now Library
+Author: litus007
+Version: 1.0
+Module: Litsnow.Playnite.dll
+Type: GameLibrary
+Icon: icon.png
+Links:
+  - Name: GitHub
+    Url: https://github.com/litus007/Litsnow
+  - Name: Help and Troubleshooting
+    Url: https://litsnow.zortos.me/guides/getting-started/
+  - Name: Issues Tracker
+    Url: https://github.com/litus007/Litsnow/issues

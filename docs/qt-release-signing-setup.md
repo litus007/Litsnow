@@ -1,22 +1,22 @@
 # Set up signed Qt releases
 
 The production update key is already deployed in v1.0.1 and is recorded in
-`opennow-qt/packaging/update-public-key.base64`. Reuse that key and the existing Apple
+`litsnow-qt/packaging/update-public-key.base64`. Reuse that key and the existing Apple
 Developer ID identity for future releases. The key-generation procedure below is for
 initial provisioning, not replacement of deployed trust. Stable publication now promotes
 a verified production candidate; see [stable promotion](qt-unsigned-stable-release.md).
 
-Use this guide for `OpenCloudGaming/OpenNOW`, the Qt desktop app. It does not configure
-the separate `OpenNOW-Mac` Swift app. Configure the release credentials before running
+Use this guide for `litus007/Litsnow`, the Qt desktop app. It does not configure
+the separate `Litsnow-Mac` Swift app. Configure the release credentials before running
 `qt-release-candidate`. The workflow produces candidates, not a public GitHub release.
 
 ## Choose the signing identities
 
-1. Keep one Ed25519 update-signing key for all supported platforms. OpenNOW pins its
+1. Keep one Ed25519 update-signing key for all supported platforms. Lits now pins its
    public key in each build and rejects packages without a valid sibling manifest.
 2. For macOS, use an Apple Developer Program membership and a Developer ID Application
    certificate. Use the same Apple team for later releases. Do not change the Qt bundle
-   identifier, `io.github.opencloudgaming.OpenNOW`.
+   identifier, `io.github.litus007.Litsnow`.
 3. For Windows, keep the default `windows_signing_mode=unsigned` if you do not have a paid
    signing identity. Ed25519 update manifests are still required. For optional Authenticode,
    choose a publicly trusted signing provider before buying a certificate and select
@@ -24,7 +24,7 @@ the separate `OpenNOW-Mac` Swift app. Configure the release credentials before r
    Newly issued public code-signing certificates normally require non-exportable keys
    in a hardware token, HSM, or cloud signing service. Those services need a provider
    integration in the workflow; do not try to export a protected private key into a PFX.
-4. For Linux, use the Ed25519 manifests for OpenNOW's built-in updater. No paid platform
+4. For Linux, use the Ed25519 manifests for Lits now's built-in updater. No paid platform
    certificate is required. This does not create an APT repository or sign its metadata.
 
 If you later add Windows Authenticode signing, consider [Azure Artifact Signing][windows-signing] if your
@@ -49,7 +49,7 @@ that a new release immediately avoids SmartScreen reputation warnings.
 Refer to [the candidate secret table](qt-release-candidate.md#protected-environment)
 for the exact secret names. Store private values in environment secrets, not workflow
 inputs, repository files, build logs, or chat. Base64 encoding does not encrypt a key.
-The Apple secrets used by `OpenNOW-Mac` have different names and are not automatically
+The Apple secrets used by `Litsnow-Mac` have different names and are not automatically
 available to this repository.
 
 ## Generate the update key once
@@ -60,8 +60,8 @@ Keep an encrypted offline backup before adding the seed to GitHub.
 ```sh
 set -euo pipefail
 umask 077
-mkdir "$HOME/opennow-update-key"
-cd "$HOME/opennow-update-key"
+mkdir "$HOME/litsnow-update-key"
+cd "$HOME/litsnow-update-key"
 openssl genpkey -algorithm ED25519 -out private.pem
 openssl pkey -in private.pem -outform DER -out private.der
 openssl pkey -in private.pem -pubout -outform DER -out public.der
@@ -71,7 +71,7 @@ tail -c 32 private.der | openssl base64 -A > private-seed.base64
 tail -c 32 public.der | openssl base64 -A > public-key.base64
 ```
 
-Add the contents of `private-seed.base64` as `OPENNOW_UPDATE_ED25519_PRIVATE_KEY` in
+Add the contents of `private-seed.base64` as `LITSNOW_UPDATE_ED25519_PRIVATE_KEY` in
 `qt-update-signing`. Use the contents of `public-key.base64` as the candidate workflow's
 `update_public_key` input. The public key is safe to share. The private seed is not.
 Do not generate a new key for each release. Follow the rotation rules in
@@ -86,15 +86,15 @@ Do not generate a new key for each release. Follow the rotation rules in
    certificate using that request, download it, and install it on the same Mac.
 3. In **Keychain Access → My Certificates**, export the certificate and its private key
    as a password-protected `.p12`. A `.cer` without the private key cannot sign builds.
-4. Add its base64 encoding as `OPENNOW_MACOS_DEVELOPER_ID_P12_BASE64` and the export
-   password as `OPENNOW_MACOS_DEVELOPER_ID_P12_PASSWORD` in `qt-production-release`.
+4. Add its base64 encoding as `LITSNOW_MACOS_DEVELOPER_ID_P12_BASE64` and the export
+   password as `LITSNOW_MACOS_DEVELOPER_ID_P12_PASSWORD` in `qt-production-release`.
 5. Run `security find-identity -v -p codesigning` on that Mac. Add the exact
-   `Developer ID Application: …` identity as `OPENNOW_MACOS_SIGN_IDENTITY`.
+   `Developer ID Application: …` identity as `LITSNOW_MACOS_SIGN_IDENTITY`.
 6. In **App Store Connect → Users and Access → Integrations → App Store Connect API →
    Team Keys**, create a key authorized for notarization. Download its `.p8` private key
    and retain an encrypted backup. Apple allows only one download of the private key.
-7. Add the base64-encoded `.p8` as `OPENNOW_APPLE_API_KEY_BASE64`. Add its Key ID as
-   `OPENNOW_APPLE_API_KEY_ID` and Issuer ID as `OPENNOW_APPLE_API_ISSUER_ID`.
+7. Add the base64-encoded `.p8` as `LITSNOW_APPLE_API_KEY_BASE64`. Add its Key ID as
+   `LITSNOW_APPLE_API_KEY_ID` and Issuer ID as `LITSNOW_APPLE_API_ISSUER_ID`.
 
 On macOS, these commands create base64 files without printing their contents:
 
@@ -118,8 +118,8 @@ SmartScreen or unknown-publisher warnings because this mode supplies no Authenti
 identity. It does not change Apple signing or notarization requirements.
 
 If you already have an appropriate exportable signing identity supported by the current
-workflow, add its base64 PFX as `OPENNOW_WINDOWS_SIGNING_PFX_BASE64` and its password as
-`OPENNOW_WINDOWS_SIGNING_PFX_PASSWORD` in `qt-production-release`, then select
+workflow, add its base64 PFX as `LITSNOW_WINDOWS_SIGNING_PFX_BASE64` and its password as
+`LITSNOW_WINDOWS_SIGNING_PFX_PASSWORD` in `qt-production-release`, then select
 `windows_signing_mode=authenticode`. Missing credentials or failed signing stop the candidate;
 the workflow never silently downgrades that request to unsigned.
 
@@ -149,9 +149,9 @@ provide a publicly trusted Windows publisher identity.
    partial set or replace an existing version's packages. Test updating between two signed
    versions on each supported platform before declaring automatic updates ready.
 
-The updater reads GitHub Releases from `OpenCloudGaming/OpenNOW`. Stable users receive
+The updater reads GitHub Releases from `litus007/Litsnow`. Stable users receive
 stable releases. Linux DEB installation can require administrator approval.
-OpenNOW checks automatically when enabled, can download automatically when opted in, and
+Lits now checks automatically when enabled, can download automatically when opted in, and
 requires confirmation before applying an update and restarting. It does not silently quit
 an active stream to install an update.
 

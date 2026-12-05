@@ -49,7 +49,7 @@ are released, so the skip press cannot launch the selected game.
 enabled by default and is available in console Settings under Themes and in desktop
 Settings under Interface. Playback uses the system audio output and respects system mute.
 Skip fades the cues out. A disabled preference prevents audio loading and playback.
-The deterministic standard-library generator is `opennow-qt/tools/synth-launch-sounds.py`.
+The deterministic standard-library generator is `litsnow-qt/tools/synth-launch-sounds.py`.
 
 ## Interaction contracts
 
@@ -108,20 +108,20 @@ retain the separate shell-colour gap specified for those controls.
 
 ## Account-free verification
 
-Build using the commands in `opennow-qt/README.md`, then run the focused controls and
+Build using the commands in `litsnow-qt/README.md`, then run the focused controls and
 session checks:
 
 ```sh
-ctest --test-dir build/opennow-qt --output-on-failure \
-  -R 'opennow-(consolecontrols|consoleactions|consolelayout|embedded-orchestration)-tests|qml-console-session-|qml-stream-exit-console|qml-console-initial-warning'
+ctest --test-dir build/litsnow-qt --output-on-failure \
+  -R 'litsnow-(consolecontrols|consoleactions|consolelayout|embedded-orchestration)-tests|qml-console-session-|qml-stream-exit-console|qml-console-initial-warning'
 ```
 
 The entry-specific checks cover readiness, skipping, cancellation, resizing, held-input
 release, destination preservation, and session bypass:
 
 ```sh
-ctest --test-dir build/opennow-qt --output-on-failure \
-  -R 'opennow-consolelaunch.*-tests|qml-console-launch-'
+ctest --test-dir build/litsnow-qt --output-on-failure \
+  -R 'litsnow-consolelaunch.*-tests|qml-console-launch-'
 ```
 
 The spacing workload checks Home, Library, and all eight settings sections at
@@ -129,8 +129,8 @@ The spacing workload checks Home, Library, and all eight settings sections at
 reading constants from source files:
 
 ```sh
-ctest --test-dir build/opennow-qt --output-on-failure \
-  -R 'qml-console-spacing-|opennow-consolelayout-tests|qml-console-session-'
+ctest --test-dir build/litsnow-qt --output-on-failure \
+  -R 'qml-console-spacing-|litsnow-consolelayout-tests|qml-console-session-'
 ```
 
 For screenshot comparisons, verify the captured viewport dimensions first. A window
@@ -149,7 +149,7 @@ ownership throughout. It does not connect to a live cloud session.
 Capture actual app screens with explicit public-safe sample data:
 
 ```sh
-build/opennow-qt/opennow-qt --smoke-test --allow-multiple-instances \
+build/litsnow-qt/litsnow-qt --smoke-test --allow-multiple-instances \
   --console --smoke-console-design --route home \
   --smoke-width 1920 --smoke-height 1080 --reduced-motion \
   --screenshot /absolute/path/console-home.png

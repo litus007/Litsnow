@@ -4,7 +4,7 @@ import unittest
 from unittest import mock
 
 from tests import support  # noqa: F401
-from opennow_decky import host
+from litsnow_decky import host
 
 
 class HostEnvironmentTests(unittest.TestCase):

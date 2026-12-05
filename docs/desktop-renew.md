@@ -1,9 +1,9 @@
 # Desktop Renew implementation
 
-Reference: Paper **OpenNOW Socket → Desktop Renew**. Settings layout and SVG
+Reference: Paper **Lits now Socket → Desktop Renew**. Settings layout and SVG
 paths were transcribed from the inline-style export; `desktop-renew.jpg` is the
 background artwork exported from that file. Store logos keep their existing
-brand artwork (see `opennow-qt/res/icons/STORE-ICON-SOURCES.md`).
+brand artwork (see `litsnow-qt/res/icons/STORE-ICON-SOURCES.md`).
 
 At 1440×900 the settings shell uses a 72px app rail, 60px header, 36px footer,
 272px settings navigation, 20px content gaps, 68px rows and 40px icon tiles.
@@ -103,7 +103,7 @@ empty completion, repeated cursors, scoped errors and stale-response isolation.
 Use `--smoke-test --desktop --route store --smoke-store-paging --screenshot
 <absolute-path>` to capture its final partial-failure layout without network use.
 
-The read-only `opennow-qt/tests/verify_store_paging.ps1 -CorePath <core-executable>`
+The read-only `litsnow-qt/tests/verify_store_paging.ps1 -CorePath <core-executable>`
 check walks the live catalog through the real protocol, then checks storefront
 sections, search and continued core connectivity. On September 4, 2026 it loaded
 all 5,967 unique games across 60 pages. The largest game-page response was
@@ -164,7 +164,7 @@ pagination resume, stale replies and account invalidation. The live desktop
 loaded all 5,967 games, navigated to Library and back, and issued zero additional
 catalog requests. All 115 Qt tests, 93 Rust core/workspace tests and the
 891-key localization check passed. Compact appearance fixtures should include
-`--allow-multiple-instances` when another OpenNOW window is running.
+`--allow-multiple-instances` when another Lits now window is running.
 
 At narrow widths, footer shortcuts use their compact style and secondary status
 text hides when it would collide with them.

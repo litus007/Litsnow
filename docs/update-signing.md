@@ -11,12 +11,12 @@ manual upgrade from a build without a pinned key, including v1.0.0.
 ## Release key boundary
 
 - Keep the 32-byte Ed25519 private seed only in the protected `qt-update-signing` environment secret
-  `OPENNOW_UPDATE_ED25519_PRIVATE_KEY`, encoded as base64. Only the isolated
+  `LITSNOW_UPDATE_ED25519_PRIVATE_KEY`, encoded as base64. Only the isolated
   Blacksmith update-signing job may receive it; platform build workers must not.
 - Configure the matching 32-byte public key as base64 through CMake's
-  `OPENNOW_UPDATE_ED25519_PUBLIC_KEY` cache variable. It is compiled into the
+  `LITSNOW_UPDATE_ED25519_PUBLIC_KEY` cache variable. It is compiled into the
   Rust core and is safe to publish.
-- The production public key is recorded in `opennow-qt/packaging/update-public-key.base64`:
+- The production public key is recorded in `litsnow-qt/packaging/update-public-key.base64`:
   `HoyKVmfuH+KDioPCJJNxOB2e/bXJoOALSjo1QeMsDlk=`. It verifies the published v1.0.1
   manifests and was embedded by candidate run `34765163641`. Publication preflight
   rejects another key; the signer independently verifies that its seed matches.
@@ -34,7 +34,7 @@ Each installable asset must have a sibling named
 {
   "schemaVersion": 1,
   "version": "0.6.0",
-  "asset": "OpenNOW-Qt-linux-x64.AppImage",
+  "asset": "Litsnow-Qt-linux-x64.AppImage",
   "size": 12345678,
   "sha256": "64 lowercase hexadecimal characters",
   "signature": "base64 Ed25519 signature"
@@ -44,7 +44,7 @@ Each installable asset must have a sibling named
 The signature covers this exact UTF-8 payload, including the final newline:
 
 ```text
-OpenNOW update manifest v1
+Lits now update manifest v1
 version=<version without leading v>
 asset=<exact asset file name>
 size=<decimal byte count>
@@ -55,7 +55,7 @@ sha256=<lowercase digest>
 and complete build succeed. The signing job uses `qt-update-signing` on a separate
 `blacksmith-2vcpu-ubuntu-2404` job with no workspace cache. Its reviewed Python signing script and
 the runner's OpenSSL tools read packages as data. The signer never compiles source,
-extracts packages, or executes candidate binaries, including `opennow-update-manifest`.
+extracts packages, or executes candidate binaries, including `litsnow-update-manifest`.
 The checkout is pinned to the workflow's immutable `github.sha`, with Git credentials
 disabled. Environment approval covers that revision, including its signing scripts.
 
@@ -64,7 +64,7 @@ match it when `publish_nightly` is enabled. `qt-build` passes that same value th
 its optional `update_public_key` input to both CMake configurations. Artifact-only
 builds may omit the key and retain the core's unconfigured, fail-closed update policy.
 
-`opennow-qt/packaging/sign_nightly_release.py` checks the unsigned inventory's source
+`litsnow-qt/packaging/sign_nightly_release.py` checks the unsigned inventory's source
 commit, version, complete package names, sizes, and checksums before signing. It derives
 the public key from the private seed and requires an exact match with the build's key.
 Every generated signature is verified against its package before the final directory
@@ -74,18 +74,18 @@ upload is made public.
 
 For version `<version>`, the public nightly inventory contains exactly these packages:
 
-- `OpenNOW-Qt-<version>-Windows-x64.zip`
-- `OpenNOW-Qt-<version>-Windows-x64-setup.exe`
-- `OpenNOW-Qt-<version>-Windows-arm64.zip`
-- `OpenNOW-Qt-<version>-Windows-arm64-setup.exe`
-- `OpenNOW-Qt-<version>-Linux-x64.AppImage`
-- `OpenNOW-Qt-<version>-Linux-x64.deb`
-- `OpenNOW-Qt-<version>-Linux-arm64.AppImage`
-- `OpenNOW-Qt-<version>-Linux-arm64.deb`
-- `OpenNOW-Qt-<version>-Linux-x64.flatpak`
-- `OpenNOW-Qt-<version>-Linux-arm64.flatpak`
-- `OpenNOW-Qt-<version>-Darwin-arm64.dmg`
-- `OpenNOW-Qt-<version>-Darwin-x64.dmg`
+- `Litsnow-Qt-<version>-Windows-x64.zip`
+- `Litsnow-Qt-<version>-Windows-x64-setup.exe`
+- `Litsnow-Qt-<version>-Windows-arm64.zip`
+- `Litsnow-Qt-<version>-Windows-arm64-setup.exe`
+- `Litsnow-Qt-<version>-Linux-x64.AppImage`
+- `Litsnow-Qt-<version>-Linux-x64.deb`
+- `Litsnow-Qt-<version>-Linux-arm64.AppImage`
+- `Litsnow-Qt-<version>-Linux-arm64.deb`
+- `Litsnow-Qt-<version>-Linux-x64.flatpak`
+- `Litsnow-Qt-<version>-Linux-arm64.flatpak`
+- `Litsnow-Qt-<version>-Darwin-arm64.dmg`
+- `Litsnow-Qt-<version>-Darwin-x64.dmg`
 
 Both AppImages also have versioned `.AppImage.zsync` sidecars. `setup.exe` is a
 Windows install artifact for each architecture. All fourteen assets have
@@ -97,7 +97,7 @@ and the rewritten release metadata. Neither macOS validation ZIP is published ni
 
 The production `qt-release-candidate.yml` contract uses fourteen Linux, Windows,
 and macOS packages plus two AppImage sidecars. It adds both
-`OpenNOW-Qt-<version>-Darwin-arm64.zip` and `OpenNOW-Qt-<version>-Darwin-x64.zip`
+`Litsnow-Qt-<version>-Darwin-arm64.zip` and `Litsnow-Qt-<version>-Darwin-x64.zip`
 to the nightly package set. It uses optional Windows platform signing and
 required macOS platform signing, isolated update signing,
 and a candidate artifact. See [Set up signed Qt releases](qt-release-signing-setup.md)
@@ -133,13 +133,13 @@ and `promote_candidate.py`. Recheck the package list and generated inventories w
 fixture-only signing keys:
 
 ```sh
-PYTHONPATH=opennow-qt/tests python3 -m unittest \
+PYTHONPATH=litsnow-qt/tests python3 -m unittest \
   test_nightly_release test_signed_nightly_release test_candidate_promotion
 ```
 
-Nightly macOS packaging enables `OPENNOW_MACOS_ADHOC_SIGN`. Qt deployment signs nested
+Nightly macOS packaging enables `LITSNOW_MACOS_ADHOC_SIGN`. Qt deployment signs nested
 code with `macdeployqt -codesign=-`, then the final install script seals the complete
-bundle with the target's stable `io.github.opencloudgaming.OpenNOW` identifier. This
+bundle with the target's stable `io.github.litus007.Litsnow` identifier. This
 explicit final seal avoids inheriting a linker's temporary Mach-O identifier. Packaging
 fails if `codesign --verify --deep --strict` fails after deployment. Both relocated
 DMG and validation-ZIP bundles must also pass strict verification and report the same
@@ -158,7 +158,7 @@ migration into a silent update.
 
 ## Windows installation identity
 
-OpenNOW no longer publishes Windows MSI packages. Earlier MSI releases registered these
+Lits now no longer publishes Windows MSI packages. Earlier MSI releases registered these
 UpgradeCodes, shared by x64 and ARM64:
 
 - Stable: `6E81F7AE-B19D-4E87-A94A-2B2F01EBF762`
@@ -168,15 +168,15 @@ UpgradeCodes, shared by x64 and ARM64:
 The core treats an installation as MSI-registered only when a related product's registered
 root matches the running installation. It never updates such an installation in place and
 asks the user to replace it once with setup.exe. setup.exe
-(`opennow-qt/packaging/windows/setup.iss`) checks the same codes and offers to uninstall the
-registered product before it installs into `%LOCALAPPDATA%\OpenNOW`. Portable ZIPs and
+(`litsnow-qt/packaging/windows/setup.iss`) checks the same codes and offers to uninstall the
+registered product before it installs into `%LOCALAPPDATA%\Lits now`. Portable ZIPs and
 setup.exe do not create an MSI product registration. A product registered elsewhere does not
 make a portable copy an MSI installation.
 
 The Windows update helper builds separately in `update-helper-rust-target` with
 `RUSTFLAGS=-C target-feature=+crt-static` and an explicit Rust target. That invocation
 clears inherited encoded Rust flags without changing core or streamer builds. The
-helper is deployed as the usual sibling `opennow-update-helper.exe`. Final Windows
+helper is deployed as the usual sibling `litsnow-update-helper.exe`. Final Windows
 ZIP validation rejects helper imports outside an explicit Windows system-DLL
 list, so Qt libraries and a separately installed Visual C++ runtime cannot mask a
 dependency that would break the helper when it runs outside the installation.

@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 from tests import support  # noqa: F401
-from opennow_decky.account import signed_in
+from litsnow_decky.account import signed_in
 
 
 class SignedInTests(unittest.TestCase):

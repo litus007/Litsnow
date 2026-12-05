@@ -31,7 +31,7 @@ runs:
       uses: useblacksmith/stickydisk@3f6be1451e3cad893b778bc93495c80452a5da26
       with:
         key: ${{ steps.identity.outputs.disk-key }}
-        path: ${{ runner.temp }}/opennow-rust-cache
+        path: ${{ runner.temp }}/litsnow-rust-cache
         commit: ${{ steps.identity.outputs.save }}
     - name: Hydrate Rust targets and verified source timestamps
       if: runner.os == 'Linux'

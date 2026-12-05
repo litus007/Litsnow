@@ -1,7 +1,7 @@
 $ErrorActionPreference = "Stop"
 Add-Type -Path @(
-    "$PSScriptRoot/../OpenNow.Playnite/Services/OpenNowPath.cs",
-    "$PSScriptRoot/OpenNowPathTests.cs"
+    "$PSScriptRoot/../Litsnow.Playnite/Services/LitsnowPath.cs",
+    "$PSScriptRoot/LitsnowPathTests.cs"
 )
-[OpenNowPathTests]::Run()
+[LitsnowPathTests]::Run()
 Write-Host "Playnite Qt executable discovery tests passed"

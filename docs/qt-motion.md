@@ -45,7 +45,7 @@ page/presenter identity, fullscreen state, close completion and absence of a
 second overlay dimming layer. QML warnings fail the run.
 
 ```sh
-ctest --test-dir build/opennow-qt -R 'qml-motion|qml-fullscreen' --output-on-failure
+ctest --test-dir build/litsnow-qt -R 'qml-motion|qml-fullscreen' --output-on-failure
 ```
 
 The same sequence is available with `--smoke-test --desktop --smoke-paper-design
@@ -70,11 +70,11 @@ and device-specific frame pacing still require their own hardware validation.
 The failing hardware command (run with a visible native window) was:
 
 ```powershell
-C:/tmp/opennow-renew-d960/OpenNOW.exe --smoke-test --allow-multiple-instances --desktop --performance-report C:/Users/Zortos/.codex/worktrees/d960/OpenNOW/build/opennow-qt/motion-hardware-after.json --performance-width 1440 --performance-height 900 --performance-cycles 1 --performance-label motion-after --performance-require-hardware
+C:/tmp/litsnow-renew-d960/Litsnow.exe --smoke-test --allow-multiple-instances --desktop --performance-report C:/Users/Zortos/.codex/worktrees/d960/Litsnow/build/litsnow-qt/motion-hardware-after.json --performance-width 1440 --performance-height 900 --performance-cycles 1 --performance-label motion-after --performance-require-hardware
 ```
 
-Before/after reports are kept locally in `build/opennow-qt/motion-hardware-before.json`
-and `build/opennow-qt/motion-hardware-after.json`. No live account or stream was used.
+Before/after reports are kept locally in `build/litsnow-qt/motion-hardware-before.json`
+and `build/litsnow-qt/motion-hardware-after.json`. No live account or stream was used.
 
 ## Store row navigation follow-up
 
@@ -91,7 +91,7 @@ uses the row identity rather than assuming a visible hero occupies the first slo
 hover signal, key delivery and scroll animation using the isolated paging fixture.
 It checks monotonic movement despite hover events, no scrolling from idle hover,
 rapid up/down reversal, selected-row visibility, return to the hero, and manual
-viewport movement taking ownership. The standalone command is `OpenNOW.exe
+viewport movement taking ownership. The standalone command is `Litsnow.exe
 --smoke-test --allow-multiple-instances --desktop --route store
 --smoke-store-paging --smoke-store-navigation`; add `--reduced-motion` as needed.
 

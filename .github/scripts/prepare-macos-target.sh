@@ -1,8 +1,8 @@
 set -euo pipefail
 
 host=$(uname -m)
-target=${OPENNOW_MACOS_ARCH:?}
-expected_host=${OPENNOW_MACOS_HOST_ARCH:-$target}
+target=${LITSNOW_MACOS_ARCH:?}
+expected_host=${LITSNOW_MACOS_HOST_ARCH:-$target}
 if [[ "$host" != "$expected_host" ]]; then
   echo "Expected macOS build host $expected_host, got $host" >&2
   exit 1

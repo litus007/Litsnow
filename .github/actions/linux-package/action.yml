@@ -26,9 +26,9 @@ runs:
       run: |
         export LD_LIBRARY_PATH="$RUNNER_TEMP/SDL-install/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
         mkdir -p build/qt-packages
-        cmake --install build/opennow-qt-release --config Release \
+        cmake --install build/litsnow-qt-release --config Release \
           --prefix "$PWD/build/AppDir/usr"
-        python3 opennow-qt/packaging/verify_linux_package.py build/AppDir/usr/bin --libdir lib
+        python3 litsnow-qt/packaging/verify_linux_package.py build/AppDir/usr/bin --libdir lib
         curl --fail --location --retry 3 \
           "https://github.com/linuxdeploy/linuxdeploy/releases/download/1-alpha-20251107-1/linuxdeploy-${LINUXDEPLOY_ARCH}.AppImage" \
           --output "build/linuxdeploy-${LINUXDEPLOY_ARCH}.AppImage"
@@ -43,8 +43,8 @@ runs:
           --output "build/appimage-runtime-${LINUXDEPLOY_ARCH}"
         echo "$APPIMAGE_RUNTIME_SHA256  build/appimage-runtime-${LINUXDEPLOY_ARCH}" | sha256sum --check --strict
         chmod +x "build/linuxdeploy-${LINUXDEPLOY_ARCH}.AppImage" "build/linuxdeploy-plugin-qt-${LINUXDEPLOY_ARCH}.AppImage"
-        install -Dm644 opennow-qt/packaging/opennow-vaapi-hook.sh \
-          build/AppDir/apprun-hooks/opennow-vaapi-hook.sh
+        install -Dm644 litsnow-qt/packaging/litsnow-vaapi-hook.sh \
+          build/AppDir/apprun-hooks/litsnow-vaapi-hook.sh
         for library in libva libva-drm; do
           install -Dm644 "$(pkg-config --variable=libdir "$library")/$library.so.2" \
             "build/AppDir/usr/lib/libva-fallback/$library.so.2"
@@ -52,16 +52,16 @@ runs:
             "build/AppDir/usr/share/doc/${library}2/copyright"
         done
         export LDAI_UPDATE_INFORMATION
-        LDAI_UPDATE_INFORMATION=$(python3 opennow-qt/packaging/appimage_updates.py information \
+        LDAI_UPDATE_INFORMATION=$(python3 litsnow-qt/packaging/appimage_updates.py information \
           --channel "$BUILD_CHANNEL" --arch "$PACKAGE_ARCH")
         QMAKE="$QT_ROOT_DIR/bin/qmake" \
-        QML_SOURCES_PATHS="$PWD/opennow-qt/qml" \
+        QML_SOURCES_PATHS="$PWD/litsnow-qt/qml" \
         LDAI_RUNTIME_FILE="$PWD/build/appimage-runtime-${LINUXDEPLOY_ARCH}" \
-        LDAI_OUTPUT="OpenNOW-Qt-${OPENNOW_BUILD_VERSION}-Linux-${{ inputs.arch == 'aarch64' && 'arm64' || 'x64' }}.AppImage" \
+        LDAI_OUTPUT="Litsnow-Qt-${LITSNOW_BUILD_VERSION}-Linux-${{ inputs.arch == 'aarch64' && 'arm64' || 'x64' }}.AppImage" \
           "build/linuxdeploy-${LINUXDEPLOY_ARCH}.AppImage" \
             --appdir build/AppDir \
-            --desktop-file build/AppDir/usr/share/applications/io.github.opencloudgaming.OpenNOW.desktop \
-            --icon-file build/AppDir/usr/share/icons/hicolor/scalable/apps/io.github.opencloudgaming.OpenNOW.svg \
+            --desktop-file build/AppDir/usr/share/applications/io.github.litus007.Litsnow.desktop \
+            --icon-file build/AppDir/usr/share/icons/hicolor/scalable/apps/io.github.litus007.Litsnow.svg \
             --exclude-library 'libva.so.*' \
             --exclude-library 'libva-drm.so.*' \
             --exclude-library libglib-2.0.so.0 \
@@ -75,23 +75,23 @@ runs:
         test -f build/AppDir/usr/plugins/platforms/libqwayland-generic.so
         test -f build/AppDir/usr/plugins/wayland-shell-integration/libxdg-shell.so
         LD_LIBRARY_PATH="$PWD/build/AppDir/usr/lib:$LD_LIBRARY_PATH" \
-          python3 opennow-qt/packaging/verify_linux_package.py build/AppDir/usr/bin --libdir lib --appdir build/AppDir
-        python3 opennow-qt/packaging/appimage_updates.py verify \
+          python3 litsnow-qt/packaging/verify_linux_package.py build/AppDir/usr/bin --libdir lib --appdir build/AppDir
+        python3 litsnow-qt/packaging/appimage_updates.py verify \
           --channel "$BUILD_CHANNEL" --arch "$PACKAGE_ARCH" \
-          --appimage "OpenNOW-Qt-${OPENNOW_BUILD_VERSION}-Linux-${PACKAGE_ARCH}.AppImage"
-        mv OpenNOW-Qt-*.AppImage OpenNOW-Qt-*.AppImage.zsync build/qt-packages/
+          --appimage "Litsnow-Qt-${LITSNOW_BUILD_VERSION}-Linux-${PACKAGE_ARCH}.AppImage"
+        mv Litsnow-Qt-*.AppImage Litsnow-Qt-*.AppImage.zsync build/qt-packages/
 
     - name: Create bundled Linux DEB
       if: runner.os == 'Linux'
       shell: bash
       run: |
-        cpack --config build/opennow-qt-release/CPackConfig.cmake \
-          -D "CPACK_PROJECT_CONFIG_FILE=$PWD/opennow-qt/packaging/LinuxBundledDeb.cmake" \
-          -D "OPENNOW_APPDIR=$PWD/build/AppDir" \
+        cpack --config build/litsnow-qt-release/CPackConfig.cmake \
+          -D "CPACK_PROJECT_CONFIG_FILE=$PWD/litsnow-qt/packaging/LinuxBundledDeb.cmake" \
+          -D "LITSNOW_APPDIR=$PWD/build/AppDir" \
           -C Release -G DEB -B build/qt-packages
         debs=(build/qt-packages/*.deb)
         [[ ${#debs[@]} -eq 1 && -f "${debs[0]}" ]]
-        bash opennow-qt/packaging/verify_bundled_deb.sh "${debs[0]}"
+        bash litsnow-qt/packaging/verify_bundled_deb.sh "${debs[0]}"
 
     - name: Smoke-test Linux AppImage
       if: runner.os == 'Linux'
@@ -100,7 +100,7 @@ runs:
         APPIMAGE_EXTRACT_AND_RUN: "1"
         QT_QPA_PLATFORM: offscreen
       run: |
-        appimages=(build/qt-packages/OpenNOW-Qt-*.AppImage)
+        appimages=(build/qt-packages/Litsnow-Qt-*.AppImage)
         [[ ${#appimages[@]} -eq 1 && -f "${appimages[0]}" ]]
         env -u QT_PLUGIN_PATH -u QT_QPA_PLATFORM_PLUGIN_PATH \
           -u QML2_IMPORT_PATH -u QML_IMPORT_PATH -u LD_LIBRARY_PATH \

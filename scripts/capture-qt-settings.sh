@@ -2,7 +2,7 @@
 set -euo pipefail
 
 if [[ $# -ne 2 ]]; then
-    printf 'Usage: bash %s <built-opennow-qt> <output-directory>\n' "$0" >&2
+    printf 'Usage: bash %s <built-litsnow-qt> <output-directory>\n' "$0" >&2
     exit 2
 fi
 

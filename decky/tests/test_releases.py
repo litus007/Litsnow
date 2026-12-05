@@ -4,7 +4,7 @@ import unittest
 from unittest import mock
 
 from tests import support  # noqa: F401
-from opennow_decky import releases
+from litsnow_decky import releases
 
 RELEASE = support.github_release()
 
@@ -55,7 +55,7 @@ class ReleaseTests(unittest.TestCase):
                          lambda assets: assets[0].update(size=0),
                          lambda assets: assets[0].update(size=releases.MAX_BUNDLE_BYTES + 1),
                          lambda assets: assets[1].update(browser_download_url="https://github.com/other"),
-                         lambda assets: assets[0].update(name="OpenNOW-Qt-1.0.3-Linux-x64.flatpak")):
+                         lambda assets: assets[0].update(name="Litsnow-Qt-1.0.3-Linux-x64.flatpak")):
             release = copy.deepcopy(RELEASE)
             mutation(release["assets"])
             self.assertIsNone(releases.flatpak_asset(release, "x86_64"))

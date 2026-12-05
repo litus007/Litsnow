@@ -1,4 +1,4 @@
-# OpenNOW Qt migration
+# Lits now Qt migration
 
 This document records the migration from Electron to Qt Quick/QML. The Electron
 application and its build/package tooling have been removed at the maintainer's
@@ -11,7 +11,7 @@ source removal does not establish that they passed.
 ```text
 Qt Quick/QML shell
   -> thin Qt/C++ bridge -> linked Rust NVST runtime
-  -> versioned OpenNOW core RPC -> Rust application services
+  -> versioned Lits now core RPC -> Rust application services
 ```
 
 The QML layer owns presentation, motion, spatial focus, responsive layout and
@@ -31,7 +31,7 @@ stream without creating another application window or presenter process.
 
 - [x] Select Qt Quick/QML with a Rust application core.
 - [x] Confirm Qt Quick, Quick Controls and SDL3 are available in development.
-- [x] Inventory the current Paper `OpenNOW Socket / OpenNOW V3` page: 24 V3 app-state artboards, three teaser compositions and one site composition (28 total).
+- [x] Inventory the current Paper `Lits now Socket / Lits now V3` page: 24 V3 app-state artboards, three teaser compositions and one site composition (28 total).
 - [x] Inventory the Electron renderer, main-process and native-streamer boundaries.
 - [x] Record a local Linux release checkpoint: five first-frame samples of 1,334/1,291/1,315/1,310/1,303 ms (1,310 ms median) and a 26 MiB application payload before Qt runtime deployment and bundled-FFmpeg expansion. The observed GPU-less-container RSS is retained as diagnostic data, not a representative performance result.
 - [ ] Prove a real native stream with a composited QML guide overlay on every OS.
@@ -89,7 +89,7 @@ stream without creating another application window or presenter process.
 
 ### 4. Versioned shell/core boundary
 
-- [x] Capture all `OpenNowApi` requests, responses and events in schemas.
+- [x] Capture all `LitsnowApi` requests, responses and events in schemas.
 - [x] Add protocol version negotiation and incompatible-version diagnostics.
 - [x] Add request IDs, cancellation, deadlines and bounded event queues.
 - [x] Add typed structured errors without leaking credentials or raw responses.
@@ -128,7 +128,7 @@ stream without creating another application window or presenter process.
 - [x] Present native decoder frames inside the Qt scene graph on Windows, macOS, X11 and Wayland.
   QML menus, stats, reconnect and error states compose above live video without child HWNDs, paired
   windows or presenter hide/show ordering. Cross-OS live GPU interop remains an acceptance gate.
-- [x] Replace the streamer subprocess with a bounded C FFI linked into `opennow-qt`; preserve the
+- [x] Replace the streamer subprocess with a bounded C FFI linked into `litsnow-qt`; preserve the
   protocol-v5 engine contract internally without packaging a helper executable.
 - [x] Preserve hardware decode selection and safe fallback behavior for every negotiable codec. NVST
   H.264/H.265/AV1 profiles, strict automatic/hardware/software selection, prelaunch capability
@@ -221,8 +221,8 @@ codec-specific tracking, main-thread configuration commands, reconfiguration and
 handling. Full wrapper linking and execution require the Apple SDK and therefore still run only
 on the macOS CI/hardware gate.
 
-The Qt target links `opennow-streamer-ffi` as an in-process Rust shared library and packages no
-`opennow-streamer` executable. `opennow-core` remains a separate account/session service, but it
+The Qt target links `litsnow-streamer-ffi` as an in-process Rust shared library and packages no
+`litsnow-streamer` executable. `litsnow-core` remains a separate account/session service, but it
 only prepares the normalized NVST launch context; Qt sends media lifecycle and input commands to
 the linked runtime. The native launch context carries exactly the CloudMatch codec configured for
 the active decoder, and explicit HEVC/AV1 sessions remain available only where the linked backend
@@ -238,7 +238,7 @@ The Diagnostics screen now exports both a human-readable redacted report and a d
 machine-readable live-acceptance manifest. The latter hashes the screenshot, recording and
 thumbnail, records ten-minute NVST streaming, first-frame, guide/input ownership, surface,
 recording, recovery and error checks, and excludes session/process identifiers, endpoints,
-executable paths and local media paths. The packaged `opennow-acceptance-verify` tool combines that
+executable paths and local media paths. The packaged `litsnow-acceptance-verify` tool combines that
 manifest with both hardware performance reports, the explicit manual-attestation template and all
 required platform packages; it fails closed on any false/mismatched gate and emits a path-free
 verification result.

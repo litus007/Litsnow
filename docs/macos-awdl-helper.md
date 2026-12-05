@@ -1,6 +1,6 @@
 # macOS AWDL helper
 
-OpenNOW can keep `awdl0` down during streaming through an optional root LaunchDaemon.
+Lits now can keep `awdl0` down during streaming through an optional root LaunchDaemon.
 The setting is off by default. Installing the helper requires administrator approval,
 and installing it does not itself start suppression. Setup and streaming remain
 available when the helper is absent or fails.
@@ -22,14 +22,14 @@ It registers the plist with `launchctl bootstrap system`.
 
 | Item | Path or value |
 | --- | --- |
-| Cargo package and binary | `opennow-awdl-helper` |
-| Bundled executable | `OpenNOW.app/Contents/Helpers/opennow-awdl-helper` |
-| Bundled LaunchDaemon plist | `OpenNOW.app/Contents/Resources/opennow-awdl.plist` |
-| Installed executable | `/Library/PrivilegedHelperTools/io.github.opencloudgaming.OpenNOW.awdl-helper` |
-| Installed plist | `/Library/LaunchDaemons/io.github.opencloudgaming.OpenNOW.awdl.plist` |
-| LaunchDaemon label | `io.github.opencloudgaming.OpenNOW.awdl` |
-| Socket | `/var/run/opennow-awdl/control.sock` |
-| Recovery journal | `/var/db/opennow-awdl/restore` |
+| Cargo package and binary | `litsnow-awdl-helper` |
+| Bundled executable | `Litsnow.app/Contents/Helpers/litsnow-awdl-helper` |
+| Bundled LaunchDaemon plist | `Litsnow.app/Contents/Resources/litsnow-awdl.plist` |
+| Installed executable | `/Library/PrivilegedHelperTools/io.github.litus007.Litsnow.awdl-helper` |
+| Installed plist | `/Library/LaunchDaemons/io.github.litus007.Litsnow.awdl.plist` |
+| LaunchDaemon label | `io.github.litus007.Litsnow.awdl` |
+| Socket | `/var/run/litsnow-awdl/control.sock` |
+| Recovery journal | `/var/db/litsnow-awdl/restore` |
 
 The installed executable is `root:wheel`, mode `0755`. The installed plist is
 `root:wheel`, mode `0644`. Its only `ProgramArguments` entry is the executable path.
@@ -40,7 +40,7 @@ The service remains idle without an authorized lease.
 The app can be user-owned, including a Finder drag-and-drop installation.
 Hash verification prevents a changed snapshot from being installed after approval.
 It does not authenticate the app's publisher. The administrator approves the helper
-bytes selected by the running app, so install only from a copy of OpenNOW you trust.
+bytes selected by the running app, so install only from a copy of Lits now you trust.
 The installed paths and their parent directories must remain root-owned, non-symlink,
 and non-group-writable and non-world-writable. The installer rejects unsafe destinations.
 It uses fixed system command paths and starts its installer shell with an empty
@@ -68,7 +68,7 @@ profile, rather than the streamer's always-Release profile. The crate needs only
 the standard library and `libc`; the installed executable must not depend on Qt,
 SDL, FFmpeg, the app bundle, or a development library path.
 
-The helper has signing identifier `io.github.opencloudgaming.OpenNOW.awdl-helper`.
+The helper has signing identifier `io.github.litus007.Litsnow.awdl-helper`.
 The ad-hoc packaging path signs the helper before sealing the outer app and runs
 `codesign --verify --deep --strict`. Ad-hoc signatures protect bundle integrity but
 do not identify a publisher or provide notarization. Administrator approval is the
@@ -107,7 +107,7 @@ journal is an error, not permission to assume the interface was originally down.
 
 Uninstall must release leases and confirm recovery before removing the service.
 If restoration fails, retain the executable, plist, and journal so launchd can retry.
-Never delete `/var/db/opennow-awdl/restore` to dismiss an error. An app removal does
+Never delete `/var/db/litsnow-awdl/restore` to dismiss an error. An app removal does
 not remove these system files, so select **Remove helper…** in **Settings → Network** first.
 
 ## Security boundary
@@ -129,16 +129,16 @@ Peer-user authentication is not application authentication. Another process runn
 as the current console user can request suppression. This can disrupt Continuity,
 but does not provide an arbitrary root command. Ad-hoc support makes a stable
 Developer ID client requirement unavailable. Treat the installed helper as a
-user-approved system-wide capability, not as a private channel available only to OpenNOW.
+user-approved system-wide capability, not as a private channel available only to Lits now.
 
 ## Diagnose recovery
 
-End every OpenNOW session before troubleshooting. Inspect the daemon and interface:
+End every Lits now session before troubleshooting. Inspect the daemon and interface:
 
 ```sh
-	sudo /bin/launchctl print system/io.github.opencloudgaming.OpenNOW.awdl
+	sudo /bin/launchctl print system/io.github.litus007.Litsnow.awdl
 	/sbin/ifconfig awdl0
-	sudo /usr/bin/stat -f '%Su:%Sg %Lp %N' /var/db/opennow-awdl/restore
+	sudo /usr/bin/stat -f '%Su:%Sg %Lp %N' /var/db/litsnow-awdl/restore
 ```
 
 The journal should be absent after successful recovery. A missing `awdl0` interface
@@ -146,13 +146,13 @@ is not proof that a pending restoration succeeded. If a valid journal remains,
 restart the installed service so it can retry recovery before taking new leases:
 
 ```sh
-	sudo /bin/launchctl kickstart -k system/io.github.opencloudgaming.OpenNOW.awdl
+	sudo /bin/launchctl kickstart -k system/io.github.litus007.Litsnow.awdl
 ```
 
 If recovery still fails, keep the journal and the installed service. Do not run a
 blanket `ifconfig awdl0 up` command on a Mac where the interface was already down.
 Manual restoration needs an administrator to confirm the saved state and the cause
-of failure. After restoration succeeds, retry uninstall through OpenNOW.
+of failure. After restoration succeeds, retry uninstall through Lits now.
 
 See [macOS AWDL acceptance](qt-acceptance.md#macos-awdl-helper) for the real-device
 checks required before shipping this helper.

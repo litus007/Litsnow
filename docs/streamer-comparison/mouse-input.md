@@ -4,29 +4,29 @@
 
 This is why aim feels different.
 
-Official GFN and OpenNOW both use SDL plus a dedicated Windows Raw Input thread. Official then tells the host how to interpret those deltas with a type 10 mouse-settings frame. OpenNOW sends the same frame, encoded from the decompiled serializer.
+Official GFN and Lits now both use SDL plus a dedicated Windows Raw Input thread. Official then tells the host how to interpret those deltas with a type 10 mouse-settings frame. Lits now sends the same frame, encoded from the decompiled serializer.
 
-Every official focus change in `geronimo.log` sends `accel=0, speed=10`. Session start also logs `Disabling session mouse acceleration`. OpenNOW's proven activation chain sends enable-input, cursor capture `0x0308`, cursor tracking `0x030d`, and window state 19. Official also sends type 10 whenever its settings source or values change and again on upstream ready. In raw-relative mode the Windows values are the local `SPI_GETMOUSE` acceleration flag and `SPI_GETMOUSESPEED`, so official is not always `accel=0`. See [features.md](features.md).
+Every official focus change in `geronimo.log` sends `accel=0, speed=10`. Session start also logs `Disabling session mouse acceleration`. Lits now's proven activation chain sends enable-input, cursor capture `0x0308`, cursor tracking `0x030d`, and window state 19. Official also sends type 10 whenever its settings source or values change and again on upstream ready. In raw-relative mode the Windows values are the local `SPI_GETMOUSE` acceleration flag and `SPI_GETMOUSESPEED`, so official is not always `accel=0`. See [features.md](features.md).
 
-OpenNOW publishes the same values from the embedded capture owner and sends them on change and after every input-ready. How the seat applies them is unverified.
+Lits now publishes the same values from the embedded capture owner and sends them on change and after every input-ready. How the seat applies them is unverified.
 
 ## Key concepts
 
-**Type 7 vs type 5.** NVST remote input. Type 7 is relative `i16` dx/dy. Type 5 is absolute x/y plus viewport size. Official and OpenNOW use the same type numbers.
+**Type 7 vs type 5.** NVST remote input. Type 7 is relative `i16` dx/dy. Type 5 is absolute x/y plus viewport size. Official and Lits now use the same type numbers.
 
-**Cursor ID 0.** Official system cursor ID 0 with coords (0,0) means lock, hide, relative. OpenNOW treats predefined message type 0 and cursor id 0 as `RemoteCursorState::Hidden` and enters SDL relative mode.
+**Cursor ID 0.** Official system cursor ID 0 with coords (0,0) means lock, hide, relative. Lits now treats predefined message type 0 and cursor id 0 as `RemoteCursorState::Hidden` and enters SDL relative mode.
 
 **Feature type 10.** Official NVB mouse settings. Logged as `Update feature type: 10` next to `accel=0, speed=10`. Remote-input type 25, accel then speed as BE u32. See [features.md](features.md).
 
-**Feature type 8.** Track remote cursor image. OpenNOW `COMMAND_TRACK_REMOTE_CURSOR_IMAGE` `0x030d`. Official logs enable type 8 once the session is ready.
+**Feature type 8.** Track remote cursor image. Lits now `COMMAND_TRACK_REMOTE_CURSOR_IMAGE` `0x030d`. Official logs enable type 8 once the session is ready.
 
-**`tune_relative_mouse`.** OpenNOW client-side scale and optional accel, applied only to type 7, at packet build time. Sensitivity default 1.0. Acceleration default 1.0, which is a no-op. The 150% setting on `dx=100` becomes 160. `OnceLock` means the first env read wins until process restart.
+**`tune_relative_mouse`.** Lits now client-side scale and optional accel, applied only to type 7, at packet build time. Sensitivity default 1.0. Acceleration default 1.0, which is a no-op. The 150% setting on `dx=100` becomes 160. `OnceLock` means the first env read wins until process restart.
 
-## How OpenNOW captures
+## How Lits now captures
 
-Qt always launches with `OPENNOW_NATIVE_INPUT_OWNER=native` and `OPENNOW_NATIVE_EXTERNAL_RENDERER=1`.
+Qt always launches with `LITSNOW_NATIVE_INPUT_OWNER=native` and `LITSNOW_NATIVE_EXTERNAL_RENDERER=1`.
 
-Windows starts `WindowsRawInputController` on thread `opennow-raw-input`, priority above normal, `HWND_MESSAGE` class `OpenNOWRawInput`.
+Windows starts `WindowsRawInputController` on thread `litsnow-raw-input`, priority above normal, `HWND_MESSAGE` class `LitsnowRawInput`.
 
 Register:
 
@@ -48,7 +48,7 @@ SDL still owns grab, hide, and absolute coordinates. Hints:
 - `SDL_MOUSE_RELATIVE_MODE_WARP=0`
 - `SDL_MOUSE_RELATIVE_SCALING=0`
 
-After SDL toggles relative mode, OpenNOW posts `WM_APP+1` and re-registers the mouse onto the message window so SDL does not keep the deltas.
+After SDL toggles relative mode, Lits now posts `WM_APP+1` and re-registers the mouse onto the message window so SDL does not keep the deltas.
 
 Hidden cursor, type 0 id 0, plus focus. Grab on, relative mode on, cursor hidden. Raw Input sends type 7.
 
@@ -75,7 +75,7 @@ From `geronimo.log` and `debug.log`:
 
 ## Settings
 
-| Key | OpenNOW | Official |
+| Key | Lits now | Official |
 |---|---|---|
 | Host accel / speed | Type 25: local SPI values in raw-relative mode on Windows, else `0` / `10` | Same rule; macOS maps `com.apple.mouse.scaling` |
 | Session accel disable | Never logged | `Disabling session mouse acceleration` at start |
@@ -102,21 +102,21 @@ NVST wrap is `COMMAND_REMOTE_INPUT` `0x0206`. Absolute encode injects flags `0x0
 
 ## Why it feels different
 
-1. **Host curve.** OpenNOW now sends the official type 10 settings. The frame is serializer-derived rather than captured, and its effect on the seat is unverified.
-2. **Client curve.** OpenNOW can scale type 7 before send. Official logs imply raw counts.
+1. **Host curve.** Lits now now sends the official type 10 settings. The frame is serializer-derived rather than captured, and its effect on the seat is unverified.
+2. **Client curve.** Lits now can scale type 7 before send. Official logs imply raw counts.
 3. **i16 split.** A large HID burst becomes several type-7 packets. Official may keep a wider delta.
 4. **Foreground filter.** The embedded Windows capture binds Raw Input ownership to the Qt window and pauses capture while an overlay owns input. Official's async thread is also focus-scoped, but it restarts on window state 19 and resends alternate settings.
-5. **Binary cursor mode.** Official has visible-unlocked, visible-warped, and hidden-locked. OpenNOW has hidden versus visible. Custom bitmap id 0 stays visible.
+5. **Binary cursor mode.** Official has visible-unlocked, visible-warped, and hidden-locked. Lits now has hidden versus visible. Custom bitmap id 0 stays visible.
 6. **Qt owns pointer state** while the embedded Raw Input controller owns relative motion. Official may keep lock inside `RawInputController`.
 7. **Drain stalls.** Encode and SCTP share the NVST event thread. A hitch batches then bursts. The 300 ms unordered lifetime exists because ordered PR-SCTP already felt like delayed catch-up.
 
 ## Where things live
 
-- Raw Input. `native/opennow-streamer/crates/opennow-streamer-platform/src/windows_raw_input.rs`
-- Embedded capture ownership. `native/opennow-streamer/crates/opennow-streamer-platform/src/embedded_input.rs`
-- Tuning and packet. `native/opennow-streamer/crates/opennow-streamer-core/src/lib.rs` `tune_relative_mouse`, `captured_input_packet`
-- NVST encode and channels. `native/opennow-streamer/crates/opennow-streamer-transport/src/nvst_input.rs`
-- Qt input bridge. `opennow-qt/src/streaming/NativeStreamRuntime.cpp`
+- Raw Input. `native/litsnow-streamer/crates/litsnow-streamer-platform/src/windows_raw_input.rs`
+- Embedded capture ownership. `native/litsnow-streamer/crates/litsnow-streamer-platform/src/embedded_input.rs`
+- Tuning and packet. `native/litsnow-streamer/crates/litsnow-streamer-core/src/lib.rs` `tune_relative_mouse`, `captured_input_packet`
+- NVST encode and channels. `native/litsnow-streamer/crates/litsnow-streamer-transport/src/nvst_input.rs`
+- Qt input bridge. `litsnow-qt/src/streaming/NativeStreamRuntime.cpp`
 
 ## Gotchas
 

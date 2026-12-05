@@ -4,7 +4,7 @@ import { ReactElement, useEffect, useState } from "react";
 import { FaChevronRight, FaDownload, FaExternalLinkAlt, FaInfoCircle, FaPlay, FaSlidersH, FaTimes } from "react-icons/fa";
 import { backend, InstallProgress, Status, StreamValues } from "../backend";
 import { errorText, installSummary, phase, streamSummary } from "../format";
-import { closeOpenNOW, launchGame, launchOpenNOW } from "../opennow";
+import { closeLitsnow, launchGame, launchLitsnow } from "../litsnow";
 import { ROUTE } from "../routes";
 import { refresh, useSnapshot } from "../store";
 import { StoreIcon } from "../stores";
@@ -13,7 +13,7 @@ import { Labelled } from "./StatusDot";
 const QUICK_LAUNCH_LIMIT = 5;
 
 function report(error: unknown) {
-  toaster.toast({ title: "OpenNOW", body: errorText(error) });
+  toaster.toast({ title: "Litsnow", body: errorText(error) });
 }
 
 export function openPage(page: string) {
@@ -47,7 +47,7 @@ export function InstallProgressRows({ progress }: { progress: InstallProgress })
         <ProgressBarWithInfo
           nProgress={measured ? progress.fraction * 100 : undefined}
           indeterminate={!measured}
-          sOperationText={downloading ? "Downloading OpenNOW " + progress.version : "Installing OpenNOW " + progress.version}
+          sOperationText={downloading ? "Downloading Litsnow " + progress.version : "Installing Litsnow " + progress.version}
           bottomSeparator="none"
         />
       </PanelSectionRow>
@@ -92,14 +92,14 @@ function Notice({ title, body }: { title: string; body: string }) {
 
 function Header({ status }: { status: Status }) {
   const current = phase(status);
-  const install = (nightly?: boolean) => backend.installOpenNOW(nightly).then(refresh).catch(report);
+  const install = (nightly?: boolean) => backend.installLitsnow(nightly).then(refresh).catch(report);
   return (
     <PanelSection>
       {current === "missing" && (
         <>
-          <Notice title="OpenNOW isn't installed" body="Install the official OpenNOW Flatpak to play GeForce NOW from Game Mode." />
+          <Notice title="Litsnow isn't installed" body="Install the official Litsnow Flatpak to play GeForce NOW from Game Mode." />
           <PanelSectionRow>
-            <ButtonItem layout="below" onClick={() => install(false)}>{withIcon(<FaDownload />, "Install OpenNOW")}</ButtonItem>
+            <ButtonItem layout="below" onClick={() => install(false)}>{withIcon(<FaDownload />, "Install Litsnow")}</ButtonItem>
           </PanelSectionRow>
           <PanelSectionRow>
             <ButtonItem layout="below" description="Newest build from the dev branch. Updates follow nightlies too." onClick={() => install(true)}>
@@ -115,7 +115,7 @@ function Header({ status }: { status: Status }) {
         </PanelSectionRow>
       )}
       {current === "signedOut" && (
-        <Notice title="Sign in from OpenNOW" body="OpenNOW handles your NVIDIA account. Launch it once and sign in there." />
+        <Notice title="Sign in from Litsnow" body="Litsnow handles your NVIDIA account. Launch it once and sign in there." />
       )}
       {current === "update" && (
         <PanelSectionRow>
@@ -126,19 +126,19 @@ function Header({ status }: { status: Status }) {
         <>
           <PanelSectionRow>
             <ButtonItem layout="below" onClick={() => Navigation.CloseSideMenus()}>
-              {withIcon(<FaExternalLinkAlt />, "Return to OpenNOW")}
+              {withIcon(<FaExternalLinkAlt />, "Return to Litsnow")}
             </ButtonItem>
           </PanelSectionRow>
           <PanelSectionRow>
-            <ButtonItem layout="below" description="Stream settings are locked while OpenNOW runs." onClick={() => closeOpenNOW().catch(report)}>
-              {withIcon(<FaTimes />, "Close OpenNOW")}
+            <ButtonItem layout="below" description="Stream settings are locked while Litsnow runs." onClick={() => closeLitsnow().catch(report)}>
+              {withIcon(<FaTimes />, "Close Litsnow")}
             </ButtonItem>
           </PanelSectionRow>
         </>
       )}
       {(current === "ready" || current === "signedOut" || current === "update") && (
         <PanelSectionRow>
-          <ButtonItem layout="below" onClick={() => launchOpenNOW().catch(report)}>{withIcon(<FaPlay />, "Launch OpenNOW")}</ButtonItem>
+          <ButtonItem layout="below" onClick={() => launchLitsnow().catch(report)}>{withIcon(<FaPlay />, "Launch Litsnow")}</ButtonItem>
         </PanelSectionRow>
       )}
     </PanelSection>

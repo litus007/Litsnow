@@ -33,9 +33,9 @@ jobs:
       - name: Test build and packaging contracts
         run: |
           python3 -m venv "$RUNNER_TEMP/qt-contracts"
-          "$RUNNER_TEMP/qt-contracts/bin/python" -m pip install -r opennow-qt/packaging/icon-requirements.txt
-          "$RUNNER_TEMP/qt-contracts/bin/python" -m unittest discover -s opennow-qt/tests -p 'test_*.py'
-      - name: Validate localization
-        run: |
-          npm run locales:check
-          node --test scripts/check-translations.test.mjs scripts/check-keyboard-layouts.test.mjs
+          "$RUNNER_TEMP/qt-contracts/bin/python" -m pip install -r litsnow-qt/packaging/icon-requirements.txt
+          "$RUNNER_TEMP/qt-contracts/bin/python" -m unittest discover -s litsnow-qt/tests -p 'test_*.py'
+      - name: Validate localization keys, placeholders, and QML sources
+        run: npm run locales:check
+      - name: Test the localization checks
+        run: node --test scripts/check-translations.test.mjs scripts/check-keyboard-layouts.test.mjs

@@ -1,0 +1,39 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+  <sys:String x:Key="LOCLitsnow_SettingsHelpLabel">Help</sys:String>
+  <sys:String x:Key="LOCLitsnow_MenuItemUpdateStatusDescription">Update Litsnow-compatible games</sys:String>
+  <sys:String x:Key="LOCLitsnow_MenuItemOpenDatabaseBrowserDescription">Open GeForce NOW database browser</sys:String>
+  <sys:String x:Key="LOCLitsnow_UpdatingProgressMessage">Updating Litsnow-compatible games...</sys:String>
+  <sys:String x:Key="LOCLitsnow_DownloadingDatabaseProgressMessage">Downloading GeForce NOW database...</sys:String>
+  <sys:String x:Key="LOCLitsnow_UpdateResults1Message" xml:space="preserve">Litsnow-compatible games in library: {0}
+
+Added &quot;{1}&quot; feature to {2} games.
+Removed &quot;{3}&quot; feature from {4} games.</sys:String>
+  <sys:String x:Key="LOCLitsnow_UpdateResults3Message" xml:space="preserve">
+
+Marked {0} games as installed.</sys:String>
+  <sys:String x:Key="LOCLitsnow_ExecuteOnStartupSetting">Update compatible games on Playnite startup</sys:String>
+  <sys:String x:Key="LOCLitsnow_ExecuteOnLibraryUpdateSetting">Update compatible games on library update</sys:String>
+  <sys:String x:Key="LOCLitsnow_ShowPlayActionsOnLaunchSetting">Show action to launch compatible games via Litsnow</sys:String>
+  <sys:String x:Key="LOCLitsnow_ShowActionForAlreadyInstalledGamesSetting">Only show action for games that are not already installed by their libraries</sys:String>
+  <sys:String x:Key="LOCLitsnow_MarkCompatibleGamesAsInstalledSetting">Mark compatible games as installed during sync</sys:String>
+  <sys:String x:Key="LOCLitsnow_ShowPlayActionsOnLaunchSettingTooltip">Games without an installation directory set are treated as not installed by their libraries.</sys:String>
+  <sys:String x:Key="LOCLitsnow_SettingsImportDatabaseToLibrary">Import owned cloud-compatible games as separate Litsnow library entries</sys:String>
+  <sys:String x:Key="LOCLitsnow_SettingsImportDatabaseToLibraryNote">Ownership is inferred from games already imported by other Playnite libraries.</sys:String>
+  <sys:String x:Key="LOCLitsnow_SettingsLitsnowExecutablePathLabel">Litsnow executable path</sys:String>
+  <sys:String x:Key="LOCLitsnow_SettingsBrowseExecutableLabel">Browse...</sys:String>
+  <sys:String x:Key="LOCLitsnow_ControllerLaunchInLitsnow">Launch via Litsnow</sys:String>
+  <sys:String x:Key="LOCLitsnow_NotificationMessageMarkedInstalledResults">Litsnow Library: Marked {0} games as installed.</sys:String>
+  <sys:String x:Key="LOCLitsnow_NotificationMessage">Litsnow executable not found at {0}.</sys:String>
+  <sys:String x:Key="LOCLitsnow_DatabaseBrowserWindowTitle">GeForce NOW database browser</sys:String>
+  <sys:String x:Key="LOCLitsnow_DatabaseBrowserContextMenuItemCopyVariantTitle">Copy name to clipboard</sys:String>
+  <sys:String x:Key="LOCLitsnow_DatabaseBrowserSearchLabel">Search:</sys:String>
+  <sys:String x:Key="LOCLitsnow_DatabaseBrowserStoreSearchLabel">Store:</sys:String>
+  <sys:String x:Key="LOCLitsnow_DatabaseBrowserNameLabel">Name</sys:String>
+  <sys:String x:Key="LOCLitsnow_DatabaseBrowserGeForceIdLabel">GeForce NOW Id</sys:String>
+  <sys:String x:Key="LOCLitsnow_DatabaseBrowserStoreLabel">Store</sys:String>
+  <sys:String x:Key="LOCLitsnow_DatabaseBrowserStoreIdLabel">Store Id</sys:String>
+  <sys:String x:Key="LOCLitsnow_SettingsLibraryHeaderLabel">Library</sys:String>
+  <sys:String x:Key="LOCLitsnow_SettingsOtherLibrariesHeaderLabel">Other libraries</sys:String>
+</ResourceDictionary>

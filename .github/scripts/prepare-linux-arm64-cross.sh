@@ -1,7 +1,7 @@
 set -euo pipefail
 
 [[ "$(uname -m)" == x86_64 ]]
-root="${RUNNER_TEMP:?}/opennow-arm64-sdk"
+root="${RUNNER_TEMP:?}/litsnow-arm64-sdk"
 sysroot="$root/sysroot"
 tools="$root/tools"
 mkdir -p "$root/apt/lists/partial" "$root/apt/archives/partial" "$sysroot" "$tools"
@@ -70,9 +70,9 @@ dpkg-query -W -f='${binary:Package}=${Version}\n' '*aarch64-linux-gnu*' '*-arm64
   | sort >> "$root/packages.txt"
 identity=$(sha256sum "$root/packages.txt" | cut -d ' ' -f 1)
 {
-  echo "OPENNOW_ARM64_SYSROOT=$sysroot"
-  echo "OPENNOW_ARM64_TOOLS=$tools"
-  echo "OPENNOW_ARM64_SDK_ID=$identity"
+  echo "LITSNOW_ARM64_SYSROOT=$sysroot"
+  echo "LITSNOW_ARM64_TOOLS=$tools"
+  echo "LITSNOW_ARM64_SDK_ID=$identity"
   echo "CC_aarch64_unknown_linux_gnu=$tools/aarch64-linux-gnu-gcc"
   echo "CXX_aarch64_unknown_linux_gnu=$tools/aarch64-linux-gnu-g++"
   echo "AR_aarch64_unknown_linux_gnu=aarch64-linux-gnu-ar"

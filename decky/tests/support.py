@@ -9,8 +9,8 @@ sys.path.insert(0, str(ROOT))
 
 def selected_asset(version="1.0.4", arch="x64", size=6, manifest_size=512):
     tag = "v" + version
-    name = f"OpenNOW-Qt-{version}-Linux-{arch}.flatpak"
-    base = f"https://github.com/OpenCloudGaming/OpenNOW/releases/download/{tag}/"
+    name = f"Litsnow-Qt-{version}-Linux-{arch}.flatpak"
+    base = f"https://github.com/litus007/Litsnow/releases/download/{tag}/"
     return {"tag": tag, "version": version, "architecture": arch, "name": name, "url": base + name, "size": size,
             "manifest": {"name": name + ".manifest.json", "url": base + name + ".manifest.json", "size": manifest_size}}
 

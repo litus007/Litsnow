@@ -1,6 +1,6 @@
 # Flight controls and wheels
 
-OpenNOW's Qt application forwards allowlisted flight controls and wheels as raw HID devices through the native NVST input transport. It does not convert them to Xbox controllers. Physical I/O belongs to `ControllerInput`'s HID worker. The Rust HID crate owns registration, bounded queues, report release, and session lifetime.
+Lits now's Qt application forwards allowlisted flight controls and wheels as raw HID devices through the native NVST input transport. It does not convert them to Xbox controllers. Physical I/O belongs to `ControllerInput`'s HID worker. The Rust HID crate owns registration, bounded queues, report release, and session lifetime.
 
 ## Device allowlist
 
@@ -21,7 +21,7 @@ Known keyboard, keypad, pointer, mouse, and digitizer collections remain outside
 
 ## Registration and reports
 
-Generic request IDs use 10 through 254. Synthesized Sony IDs use 6 through 9. OpenNOW waits for the server's attach response before forwarding reports with the assigned ID. Request IDs are not reused within a session, so late responses cannot attach a replacement device accidentally. Exhausting that range refuses further registrations and logs that a new session is required. An assigned server ID can be reused only after its detach was queued and a later attach received fresh approval on the ordered reliable channel.
+Generic request IDs use 10 through 254. Synthesized Sony IDs use 6 through 9. Lits now waits for the server's attach response before forwarding reports with the assigned ID. Request IDs are not reused within a session, so late responses cannot attach a replacement device accidentally. Exhausting that range refuses further registrations and logs that a new session is required. An assigned server ID can be reused only after its detach was queued and a later attach received fresh approval on the ordered reliable channel.
 
 The attach event uses control 1, flags `0xF`, and big-endian VID, PID, revision, and `customId` words. `customId` is zero for this path. Removal uses control 3. These words are not HID usage page and usage, and `customId` is not the report's interface number. The report descriptor is read locally for release and output routing; it is not appended to this attach event.
 
@@ -49,7 +49,7 @@ HID polling continues when gameplay capture is disabled. Forwarding stops on foc
 
 A missing, malformed, or unsupported descriptor causes detach on capture loss and a fresh attach on resume instead of an invented neutral report. The next polled report can be forwarded after admission. Device removal and session end detach the device. Incarnations and platform arrival identities distinguish rapid reconnects from the old device, even when its path and physical port are reused. Ambiguous composite routing, oversized descriptors, and missing physical or arrival identity fail closed.
 
-On Linux, a nonempty SDL serial must exactly match either the USB ancestor's `serial` or the HID ancestor's `HID_UNIQ` on the same sysfs path. [SDL HIDAPI reads `HID_UNIQ`](https://github.com/libsdl-org/SDL/blob/release-3.2.20/src/hidapi/linux/hid.c), while the [Logitech HID++ driver can replace it with a device-information serial](https://github.com/torvalds/linux/blob/v6.17/drivers/hid/hid-logitech-hidpp.c). That serial can differ from the USB descriptor serial, as reported for the G920 in [#1258](https://github.com/OpenCloudGaming/OpenNOW/issues/1258). OpenNOW validates the serial against its source rather than normalizing unrelated identifiers or ignoring mismatches for a wheel model. USB VID/PID, the physical sysfs parent, and the per-arrival path and inode checks still apply, including when the device is opened.
+On Linux, a nonempty SDL serial must exactly match either the USB ancestor's `serial` or the HID ancestor's `HID_UNIQ` on the same sysfs path. [SDL HIDAPI reads `HID_UNIQ`](https://github.com/libsdl-org/SDL/blob/release-3.2.20/src/hidapi/linux/hid.c), while the [Logitech HID++ driver can replace it with a device-information serial](https://github.com/torvalds/linux/blob/v6.17/drivers/hid/hid-logitech-hidpp.c). That serial can differ from the USB descriptor serial, as reported for the G920 in [#1258](https://github.com/litus007/Litsnow/issues/1258). Lits now validates the serial against its source rather than normalizing unrelated identifiers or ignoring mismatches for a wheel model. USB VID/PID, the physical sysfs parent, and the per-arrival path and inode checks still apply, including when the device is opened.
 
 There are at most eight logical sources and 16 interfaces per source. Descriptors are limited to 4,096 bytes and reports to 256 bytes. Each native source queue holds at most 64 reports and 16 KiB. The output queue holds at most 32 commands and 8 KiB. Overflow retires the affected source instead of discarding a release. Physical-device discovery and blocking output operations stay off the GUI and render threads.
 
@@ -68,9 +68,9 @@ The implementation uses static analysis of the supplied clients. No GFN executab
 | Public allowlist | Geronimo settings and controller initialization | Geronimo default constructor `0x72320` |
 | DS4 and DS5 mask meanings | Geronimo `0x1800E0660` | Separate generic controller creation |
 
-The reference polling period is 4 ms. Its coalescing can discard intermediate joystick states; OpenNOW uses bounded ordered report queues instead. Descriptor-derived capture release is an OpenNOW safety policy. The reference capture gate alone does not establish remote neutralization.
+The reference polling period is 4 ms. Its coalescing can discard intermediate joystick states; Lits now uses bounded ordered report queues instead. Descriptor-derived capture release is an Lits now safety policy. The reference capture gate alone does not establish remote neutralization.
 
-`expandSessionParamsMetaDataWithGenericHid` at Windows `0x1800C76D0` adds `TrueForceEnabled` and an entire local `RIDevices.json` object only for internal users. It does not build that object from attached public devices. OpenNOW does not add this metadata. The internal JSON descriptor schema, a separate generic-HID DESCRIBE capability, and the initial CloudMatch HID-inventory population were not established and are not guessed.
+`expandSessionParamsMetaDataWithGenericHid` at Windows `0x1800C76D0` adds `TrueForceEnabled` and an entire local `RIDevices.json` object only for internal users. It does not build that object from attached public devices. Lits now does not add this metadata. The internal JSON descriptor schema, a separate generic-HID DESCRIBE capability, and the initial CloudMatch HID-inventory population were not established and are not guessed.
 
 ## Physical validation still required
 
@@ -83,7 +83,7 @@ default. Qt changes routing only after the setting write is confirmed. When it
 is off, mapped SDL devices become controllers and unmapped devices are ignored.
 The connected list distinguishes detection (`ready`) from a verified server
 attach (`active`) and refusal (`declined`). On Linux, a device whose hidraw node
-OpenNOW cannot open for reading and writing shows `no-access`; the HID worker
+Lits now cannot open for reading and writing shows `no-access`; the HID worker
 checks access on every discovery scan and retries once a udev rule grants it.
 A device SDL reports with an allowlisted VID:PID but no matching hidraw source
 shows `no-hid-path`: it cannot be forwarded and stays out of the gamepad path
@@ -149,9 +149,9 @@ IDs include G PRO and RS50, so the UI does not collapse them into G29/G920/G923.
 
 ### Visual acceptance
 
-The reference is [Paper → OpenNOW → Settings](https://app.paper.design/file/01M11SPTRPMYQB9S9AX948A6WH/p-H-1),
+The reference is [Paper → Lits now → Settings](https://app.paper.design/file/01M11SPTRPMYQB9S9AX948A6WH/p-H-1),
 the Flight controls row of artboards. Run
-`ctest --test-dir build/opennow-qt -R '^qml-flight-controls-' --output-on-failure`.
+`ctest --test-dir build/litsnow-qt -R '^qml-flight-controls-' --output-on-failure`.
 Screenshot fixtures use `--smoke-test --allow-multiple-instances --desktop
 --smoke-flight-controls --flight-state STATE --reduced-motion --screenshot PATH`.
 Settings states use `--route settings-input`; stream states use `--route stream`.

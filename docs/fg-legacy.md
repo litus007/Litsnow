@@ -1,14 +1,14 @@
 # Native frame generation
 
 Normal Windows and non-Windows releases use the block-matching motion interpolator in
-`opennow-qt/src/streaming/rendering/StreamFrameInterpolator.cpp`. It uses QRhi vertex/fragment passes, including
+`litsnow-qt/src/streaming/rendering/StreamFrameInterpolator.cpp`. It uses QRhi vertex/fragment passes, including
 `framegen_motion.frag` and `framegen_synthesize.frag`. The capability-test
 profile key and engine label are `motion`. An application filename or a model
-directory never selects a different engine. `OPENNOW_FLYHIGH=0` or
-`OPENNOW_FRAME_GENERATION_ENGINE=motion` explicitly keeps the motion path.
+directory never selects a different engine. `LITSNOW_FLYHIGH=0` or
+`LITSNOW_FRAME_GENERATION_ENGINE=motion` explicitly keeps the motion path.
 
 The experimental [FlyHigh engine](https://github.com/getflyhigh/flyhigh-engine)
-prototype is unavailable in this release. `OPENNOW_FLYHIGH=1` explicitly selects
+prototype is unavailable in this release. `LITSNOW_FLYHIGH=1` explicitly selects
 it on Windows, but initialization fails before DLL loading or GPU submission,
 including in its direct self-test. There is no reviewed bridge contract proving
 asynchronous Vulkan input/output completion and safe imported D3D11 texture
@@ -46,7 +46,7 @@ the following values:
 | `frameGenerationMode` | `off`, `multiplier`, `target`, `display` | how the output rate is chosen; a profile saved before the mode existed with a level set is read as `multiplier` |
 | `frameGeneration` | `off`, `2x`, `3x`, `4x` | the level in multiplier mode; in the other modes it mirrors the derived factor |
 | `frameGenerationTargetFps` | 0 or 30…1000 | the requested output rate in target mode; the level is derived as `round(target / source fps)` clamped to 2…4. Display mode takes the largest allowed multiplier the display can show |
-| `frameGenerationDisplayHz` | 0 or 30…1000 | 0 uses the refresh rate of the display OpenNOW is on; otherwise a manual override for displays that report nothing or the wrong value |
+| `frameGenerationDisplayHz` | 0 or 30…1000 | 0 uses the refresh rate of the display Lits now is on; otherwise a manual override for displays that report nothing or the wrong value |
 | `frameGenerationProfiles` | object, ≤ 64 entries | capability test measurements keyed by `engine|gpu|WxH`; which levels fit is decided live from the selected frame rate and the current display |
 
 The source frame rate generation works against is the selected stream FPS, or for Auto the

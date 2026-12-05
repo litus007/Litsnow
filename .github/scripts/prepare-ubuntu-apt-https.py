@@ -102,7 +102,7 @@ def require_immutable_indexes(text, format, mirror_uri):
 
 
 def prepare(apt_dir=Path("/etc/apt")):
-    mirrors = apt_dir / "opennow-ubuntu-mirrors.txt"
+    mirrors = apt_dir / "litsnow-ubuntu-mirrors.txt"
     mirror_uri = "mirror+file:" + str(mirrors)
     uses_mirrors = False
 

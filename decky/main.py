@@ -8,10 +8,10 @@ from pathlib import Path
 
 import decky
 
-from opennow_decky import account, installer, process, releases, stream_settings
-from opennow_decky.catalog import Catalog, CatalogError, fetch_artwork
-from opennow_decky.install import Install, detect
-from opennow_decky.state import PluginState
+from litsnow_decky import account, installer, process, releases, stream_settings
+from litsnow_decky.catalog import Catalog, CatalogError, fetch_artwork
+from litsnow_decky.install import Install, detect
+from litsnow_decky.state import PluginState
 
 CONSOLE_FLAG = "--console"
 GAME_LAUNCH_FLAGS = ["--fullscreen", "--quit-after-session"]
@@ -94,7 +94,7 @@ class Plugin:
     async def launch_command(self, variant_id: str = "", title: str = "") -> dict:
         install = await asyncio.to_thread(self._install)
         if not install:
-            raise RuntimeError("OpenNOW isn't installed")
+            raise RuntimeError("Litsnow isn't installed")
         arguments = list(install.args)
         if self.state.preferences["consoleLayout"]:
             arguments.append(CONSOLE_FLAG)
@@ -121,7 +121,7 @@ class Plugin:
         }
         if data_dir is None:
             return {"values": dict(stream_settings.DEFAULTS), "options": options, "locked": True,
-                    "error": "OpenNOW isn't installed"}
+                    "error": "Litsnow isn't installed"}
         try:
             values, error = stream_settings.read(data_dir), None
         except stream_settings.SettingsError as failure:
@@ -132,7 +132,7 @@ class Plugin:
     async def set_stream_setting(self, key: str, value) -> dict:
         data_dir = await asyncio.to_thread(self._data_dir)
         if data_dir is None:
-            raise RuntimeError("OpenNOW isn't installed")
+            raise RuntimeError("Litsnow isn't installed")
         try:
             return await asyncio.to_thread(stream_settings.write, data_dir, key, value)
         except process.CoreRunning as error:
@@ -162,7 +162,7 @@ class Plugin:
         self.release = await asyncio.to_thread(releases.summarize, release, install.version if install else None)
         return self.release
 
-    async def install_opennow(self, nightly: bool | None = None) -> bool:
+    async def install_litsnow(self, nightly: bool | None = None) -> bool:
         if self.install_task and not self.install_task.done():
             return False
         loop = asyncio.get_running_loop()
@@ -221,8 +221,8 @@ class Plugin:
         self.install_cancel.set()
         return True
 
-    async def close_opennow(self) -> bool:
+    async def close_litsnow(self) -> bool:
         install = await asyncio.to_thread(self._install)
         if install is None:
-            raise RuntimeError("OpenNOW is not installed")
+            raise RuntimeError("Litsnow is not installed")
         return await asyncio.to_thread(process.request_quit, install)

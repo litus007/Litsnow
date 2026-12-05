@@ -39,12 +39,12 @@ is disabled, the route reports MTU 1500 and packet size 1280. Bundle ICE/DTLS/SC
 and audio succeed in both cases. These logs do not establish a regression in
 packet sizing or identify which network device is blocking video.
 
-Comparison with [OpenNOW-Mac's port-range handling](https://github.com/OpenCloudGaming/OpenNOW-Mac/blob/666bd4a3391e13b074b37eecfd61d568e9231d34/GFN/NVST/Rtsp/NvstRtspWireFormat.swift#L334-L348)
+Comparison with [Litsnow-Mac's port-range handling](https://github.com/litus007/Litsnow-Mac/blob/666bd4a3391e13b074b37eecfd61d568e9231d34/GFN/NVST/Rtsp/NvstRtspWireFormat.swift#L334-L348)
 found a separate negotiation gap: the native client
 discarded the upper bound of SETUP's `X-GS-ServerPort` range. It sent NATT probes
 only to the first port and rejected media from any other port. An endpoint-dependent
 NAT can consequently filter a reply from the second advertised port before it
-reaches the receiver. OpenNOW now preserves the advertised range, sends the existing
+reaches the receiver. Lits now now preserves the advertised range, sends the existing
 authenticated probes to each port, and admits STUN/SRTP from that range on the
 negotiated host. Authentication and replay checks still apply. Bundle routing,
 packet sizing, socket ownership, and recovery limits are unchanged.
@@ -76,7 +76,7 @@ before attempting transport recovery. The regular eight-second idle timeout
 applies as soon as authenticated video arrives, and after recovery or resume.
 The startup allowance is not renewed by invalid packets or recovery, and audio
 on the separate bundle socket does not end it. Permission is still controlled
-by Windows; OpenNOW does not add firewall rules or bypass a denied permission.
+by Windows; Lits now does not add firewall rules or bypass a denied permission.
 
 The internal `nvstVideo` handoff carries optional `startupTimeoutMs`, defaulting
 to `timeoutMs`. It must be at least the idle timeout and no more than 90 seconds.
@@ -111,9 +111,9 @@ authenticated NATT keepalive, just like the separate video worker. Both sockets
 therefore advertised the video identity to the server. This violates the role
 separation in the Mac reference:
 
-- [The production Mac bundle](https://github.com/OpenCloudGaming/openNOW-Mac/blob/f95fde8ed79cedd8f7e4333e195ecfd7a701a04b/OPN/Stream/NvstWebRtcBundle.swift#L10-L15)
+- [The production Mac bundle](https://github.com/litus007/openNOW-Mac/blob/f95fde8ed79cedd8f7e4333e195ecfd7a701a04b/OPN/Stream/NvstWebRtcBundle.swift#L10-L15)
   uses the incremented remote ICE identity, while video uses the raw SETUP payload.
-- [The Mac bundle probe](https://github.com/OpenCloudGaming/openNOW-Mac/blob/f95fde8ed79cedd8f7e4333e195ecfd7a701a04b/GFN/NVST/BifrostFree/NvstBundleIceProbe.swift#L137-L155)
+- [The Mac bundle probe](https://github.com/litus007/openNOW-Mac/blob/f95fde8ed79cedd8f7e4333e195ecfd7a701a04b/GFN/NVST/BifrostFree/NvstBundleIceProbe.swift#L137-L155)
   sends the additional NATT keepalive as `PING:<localUfrag>`, never as the video
   payload. This is an authenticated STUN request, not a plaintext `PING` datagram.
 
@@ -133,7 +133,7 @@ show incoming authenticated video, assembled frames, and visible playback.
 
 Startup ordering remains a separate lead. Android starts its UDP workers before
 ANNOUNCE. Mac also explicitly starts video punches before PLAY and records a
-[late-punch failure on high-RTT seats](https://github.com/OpenCloudGaming/openNOW-Mac/blob/f95fde8ed79cedd8f7e4333e195ecfd7a701a04b/OPN/Stream/NvstBifrostFreeVideo.swift#L274-L284).
+[late-punch failure on high-RTT seats](https://github.com/litus007/openNOW-Mac/blob/f95fde8ed79cedd8f7e4333e195ecfd7a701a04b/OPN/Stream/NvstBifrostFreeVideo.swift#L274-L284).
 Rust starts the workers after ANNOUNCE and now waits up to 20 seconds for
 authenticated transport readiness before PLAY. DTLS completion publishes that
 readiness; a raw transport can establish it through authenticated media from
@@ -142,7 +142,7 @@ so they cannot establish whether an earlier startup race occurred.
 
 ## Verification
 
-Run the native streamer workspace tests and `opennow-embedded-orchestration-tests`.
+Run the native streamer workspace tests and `litsnow-embedded-orchestration-tests`.
 The latter executes ShellStore recovery functions and each screen's status
 calculation, including duplicate terminal events, repeated ready-seat replies,
 retry exhaustion, manual retry and video-progress reset. Transport tests exercise
@@ -160,6 +160,6 @@ routes and competing UDP listeners; preserve the new log before another attempt.
 The private local IP alone is not proof that a VPN caused the failure. An HTTP 503
 does not justify changing decoder settings or unbounded session retries.
 
-For deep Windows worktree paths, CMake accepts `OPENNOW_STREAMER_TARGET_DIR` as a
+For deep Windows worktree paths, CMake accepts `LITSNOW_STREAMER_TARGET_DIR` as a
 cache path override. A shorter artifact directory avoids MSBuild MAX_PATH errors
 in bundled media dependency builds without changing the application's runtime.

@@ -14,17 +14,17 @@ import { ReactElement, useEffect, useState } from "react";
 import { FaCloud } from "react-icons/fa";
 import { backend, CatalogMatch } from "./backend";
 import { errorText } from "./format";
-import { ownedShortcutIds, playOnOpenNOW } from "./opennow";
+import { ownedShortcutIds, playOnLitsnow } from "./litsnow";
 import { refresh, useSnapshot } from "./store";
 import { StoreIcon, storeLabel } from "./stores";
 
 const ROUTE = "/library/app/:appid";
 const STEAM_GAME = 1;
 const SHORTCUT = 1073741824;
-const BUTTON_KEY = "opennow-play";
+const BUTTON_KEY = "litsnow-play";
 
 const STYLE = `
-.opennow-play {
+.litsnow-play {
   display: flex !important;
   align-items: center;
   gap: 14px;
@@ -39,10 +39,10 @@ const STYLE = `
   flex-shrink: 0;
   overflow: hidden;
 }
-.opennow-play .opennow-play-text { display: flex; flex-direction: column; line-height: 1.15; }
-.opennow-play .opennow-play-title { font-size: 16px; font-weight: 500; }
-.opennow-play .opennow-play-detail { font-size: 12px; opacity: 0.75; }
-.opennow-play .opennow-play-progress { position: absolute; left: 0; bottom: 0; height: 5px; background: #1a9fff; }
+.litsnow-play .litsnow-play-text { display: flex; flex-direction: column; line-height: 1.15; }
+.litsnow-play .litsnow-play-title { font-size: 16px; font-weight: 500; }
+.litsnow-play .litsnow-play-detail { font-size: 12px; opacity: 0.75; }
+.litsnow-play .litsnow-play-progress { position: absolute; left: 0; bottom: 0; height: 5px; background: #1a9fff; }
 `;
 
 interface PageApp {
@@ -60,13 +60,13 @@ function useMatches(appId: number, shortcutTitle: string): CatalogMatch[] {
 
 function detailLabel(matches: CatalogMatch[], busy: boolean, installed: boolean, progress?: { phase: string; fraction: number } | null): string {
   if (progress) return progress.phase === "download" || progress.fraction > 0 ? "Installing " + Math.round(progress.fraction * 100) + "%" : "Installing…";
-  if (!installed) return "Install OpenNOW";
+  if (!installed) return "Install Litsnow";
   if (busy) return "Starting…";
   if (matches.length > 1) return "Choose a version";
   return storeLabel(matches[0].variant.store) + " version";
 }
 
-function PlayOnOpenNOW({ appId, shortcutTitle }: PageApp) {
+function PlayOnLitsnow({ appId, shortcutTitle }: PageApp) {
   const matches = useMatches(appId, shortcutTitle);
   const [busy, setBusy] = useState(false);
   const { status, state } = useSnapshot();
@@ -74,23 +74,23 @@ function PlayOnOpenNOW({ appId, shortcutTitle }: PageApp) {
   const run = (task: () => Promise<unknown>) => {
     setBusy(true);
     task()
-      .catch((error) => toaster.toast({ title: "OpenNOW", body: errorText(error) }))
+      .catch((error) => toaster.toast({ title: "Litsnow", body: errorText(error) }))
       .finally(() => setBusy(false));
   };
   const progress = status?.installProgress;
   const onClick = (event: MouseEvent) => {
     if (!status?.install) {
-      run(() => backend.installOpenNOW().then(refresh));
+      run(() => backend.installLitsnow().then(refresh));
       return;
     }
     if (matches.length === 1) {
-      run(() => playOnOpenNOW(matches[0].game, matches[0].variant));
+      run(() => playOnLitsnow(matches[0].game, matches[0].variant));
       return;
     }
     showContextMenu(
       <Menu label={"Stream " + matches[0].game.title + " from"}>
         {matches.map((match) => (
-          <MenuItem key={match.variant.id} onSelected={() => run(() => playOnOpenNOW(match.game, match.variant))}>
+          <MenuItem key={match.variant.id} onSelected={() => run(() => playOnLitsnow(match.game, match.variant))}>
             <span style={{ display: "flex", alignItems: "center", gap: 12 }}>
               <StoreIcon store={match.variant.store} size={18} />
               <span style={{ display: "flex", flexDirection: "column" }}>
@@ -107,14 +107,14 @@ function PlayOnOpenNOW({ appId, shortcutTitle }: PageApp) {
     );
   };
   return (
-    <DialogButton className="opennow-play" disabled={busy || !!progress} onClick={onClick} style={{ position: "relative" }}>
+    <DialogButton className="litsnow-play" disabled={busy || !!progress} onClick={onClick} style={{ position: "relative" }}>
       <style>{STYLE}</style>
       {busy ? <SteamSpinner style={{ width: 22, height: 22, minHeight: 0, background: "none" }} /> : <FaCloud size={22} />}
-      <span className="opennow-play-text">
-        <span className="opennow-play-title">Play on OpenNOW</span>
-        <span className="opennow-play-detail">{detailLabel(matches, busy, !!status?.install, progress)}</span>
+      <span className="litsnow-play-text">
+        <span className="litsnow-play-title">Play on Litsnow</span>
+        <span className="litsnow-play-detail">{detailLabel(matches, busy, !!status?.install, progress)}</span>
       </span>
-      {progress?.phase === "download" && <span className="opennow-play-progress" style={{ width: progress.fraction * 100 + "%" }} />}
+      {progress?.phase === "download" && <span className="litsnow-play-progress" style={{ width: progress.fraction * 100 + "%" }} />}
     </DialogButton>
   );
 }
@@ -147,9 +147,9 @@ export function patchGamePage(): () => void {
     const app = pageApp(props?.overview);
     const row = app && findInReactTree(rendered, (node: any) => Array.isArray(node?.props?.children) && hasClass(node, actionRow));
     if (!row || row.props.children.some((child: any) => child?.key === BUTTON_KEY)) return rendered;
-    row.props.children.splice(1, 0, <PlayOnOpenNOW key={BUTTON_KEY} {...app} />);
+    row.props.children.splice(1, 0, <PlayOnLitsnow key={BUTTON_KEY} {...app} />);
     return rendered;
-  }, "OpenNOW play bar");
+  }, "Litsnow play bar");
   const patch = routerHook.addPatch(ROUTE, (tree: any) => {
     const routeProps = findInReactTree(tree, (node: any) => node?.renderFunc);
     if (!routeProps) return tree;

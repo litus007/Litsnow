@@ -1,33 +1,33 @@
-# Contributing to OpenNOW
+# Contributing to Lits now
 
 Thanks for contributing.
 
 ## Project Layout
 
-- Desktop application: `opennow-qt/` (Qt 6, C++20 and QML)
-- Application services: `native/opennow-core/` (Rust)
-- In-process streaming runtime: `native/opennow-streamer/` (Rust)
+- Desktop application: `litsnow-qt/` (Qt 6, C++20 and QML)
+- Application services: `native/litsnow-core/` (Rust)
+- In-process streaming runtime: `native/litsnow-streamer/` (Rust)
 - Localization: `locales/` (edit only `en.json`; Crowdin owns translations)
 
 ## Local Setup
 
 Install Qt 6.8+ with Quick, Multimedia and ShaderTools, CMake 3.24+, a C++20
 toolchain, SDL3, Cargo and the platform media dependencies. See
-[`opennow-qt/README.md`](../opennow-qt/README.md) for runtime and smoke-test guidance.
+[`litsnow-qt/README.md`](../litsnow-qt/README.md) for runtime and smoke-test guidance.
 
 ```bash
-git clone https://github.com/OpenCloudGaming/OpenNOW.git
-cd OpenNOW
-cmake -S opennow-qt -B build/opennow-qt -DCMAKE_BUILD_TYPE=Debug
-cmake --build build/opennow-qt
+git clone https://github.com/litus007/Litsnow.git
+cd Litsnow
+cmake -S litsnow-qt -B build/litsnow-qt -DCMAKE_BUILD_TYPE=Debug
+cmake --build build/litsnow-qt
 ```
 
 ## Build and Checks
 
 ```bash
-ctest --test-dir build/opennow-qt --output-on-failure
-cargo test --manifest-path native/opennow-core/Cargo.toml
-cargo test --manifest-path native/opennow-streamer/Cargo.toml --workspace
+ctest --test-dir build/litsnow-qt --output-on-failure
+cargo test --manifest-path native/litsnow-core/Cargo.toml
+cargo test --manifest-path native/litsnow-streamer/Cargo.toml --workspace
 ```
 
 Node.js 22.22+ is needed only for repository localization validation, not to build or
@@ -40,7 +40,7 @@ npm run locales:check
 For local packaging after configuring and building the desired release configuration:
 
 ```bash
-cmake --build build/opennow-qt --config Release --target package
+cmake --build build/litsnow-qt --config Release --target package
 ```
 
 CI builds the Qt/native stack in `qt-ci.yml`. Production-signed candidates use

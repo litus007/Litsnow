@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { runInNewContext } from "node:vm";
 
-const readQml = (path) => readFileSync(new URL(`../opennow-qt/qml/${path}`, import.meta.url), "utf8");
+const readQml = (path) => readFileSync(new URL(`../litsnow-qt/qml/${path}`, import.meta.url), "utf8");
 const settings = readQml("state/settings/SettingsState.qml");
 const facade = readQml("state/ShellStore.qml");
 const desktop = readQml("desktop/settings/pages/DesktopSettingsControlsPage.qml");
@@ -13,7 +13,7 @@ const expectedIds = [
   "it-IT", "pt-PT", "pt-BR", "pl-PL", "da-DK", "nb-NO", "sv-SE", "fi-FI",
   "ru-RU", "uk-UA", "ja-106", "ko-KR", "zh-CN", "zh-TW",
 ];
-const language = readFileSync(new URL("../native/opennow-core/src/language.rs", import.meta.url), "utf8");
+const language = readFileSync(new URL("../native/litsnow-core/src/language.rs", import.meta.url), "utf8");
 const keyboardTable = language.match(/const KEYBOARDS:[\s\S]*?=\s*&\[([\s\S]*?)\n\];/);
 assert.ok(keyboardTable, "the core must own the keyboard descriptors");
 const descriptors = [...keyboardTable[1].matchAll(/\("([^"]+)", "([^"]+)", &\[([^\]]*)\]\)/g)]
@@ -78,7 +78,7 @@ test("the console choice consumes the same descriptors and disabled-state metada
 });
 
 test("every offered layout has a native physical-key table", () => {
-  const tables = readFileSync(new URL("../opennow-qt/src/streaming/PhysicalKeyMapData.h", import.meta.url), "utf8");
+  const tables = readFileSync(new URL("../litsnow-qt/src/streaming/PhysicalKeyMapData.h", import.meta.url), "utf8");
   const locales = [...tables.matchAll(/\{"([a-z]{2}-[A-Z]{2})",/g)].map((match) => match[1]);
   const tableAliases = { "ja-106": "ja-JP", "es-ES_tradnl": "es-ES" };
   assert.deepEqual(locales.sort(), descriptors.map((item) => tableAliases[item.value] || item.value).sort());

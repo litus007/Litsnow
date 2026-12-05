@@ -9,8 +9,8 @@ from dataclasses import replace
 from unittest import mock
 
 from tests import support  # noqa: F401
-from opennow_decky import process
-from opennow_decky.install import Install
+from litsnow_decky import process
+from litsnow_decky.install import Install
 
 
 class LockHolderTests(unittest.TestCase):
@@ -74,7 +74,7 @@ class LockHolderTests(unittest.TestCase):
             self.assertIsNone(process.lock_holder(self.data_dir))
             self.assertTrue(process.released(self.data_dir, 0.2))
 
-    def test_a_holder_that_is_not_opennow_is_waited_for_not_killed(self):
+    def test_a_holder_that_is_not_litsnow_is_waited_for_not_killed(self):
         lock = self.data_dir / "core.lock"
         lock.write_text("")
         child = subprocess.Popen([sys.executable, "-c",
@@ -93,14 +93,14 @@ class QuitRequestTests(unittest.TestCase):
     def setUp(self):
         self.directory = tempfile.TemporaryDirectory()
         self.addCleanup(self.directory.cleanup)
-        self.install = Install("native", "/usr/bin/opennow-qt", None, None,
-                               "/usr/bin/opennow-qt", (), self.directory.name)
+        self.install = Install("native", "/usr/bin/litsnow-qt", None, None,
+                               "/usr/bin/litsnow-qt", (), self.directory.name)
 
     def test_completed_request_waits_for_core_lock_release(self):
-        with mock.patch.object(process.host, "run", return_value=subprocess.CompletedProcess([], 0, "opennow-quit-complete\n")) as run, \
+        with mock.patch.object(process.host, "run", return_value=subprocess.CompletedProcess([], 0, "litsnow-quit-complete\n")) as run, \
                 mock.patch.object(process, "released", return_value=True) as released:
             self.assertTrue(process.request_quit(self.install))
-        run.assert_called_once_with(["/usr/bin/opennow-qt", "--request-quit"], timeout=125)
+        run.assert_called_once_with(["/usr/bin/litsnow-qt", "--request-quit"], timeout=125)
         released.assert_called_once_with(Path(self.directory.name), 5)
 
     def test_cancel_is_not_a_success_and_does_not_wait_or_kill(self):
@@ -123,7 +123,7 @@ class QuitRequestTests(unittest.TestCase):
                 kill.assert_not_called()
 
     def test_completion_marker_is_insufficient_while_core_is_running(self):
-        with mock.patch.object(process.host, "run", return_value=subprocess.CompletedProcess([], 0, "opennow-quit-complete\n")), \
+        with mock.patch.object(process.host, "run", return_value=subprocess.CompletedProcess([], 0, "litsnow-quit-complete\n")), \
                 mock.patch.object(process, "released", return_value=False), mock.patch.object(process.os, "kill") as kill:
             with self.assertRaisesRegex(RuntimeError, "did not finish closing"):
                 process.request_quit(self.install)
@@ -132,7 +132,7 @@ class QuitRequestTests(unittest.TestCase):
     def test_appimage_helpers_receive_the_install_argument_before_the_quit_flag(self):
         installed = replace(self.install, kind="appimage", exe="/usr/local/bin/droiddeck-appimage-run",
                             args=("/opt/appimages/user/Open NOW",))
-        with mock.patch.object(process.host, "run", return_value=subprocess.CompletedProcess([], 0, "opennow-quit-complete\n")) as run:
+        with mock.patch.object(process.host, "run", return_value=subprocess.CompletedProcess([], 0, "litsnow-quit-complete\n")) as run:
             self.assertTrue(process.request_quit(installed))
         run.assert_called_once_with([
             "/usr/local/bin/droiddeck-appimage-run", "/opt/appimages/user/Open NOW", "--request-quit",

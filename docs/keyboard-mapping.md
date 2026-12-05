@@ -21,7 +21,7 @@ changes; each gameplay event uses a bounded array lookup without allocation.
 
 Selecting a secondary keyboard on the host does not renegotiate the session's
 keyboard layout or select an input language in the remote Windows desktop.
-Choose French in OpenNOW's keyboard layout setting before starting or resuming
+Choose French in Lits now's keyboard layout setting before starting or resuming
 a French AZERTY session. Local layout changes still affect Qt's logical keys,
 but gameplay input preserves native physical-key identity and releases the key
 saved on press. This path sends keys, not the host's composed text. Dead keys
@@ -48,7 +48,7 @@ these canonical identifiers to the corresponding regional tables. Ukrainian
 
 ## Table sources and regeneration
 
-`opennow-qt/src/streaming/PhysicalKeyMapData.h` is generated from the Windows
+`litsnow-qt/src/streaming/PhysicalKeyMapData.h` is generated from the Windows
 keyboard tables published by [kbdlayout.info](https://kbdlayout.info/).
 `scripts/generate-keyboard-maps.py` lists the source driver for every locale.
 Japanese uses `KBD106`. Chinese, Spanish, and Latin American Spanish share the
@@ -92,7 +92,7 @@ Layout aliases resolve to the same Swedish map. Synthetic events without a nativ
 scan code keep their logical-key fallback.
 
 The independent evidence is the official Linux x86_64 payload audited in
-[OpenNOW #1003](https://github.com/OpenCloudGaming/OpenNOW/pull/1003), from
+[Lits now #1003](https://github.com/litus007/Litsnow/pull/1003), from
 `https://files.zortos.me/x86_64.zip`. The archive SHA-256 is
 `47ddbe0425b9ab560f64fa42a0052794c9de335ded0fd59637f082dd7a161ad4`.
 Geronimo's build ID is `15d0eebc08da503f1f37ea9cae2dbac1d760fea4`, and
@@ -124,7 +124,7 @@ build only; they are not stable SDK entry points.
 
 These are independently executed official-client values, not a live server
 capture or a public frozen NVST specification. They agree with the
-[#924 reporter's known-good .673 behavior](https://github.com/OpenCloudGaming/OpenNOW/issues/924#issuecomment-5835203003).
+[#924 reporter's known-good .673 behavior](https://github.com/litus007/Litsnow/issues/924#issuecomment-5835203003).
 The .717/.810 regional-table path changed å from `0xdb` to `0xdd`, ö from
 `0xba` to `0xc0`, and § from `0xc0` to `0xdc`, while ä stayed `0xde`.
 The reporter observed the corresponding regression. A fresh Swedish GFN session
@@ -146,8 +146,8 @@ builds nor the application fetch these files.
 ## Verification
 
 ```sh
-cmake --build build/opennow-qt --target opennow-streamvideo-tests
-QT_QPA_PLATFORM=offscreen build/opennow-qt/opennow-streamvideo-tests \
+cmake --build build/litsnow-qt --target litsnow-streamvideo-tests
+QT_QPA_PLATFORM=offscreen build/litsnow-qt/litsnow-streamvideo-tests \
   germanKeysUseNativePhysicalPositions \
   windowsModifierScanCodesPreserveSides \
   secondaryLayoutAltGrPreservesKeyLifetimes \
@@ -157,7 +157,7 @@ QT_QPA_PLATFORM=offscreen build/opennow-qt/opennow-streamvideo-tests \
   regionalLayoutLookupIsBoundedAndNormalizesLocaleNames \
   altGrPreservesWireModifiersWithoutTriggeringLocalShortcuts
 node --test scripts/check-keyboard-layouts.test.mjs
-cargo test --manifest-path native/opennow-core/Cargo.toml cloudmatch
+cargo test --manifest-path native/litsnow-core/Cargo.toml cloudmatch
 ```
 
 The regional Qt cases exercise press and release through `StreamVideoItem` and

@@ -19,7 +19,7 @@ async function fixture(closed, exited = true) {
     "@decky/api": { toaster: { toast() {} } },
     "react/jsx-runtime": { jsx: (type, props) => ({ type, props }) },
     "./backend": { backend: {
-      async closeOpenNOW() {
+      async closeLitsnow() {
         calls.push("request");
         if (closed instanceof Error) throw closed;
         return closed;
@@ -37,7 +37,7 @@ async function fixture(closed, exited = true) {
       async refresh() { calls.push("refresh"); },
     },
   };
-  const source = ts.transpileModule(readFileSync(new URL("../src/opennow.tsx", import.meta.url), "utf8"), {
+  const source = ts.transpileModule(readFileSync(new URL("../src/litsnow.tsx", import.meta.url), "utf8"), {
     compilerOptions: { module: ts.ModuleKind.ESNext, jsx: ts.JsxEmit.ReactJSX },
   }).outputText;
   const module = new vm.SourceTextModule(source, { context });
@@ -54,7 +54,7 @@ async function fixture(closed, exited = true) {
 
 test("closing requests Qt confirmation without terminating Steam", async () => {
   const { api, calls } = await fixture(true);
-  await api.closeOpenNOW();
+  await api.closeLitsnow();
   assert.deepEqual(calls, ["navigate", "focus", "request", "wait", "refresh"]);
 });
 

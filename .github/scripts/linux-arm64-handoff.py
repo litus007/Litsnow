@@ -10,7 +10,7 @@ import tarfile
 
 
 ROOT = Path(__file__).resolve().parents[2]
-BUILD = Path("build/opennow-qt-release")
+BUILD = Path("build/litsnow-qt-release")
 RUST_TARGETS = {"rust-target", "streamer-rust-target", "peer-probe-rust-target", "update-helper-rust-target"}
 
 
@@ -37,7 +37,7 @@ def pack(archive, version):
         directories[:] = [name for name in directories if name not in RUST_TARGETS | {"CMakeFiles", "Testing"}]
         files.extend(Path(directory) / name for name in names if not name.endswith((".o", ".a")))
     rust = ROOT / BUILD / "streamer-rust-target/aarch64-unknown-linux-gnu/release"
-    files.extend([rust / "libopennow_streamer_ffi.so", rust / "opennow-streamer"])
+    files.extend([rust / "liblitsnow_streamer_ffi.so", rust / "litsnow-streamer"])
     sdl = Path(os.environ["RUNNER_TEMP"]) / "SDL-install"
     files.extend(path for path in sdl.rglob("*") if path.is_file())
     entries = {}
@@ -49,7 +49,7 @@ def pack(archive, version):
         manifest = {
             "commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
             "version": version, "workspace": str(ROOT), "runner_temp": os.environ["RUNNER_TEMP"],
-            "qt_root": os.environ["QT_ROOT_DIR"], "sdk": os.environ["OPENNOW_ARM64_SDK_ID"],
+            "qt_root": os.environ["QT_ROOT_DIR"], "sdk": os.environ["LITSNOW_ARM64_SDK_ID"],
             "tests": inventory(), "files": entries,
         }
         content = json.dumps(manifest, indent=2).encode()

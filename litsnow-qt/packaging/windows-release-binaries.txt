@@ -1,0 +1,6 @@
+Litsnow.exe
+litsnow-core.exe
+litsnow-acceptance-verify.exe
+litsnow-update-helper.exe
+litsnow-streamer.exe
+litsnow_streamer_ffi.dll

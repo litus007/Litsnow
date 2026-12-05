@@ -1,9 +1,9 @@
 # Raspberry Pi: Qt desktop streaming
 
 The Raspberry Pi target is **Raspberry Pi OS Desktop, 64-bit (Trixie)** on Pi 4
-and Pi 5. Use the Linux ARM64 OpenNOW build. The 32-bit operating system is not
+and Pi 5. Use the Linux ARM64 Lits now build. The 32-bit operating system is not
 supported by the native streamer. Raspberry Pi OS Lite needs a working graphical
-session; OpenNOW is a Qt application, not a direct-to-display video player.
+session; Lits now is a Qt application, not a direct-to-display video player.
 
 ## Decoder paths
 
@@ -41,17 +41,17 @@ Video. Do not force Qt to use OpenGL or software rendering.
 Use Mesa V3DV **25.1.6 or newer**, or a distribution package that backports its
 imported-buffer sizing fix. Mesa 25.0.7 adds read-ahead padding to the requested
 DMA-BUF import size and can reject a valid decoded frame with
-`ERROR_INVALID_EXTERNAL_HANDLE`. Updating OpenNOW alone does not fix that driver
+`ERROR_INVALID_EXTERNAL_HANDLE`. Updating Lits now alone does not fix that driver
 regression. Check `vulkaninfo --summary` for the active V3DV version and
 `apt-cache policy mesa-vulkan-drivers` for packages offered by your configured
 Raspberry Pi OS repositories; do not mix graphics packages from another Debian
 release.
 
-The user running OpenNOW must be able to open the decoder's `/dev/video*` and
+The user running Lits now must be able to open the decoder's `/dev/video*` and
 `/dev/media*` nodes and the GPU's `/dev/dri/renderD*` node. Device numbers can
 change; do not assume that the decoder is always `/dev/video19`. Fix missing
 device permissions through the operating system's session/group policy rather
-than running OpenNOW as root.
+than running Lits now as root.
 
 Useful checks on the Pi:
 
@@ -69,14 +69,14 @@ commands are missing. An advertised decoder or a working desktop alone does not
 prove that compressed video has been decoded successfully.
 
 Linux ARM64 bundled builds use FFmpeg 9.0 with the V4L2 Request hwaccel patches
-in `native/opennow-streamer/vendor/ffmpeg-sys-next/patches/v4l2-request`, which
+in `native/litsnow-streamer/vendor/ffmpeg-sys-next/patches/v4l2-request`, which
 include the Raspberry Pi SAND128 capture formats; they do not depend on the
 system `ffmpeg` command to decode a live stream. Other platforms retain their existing bundled
 FFmpeg source. Use the bundled build for this target; custom system-FFmpeg
 configurations are not covered by these Pi build checks, and a generic FFmpeg
 installation does not provide the required hardware accelerator.
 
-Follow the Qt build instructions in [opennow-qt/README.md](../opennow-qt/README.md)
+Follow the Qt build instructions in [litsnow-qt/README.md](../litsnow-qt/README.md)
 for the SDK, SDL3, Rust, and media dependencies. Do not assume that a binary built
 against a newer distribution's C library will run on legacy Raspberry Pi OS
 Bookworm. This target does not establish compatibility with 32-bit Raspbian or
@@ -88,8 +88,8 @@ For a local decoder-only check on the Pi, install an FFmpeg command-line build
 with `libx264` and `libx265` for generating the test input, then run:
 
 ```sh
-cargo test --manifest-path native/opennow-streamer/Cargo.toml \
-  -p opennow-streamer-platform-linux --features ffmpeg-bundled \
+cargo test --manifest-path native/litsnow-streamer/Cargo.toml \
+  -p litsnow-streamer-platform-linux --features ffmpeg-bundled \
   v4l2_request_decode_is_drm_only -- --ignored --nocapture
 ```
 
@@ -115,7 +115,7 @@ hardware-validated:
    1080p60 baseline passes, and record the exact resolution, FPS, bitrate, kernel,
    Mesa version, board model, cooling, and power setup.
 
-Use **Settings → About → Copy diagnostics** for the OpenNOW report. Review it
+Use **Settings → About → Copy diagnostics** for the Lits now report. Review it
 before sharing; never publish account credentials or session authentication
 material. Include the operating-system and device checks above when reporting a
 missing decoder or failed DMA-BUF import.
@@ -151,7 +151,7 @@ References:
 
 - [Mesa 25.1.6 release notes](https://docs.mesa3d.org/relnotes/25.1.6.html)
   include the V3DV correction, "Do not increase TFU READAHEAD for imported buffers
-  size." OpenNOW still validates the driver's reported buffer memory requirements
+  size." Lits now still validates the driver's reported buffer memory requirements
   against the real allocation; decoder allocation padding is not exposed as
   video payload in the Vulkan transfer buffer.
 - [Linux media-device registration](https://github.com/raspberrypi/linux/blob/rpi-6.18.y/drivers/media/mc/mc-devnode.c)

@@ -13,7 +13,7 @@ key described in [`update-signing-setup.md`](update-signing-setup.md) before pub
 After the release changes are merged into `dev`, run:
 
 ```sh
-gh workflow run qt-ci --repo OpenCloudGaming/OpenNOW --ref dev -f publish_nightly=false -f public_key=
+gh workflow run qt-ci --repo litus007/Litsnow --ref dev -f publish_nightly=false -f public_key=
 ```
 
 Explicitly set `public_key` empty for this no-key artifact-only path. The default is the
@@ -26,17 +26,17 @@ artifact groups from that workflow run and perform the relevant checks in
 cannot run its application tests on the x64 CI worker.
 
 To publish, retain the default production public key from
-`opennow-qt/packaging/update-public-key.base64`, never the private seed. Run:
+`litsnow-qt/packaging/update-public-key.base64`, never the private seed. Run:
 
 ```sh
-gh workflow run qt-ci --repo OpenCloudGaming/OpenNOW --ref dev \
+gh workflow run qt-ci --repo litus007/Litsnow --ref dev \
   -f publish_nightly=true
 ```
 
 An empty, malformed, or different production key fails preflight. After checks and package builds pass, approve the
 exact source/workflow revision in the protected `qt-update-signing` environment. Its isolated
 signer verifies the complete eleven-package inventory and two AppImage sidecars, signs each asset's sibling manifest,
-and uploads `opennow-qt-<version>-complete-update-signed`. The publisher independently verifies
+and uploads `litsnow-qt-<version>-complete-update-signed`. The publisher independently verifies
 that finalized set before uploading it. Missing signing configuration blocks publication; it
 does not fall back to an unsigned public update.
 
@@ -46,7 +46,7 @@ the legacy `release` workflow instead. Publishing is opt-in: pushes and pull req
 and a manual run with the default inputs uploads validation artifacts without publishing.
 Manual runs have their own concurrency group, so a later branch push cannot cancel a publication.
 
-The version comes from `project(OpenNOWQt VERSION ...)` and the workflow run identity:
+The version comes from `project(LitsnowQt VERSION ...)` and the workflow run identity:
 `1.0.0-nightly.<run-number>.<run-attempt>`. The exact checked-out SHA is shared by every build and
 recorded in `RELEASE-INFO.json`. Rerunning **all jobs** creates a distinct nightly version; rerunning
 only failed jobs retains the identity from the original metadata job. A successful
@@ -59,27 +59,27 @@ an existing tag or asset. Remove abandoned drafts separately if needed.
 
 Each release contains twelve packages with distinct version/platform/architecture filenames:
 
-- `OpenNOW-Qt-<version>-Windows-x64.zip` and `...-Windows-arm64.zip` are unsigned portable builds.
-  Extract the entire archive, then launch `bin/OpenNOW.exe`. Windows may display SmartScreen or
+- `Litsnow-Qt-<version>-Windows-x64.zip` and `...-Windows-arm64.zip` are unsigned portable builds.
+  Extract the entire archive, then launch `bin/Litsnow.exe`. Windows may display SmartScreen or
   unknown-publisher warnings.
-- `OpenNOW-Qt-<version>-Windows-x64-setup.exe` and `...-Windows-arm64-setup.exe` install that
-  same portable layout into `%LOCALAPPDATA%\OpenNOW`. They do not register a Windows Installer
+- `Litsnow-Qt-<version>-Windows-x64-setup.exe` and `...-Windows-arm64-setup.exe` install that
+  same portable layout into `%LOCALAPPDATA%\Lits now`. They do not register a Windows Installer
   product.
 - Windows `.msi` installers are no longer published. An existing MSI installation cannot update
-  itself. Run setup.exe once: it finds the registered OpenNOW MSI product and offers to uninstall
-  it before installing into `%LOCALAPPDATA%\OpenNOW`. Settings in `%APPDATA%\OpenNOW` are kept.
-- `OpenNOW-Qt-<version>-Linux-x64.AppImage` and `...-Linux-arm64.AppImage` are the recommended
+  itself. Run setup.exe once: it finds the registered Lits now MSI product and offers to uninstall
+  it before installing into `%LOCALAPPDATA%\Lits now`. Settings in `%APPDATA%\Lits now` are kept.
+- `Litsnow-Qt-<version>-Linux-x64.AppImage` and `...-Linux-arm64.AppImage` are the recommended
   portable Linux downloads. Make the downloaded file executable before starting it.
-- `OpenNOW-Qt-<version>-Linux-x64.deb` and `...-Linux-arm64.deb` bundle the AppImage's deployed
-  Qt, QML plugins, SDL3, and media runtime privately under `/opt/opennow`. Ubuntu 24.04 and
+- `Litsnow-Qt-<version>-Linux-x64.deb` and `...-Linux-arm64.deb` bundle the AppImage's deployed
+  Qt, QML plugins, SDL3, and media runtime privately under `/opt/litsnow`. Ubuntu 24.04 and
   Linux Mint 22.x do not need a Qt upgrade or third-party repositories. Install the downloaded
-  package with `sudo apt install ./OpenNOW-Qt-<version>-Linux-x64.deb` so APT installs the
-  remaining system dependencies. The desktop entry and `opennow-qt` command use that private runtime.
+  package with `sudo apt install ./Litsnow-Qt-<version>-Linux-x64.deb` so APT installs the
+  remaining system dependencies. The desktop entry and `litsnow-qt` command use that private runtime.
   The internal Debian version uses `1.0.0~nightly.<run>.<attempt>` so a later stable `1.0.0`
   correctly supersedes it.
-- `OpenNOW-Qt-<version>-Darwin-arm64.dmg` contains the Apple Silicon application for macOS 13+.
-  Intel Macs use `OpenNOW-Qt-<version>-Darwin-x64.dmg`. These are separate native packages, not universal binaries.
-  Open the disk image and drag OpenNOW into Applications.
+- `Litsnow-Qt-<version>-Darwin-arm64.dmg` contains the Apple Silicon application for macOS 13+.
+  Intel Macs use `Litsnow-Qt-<version>-Darwin-x64.dmg`. These are separate native packages, not universal binaries.
+  Open the disk image and drag Lits now into Applications.
   Gatekeeper can block this non-notarized application. After checking the release and download,
   use the explicit **Open Anyway** confirmation in **System Settings → Privacy & Security** if
   macOS offers it. Do not disable Gatekeeper globally. CI also retains a separate macOS ZIP for
@@ -97,13 +97,13 @@ search paths removed, so the installed CI toolkit cannot hide missing bundled de
 Release DEBs are assembled from that same deployed AppDir, then installed in a clean Ubuntu 24.04
 container on each native architecture. Checks reject distribution Qt/SDL3 dependencies, check
 library resolution before adding test tools, run offscreen and X11 smoke tests and native capability
-probes, and exercise reinstall/removal. Run `bash opennow-qt/packaging/verify_bundled_deb.sh <package.deb>`
+probes, and exercise reinstall/removal. Run `bash litsnow-qt/packaging/verify_bundled_deb.sh <package.deb>`
 to repeat these checks locally with Docker. Direct developer CPack builds without the
 `LinuxBundledDeb.cmake` project configuration still require distribution Qt 6.8+ and SDL3.
 macOS checks mount the actual DMG, copy the app out, detach the image, and smoke both that app
 and the validation ZIP with development Qt, SDL3, and build directories hidden. Windows checks
 extract the ZIP payload and compare every binary in the
-[Windows release list](../opennow-qt/packaging/windows-release-binaries.txt) against the deployment
+[Windows release list](../litsnow-qt/packaging/windows-release-binaries.txt) against the deployment
 copies, including the update helper. Windows ARM64 still requires runtime testing on hardware.
 
 ## Updates and signed candidates
@@ -113,7 +113,7 @@ copies, including the update helper. Windows ARM64 still requires runtime testin
 Both Linux architectures embed `gh-releases-zsync` update information during packaging.
 Stable and numeric release-candidate AppImages use GitHub's `latest` selector, which
 excludes prereleases. Nightlies use `latest-pre` and an architecture-specific
-`OpenNOW-Qt-*-nightly.*-Linux-<arch>.AppImage.zsync` pattern. Files retain their full
+`Litsnow-Qt-*-nightly.*-Linux-<arch>.AppImage.zsync` pattern. Files retain their full
 versioned names; no mutable release tag or unversioned package alias is needed.
 Supporter artifact builds use a supporter-specific pattern and are not public releases.
 `latest-pre` examines the latest prerelease, not all matching historical prereleases;
@@ -127,9 +127,9 @@ Inventories, Ed25519 manifests, and release checksums include both sidecars. Con
 must keep the `.zsync` and AppImage siblings together on the GitHub release.
 
 AppImageUpdate and compatible external tools can use these sidecars for delta downloads.
-OpenNOW's built-in updater still downloads the complete AppImage and verifies its pinned
+Lits now's built-in updater still downloads the complete AppImage and verifies its pinned
 Ed25519 manifest; this change does not add in-app delta downloads. External tools do not
-automatically verify OpenNOW's Ed25519 manifests. Their transport/integrity checks are a
+automatically verify Lits now's Ed25519 manifests. Their transport/integrity checks are a
 separate trust boundary and do not replace the built-in updater's authentication policy.
 
 ### Built-in updates

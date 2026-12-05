@@ -1,6 +1,6 @@
 # HDR and high-precision color
 
-HDR is an opt-in streaming mode in the Qt/native client. It is separate from the existing color-quality setting: a 10-bit SDR stream is still SDR. Enable HDR in the operating system first, then enable **HDR** in OpenNOW's stream settings before starting a new session. The remote game and GeForce NOW service must also allow HDR.
+HDR is an opt-in streaming mode in the Qt/native client. It is separate from the existing color-quality setting: a 10-bit SDR stream is still SDR. Enable HDR in the operating system first, then enable **HDR** in Lits now's stream settings before starting a new session. The remote game and GeForce NOW service must also allow HDR.
 
 ## Supported paths
 
@@ -56,7 +56,7 @@ accepted profile fails attachment rather than switching to a CPU fallback.
 
 ## Color and ownership contract
 
-CloudMatch receives `sdrHdrMode=1` for native HDR and `trueHdr=false`. TrueHDR requests a separate server-side AI SDR-to-HDR filter, which OpenNOW does not offer. SDR requests send `displayData:null`. HDR requests include measured output luminance when a validated snapshot is available, or requested-content defaults of 1000 nits maximum, 400 nits frame average, and zero minimum. A complete, validated runtime metadata group can additionally supply maximum full-frame luminance and display primaries and white point. Missing or invalid optional metadata is omitted rather than inferred. The luminance defaults are not physical-display measurements. Wayland color-management continues to supply only its target luminance pair: its PQ description does not establish a display peak from primary color volume luminance or expose a sustained full-frame value. The accepted HDR mode is carried through resume, stream preparation, and NVST's dynamic-range and bit-depth settings.
+CloudMatch receives `sdrHdrMode=1` for native HDR and `trueHdr=false`. TrueHDR requests a separate server-side AI SDR-to-HDR filter, which Lits now does not offer. SDR requests send `displayData:null`. HDR requests include measured output luminance when a validated snapshot is available, or requested-content defaults of 1000 nits maximum, 400 nits frame average, and zero minimum. A complete, validated runtime metadata group can additionally supply maximum full-frame luminance and display primaries and white point. Missing or invalid optional metadata is omitted rather than inferred. The luminance defaults are not physical-display measurements. Wayland color-management continues to supply only its target luminance pair: its PQ description does not establish a display peak from primary color volume luminance or expose a sustained full-frame value. The accepted HDR mode is carried through resume, stream preparation, and NVST's dynamic-range and bit-depth settings.
 
 Decoder metadata carries transfer function, primaries, matrix, range, and supported chroma location. Recognized decoded metadata takes precedence over negotiated defaults; unspecified fields use those defaults. Windows MF and Linux FFmpeg also retain each negotiated field when a decoded descriptor is unsupported, with bounded warnings. Incompatible color combinations and precision-losing paths still fail explicitly. Pixel depth alone never selects an HDR transfer function.
 
@@ -72,7 +72,7 @@ SDR chrome is converted to the output's linear white level before blending. scRG
 
 Automated shader and native tests cannot prove an HDR monitor's optical output. Test the packaged build, rather than mixing a new shell with an older native runtime.
 
-1. Enable HDR in the OS and confirm that OpenNOW reports an available HDR output. Start an HDR-capable game with HDR enabled, Auto codec, and the normal native backend. Verify that in-game HDR controls become available and highlights extend beyond SDR white without lifting black levels or washing out colors.
+1. Enable HDR in the OS and confirm that Lits now reports an available HDR output. Start an HDR-capable game with HDR enabled, Auto codec, and the normal native backend. Verify that in-game HDR controls become available and highlights extend beyond SDR white without lifting black levels or washing out colors.
 2. Repeat with explicit HEVC and AV1 where the GPU supports each codec. Confirm that an H.264 or software override starts an SDR session, records a `stream_profile_fallback` diagnostics event, and never produces a falsely labeled HDR stream. Disable HDR and confirm that ordinary 8-bit and 10-bit SDR sessions retain their previous appearance.
 3. Test windowed and fullscreen modes, resizing, and DPI changes. Open and close F3 statistics, the stream menu, and exit confirmation. Check text brightness, translucent edges, black backgrounds, pointer confinement, gameplay key routing, and uninterrupted audio/video.
 4. Move the active stream between HDR and SDR displays and toggle OS HDR. Verify deliberate SDR tone mapping on an SDR output, recovery when HDR returns, and no session restart. Repeat with overlays open.
@@ -84,4 +84,4 @@ When reporting a failure, include the OS/compositor, GPU and driver, display mod
 
 ## Reference
 
-The implementation was informed by [OpenNOW-Mac at 88a09bd](https://github.com/OpenCloudGaming/OpenNOW-Mac/tree/88a09bd), particularly its CloudMatch HDR requests, decoded color attachments, and precision-preserving Metal output. Its native renderer was not copied into Qt. Qt's [HDR swapchain formats](https://doc.qt.io/qt-6.8/qrhiswapchain.html) and [HDR white-level contract](https://doc.qt.io/qt-6.8/qrhiswapchainhdrinfo.html) define the output conversions.
+The implementation was informed by [Litsnow-Mac at 88a09bd](https://github.com/litus007/Litsnow-Mac/tree/88a09bd), particularly its CloudMatch HDR requests, decoded color attachments, and precision-preserving Metal output. Its native renderer was not copied into Qt. Qt's [HDR swapchain formats](https://doc.qt.io/qt-6.8/qrhiswapchain.html) and [HDR white-level contract](https://doc.qt.io/qt-6.8/qrhiswapchainhdrinfo.html) define the output conversions.

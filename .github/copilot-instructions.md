@@ -1,12 +1,12 @@
-# Copilot instructions for OpenNOW
+# Copilot instructions for Lits now
 
 Follow the repository's `AGENTS.md` for architecture, ownership, testing and localization rules.
 
 ## Project scope
 
-- The only supported desktop application is `opennow-qt/` (Qt 6, C++20 and QML).
-- `native/opennow-core/` owns settings, credentials, GFN orchestration and application services.
-- `native/opennow-streamer/` owns the in-process NVST streaming runtime consumed through its C ABI.
+- The only supported desktop application is `litsnow-qt/` (Qt 6, C++20 and QML).
+- `native/litsnow-core/` owns settings, credentials, GFN orchestration and application services.
+- `native/litsnow-streamer/` owns the in-process NVST streaming runtime consumed through its C ABI.
 - Qt talks to the Rust core through the versioned JSON protocol in `docs/core-protocol.md`.
 - The root `package.json` provides optional command aliases and localization tooling. Node is not
   part of the desktop runtime, and there is no Electron application to build or restore.
@@ -16,17 +16,17 @@ Follow the repository's `AGENTS.md` for architecture, ownership, testing and loc
 Run from the repository root:
 
 ```bash
-cmake -S opennow-qt -B build/opennow-qt -DCMAKE_BUILD_TYPE=Debug
-cmake --build build/opennow-qt
-ctest --test-dir build/opennow-qt --output-on-failure
-cargo test --manifest-path native/opennow-core/Cargo.toml
-cargo test --manifest-path native/opennow-streamer/Cargo.toml --workspace
+cmake -S litsnow-qt -B build/litsnow-qt -DCMAKE_BUILD_TYPE=Debug
+cmake --build build/litsnow-qt
+ctest --test-dir build/litsnow-qt --output-on-failure
+cargo test --manifest-path native/litsnow-core/Cargo.toml
+cargo test --manifest-path native/litsnow-streamer/Cargo.toml --workspace
 npm run locales:check
 ```
 
 Run the narrowest affected tests first. For Rust edits, also run the workspace's `cargo fmt`
 check and `cargo clippy --all-targets -- -D warnings` (with `--workspace` for the streamer).
-See `opennow-qt/README.md` and `docs/qt-acceptance.md` for smoke and hardware acceptance checks.
+See `litsnow-qt/README.md` and `docs/qt-acceptance.md` for smoke and hardware acceptance checks.
 
 ## Key conventions
 

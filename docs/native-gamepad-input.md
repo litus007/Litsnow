@@ -47,20 +47,20 @@ session starts with fresh registration and sequence state.
 ## Reference and regression checks
 
 The framing, bitmap interpretation, and sequence width were compared against
-OpenNOW-Mac commit `90627114383501dd18ef165baa005d9ea603fdf3`:
+Litsnow-Mac commit `90627114383501dd18ef165baa005d9ea603fdf3`:
 
-- [`NvstGamepadPacket.swift`](https://github.com/OpenCloudGaming/OpenNOW-Mac/blob/90627114383501dd18ef165baa005d9ea603fdf3/GFN/NVST/BifrostFree/NvstGamepadPacket.swift)
+- [`NvstGamepadPacket.swift`](https://github.com/litus007/Litsnow-Mac/blob/90627114383501dd18ef165baa005d9ea603fdf3/GFN/NVST/BifrostFree/NvstGamepadPacket.swift)
   documents the corrected length-prefixed encoding and captured event fields.
-- [`NvstInputActivation.swift`](https://github.com/OpenCloudGaming/OpenNOW-Mac/blob/90627114383501dd18ef165baa005d9ea603fdf3/GFN/NVST/BifrostFree/NvstInputActivation.swift)
+- [`NvstInputActivation.swift`](https://github.com/litus007/Litsnow-Mac/blob/90627114383501dd18ef165baa005d9ea603fdf3/GFN/NVST/BifrostFree/NvstInputActivation.swift)
   documents matching registration and state bitmaps.
-- [`NvstFeedbackReportTests.swift`](https://github.com/OpenCloudGaming/OpenNOW-Mac/blob/90627114383501dd18ef165baa005d9ea603fdf3/Tests/GFN/NVST/NvstFeedbackReportTests.swift)
+- [`NvstFeedbackReportTests.swift`](https://github.com/litus007/Litsnow-Mac/blob/90627114383501dd18ef165baa005d9ea603fdf3/Tests/GFN/NVST/NvstFeedbackReportTests.swift)
   compares gamepad bytes with the previously working encoder.
 
 Run the focused checks with:
 
 ```sh
-cargo test --manifest-path native/opennow-streamer/Cargo.toml \
-  -p opennow-streamer-transport nvst_input
+cargo test --manifest-path native/litsnow-streamer/Cargo.toml \
+  -p litsnow-streamer-transport nvst_input
 ```
 
 Tests cover exact framing, all four slots, unchanged analog/button/timestamp fields,

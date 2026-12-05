@@ -1,0 +1,20 @@
+[package]
+name = "litsnow-streamer"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[features]
+default = []
+hardware-only = ["litsnow-streamer-platform/hardware-only"]
+linux-vaapi = ["litsnow-streamer-platform/linux-vaapi"]
+linux-ffmpeg = ["litsnow-streamer-platform/linux-ffmpeg"]
+linux-ffmpeg-bundled = ["litsnow-streamer-platform/linux-ffmpeg-bundled"]
+
+[dependencies]
+litsnow-streamer-core = { path = "../litsnow-streamer-core" }
+litsnow-streamer-platform = { path = "../litsnow-streamer-platform" }
+litsnow-streamer-protocol = { path = "../litsnow-streamer-protocol" }
+serde_json.workspace = true
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }

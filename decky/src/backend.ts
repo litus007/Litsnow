@@ -116,7 +116,7 @@ export const backend = {
   gamePageMatches: callable<[steamAppId: number, shortcutTitle: string], CatalogMatch[]>("game_page_matches"),
   artwork: callable<[url: string], { data: string; type: "png" | "jpg" }>("artwork"),
   checkUpdate: callable<[], Release>("check_update"),
-  installOpenNOW: callable<[nightly?: boolean], boolean>("install_opennow"),
+  installLitsnow: callable<[nightly?: boolean], boolean>("install_litsnow"),
   cancelInstall: callable<[], boolean>("cancel_install"),
-  closeOpenNOW: callable<[], boolean>("close_opennow"),
+  closeLitsnow: callable<[], boolean>("close_litsnow"),
 };

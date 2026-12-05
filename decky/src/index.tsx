@@ -1,24 +1,24 @@
 import { addEventListener, definePlugin, removeEventListener, routerHook, toaster } from "@decky/api";
 import { InstallProgress } from "./backend";
-import { OpenNOWPage } from "./components/Page";
+import { LitsnowPage } from "./components/Page";
 import { QuickAccess } from "./components/QuickAccess";
 import { TitleView } from "./components/TitleView";
 import { patchGamePage } from "./gamePage";
-import { ownedShortcutIds, syncShortcuts } from "./opennow";
+import { ownedShortcutIds, syncShortcuts } from "./litsnow";
 import { ROUTE } from "./routes";
 import { onAppLifetime } from "./steam";
 import { refresh, store } from "./store";
-import { OpenNOWIcon } from "./icon";
+import { LitsnowIcon } from "./icon";
 
 export default definePlugin(() => {
-  routerHook.addRoute(ROUTE, OpenNOWPage);
+  routerHook.addRoute(ROUTE, LitsnowPage);
   const unpatchGamePage = patchGamePage();
   const progress = addEventListener<[InstallProgress]>("install_progress", (installProgress) => {
     const status = store.get().status;
     if (status) store.set({ status: { ...status, installProgress } });
   });
   const done = addEventListener<[boolean, string]>("install_done", (ok, detail) => {
-    if (ok || detail) toaster.toast({ title: "OpenNOW", body: ok ? "OpenNOW " + detail + " is installed" : detail });
+    if (ok || detail) toaster.toast({ title: "Litsnow", body: ok ? "Litsnow " + detail + " is installed" : detail });
     refresh();
     syncShortcuts().catch(console.error);
   });
@@ -28,10 +28,10 @@ export default definePlugin(() => {
   });
   syncShortcuts().catch(console.error);
   return {
-    name: "OpenNOW",
+    name: "Litsnow",
     titleView: <TitleView />,
     content: <QuickAccess />,
-    icon: <OpenNOWIcon />,
+    icon: <LitsnowIcon />,
     onDismount() {
       routerHook.removeRoute(ROUTE);
       unpatchGamePage();

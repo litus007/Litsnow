@@ -3,7 +3,7 @@ $ErrorActionPreference = "Stop"
 Add-Type @'
 using System;
 using System.Runtime.InteropServices;
-public static class OpenNowTestDesktop
+public static class LitsnowTestDesktop
 {
     [DllImport("user32.dll", SetLastError = true)]
     public static extern IntPtr OpenInputDesktop(uint flags, bool inherit, uint access);
@@ -12,7 +12,7 @@ public static class OpenNowTestDesktop
 }
 '@
 
-$desktop = [OpenNowTestDesktop]::OpenInputDesktop(0, $false, 1)
+$desktop = [LitsnowTestDesktop]::OpenInputDesktop(0, $false, 1)
 $errorCode = [Runtime.InteropServices.Marshal]::GetLastWin32Error()
 try {
     $interactive = [Environment]::UserInteractive
@@ -23,6 +23,6 @@ try {
     }
 } finally {
     if ($desktop -ne [IntPtr]::Zero) {
-        [void][OpenNowTestDesktop]::CloseDesktop($desktop)
+        [void][LitsnowTestDesktop]::CloseDesktop($desktop)
     }
 }

@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Lits now
+Comment=Controller-first GeForce NOW client
+Exec=litsnow-qt %U
+Icon=io.github.litus007.Litsnow
+Terminal=false
+Categories=Game;Network;
+Keywords=GeForce;cloud;gaming;controller;
+StartupNotify=true
+StartupWMClass=Litsnow
+MimeType=x-scheme-handler/litsnow;

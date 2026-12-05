@@ -4,7 +4,7 @@ Noto Sans KR
 The bundled Noto Sans KR variable font is used for Hangul fallback on Windows.
 It is distributed under the SIL Open Font License, Version 1.1. The complete
 copyright and license text is embedded with the font in the application resources
-at :/qt/qml/OpenNOW/res/fonts/NotoSansKR-OFL.txt and retained in the source tree.
+at :/qt/qml/Litsnow/res/fonts/NotoSansKR-OFL.txt and retained in the source tree.
 
 https://github.com/google/fonts/tree/main/ofl/notosanskr
 
@@ -21,10 +21,10 @@ https://creativecommons.org/publicdomain/zero/1.0/
 AMD FidelityFX Super Resolution 1
 ================================
 
-OpenNOW's optional Windows/Linux spatial upscaler uses the full-precision
+Litsnow's optional Windows/Linux spatial upscaler uses the full-precision
 EASU and RCAS algorithms from GPUOpen-Effects/FidelityFX-FSR, commit
 a21ffb8f6c13233ba336352bdff293894c706575. The original ffx_a.h and ffx_fsr1.h
-headers are retained under opennow-qt/shaders/fsr1/.
+headers are retained under litsnow-qt/shaders/fsr1/.
 
 https://github.com/GPUOpen-Effects/FidelityFX-FSR
 
@@ -52,7 +52,7 @@ THE SOFTWARE.
 Qt 6
 ====
 
-The OpenNOW desktop shell dynamically links Qt 6 Core, GUI, QML, Quick,
+The Litsnow desktop shell dynamically links Qt 6 Core, GUI, QML, Quick,
 Quick Controls, Network and Multimedia modules. Open-source Qt builds are used
 under the GNU Lesser General Public License version 3. The packaged
 LGPL-3.0-only.txt contains the complete license and users may replace the
@@ -81,14 +81,14 @@ are packaged as FFmpeg-LGPL-2.1.txt and FFmpeg-LICENSE.md.
 
 Linux ARM64 bundled builds use the FFmpeg n9.0 release with the LGPL-2.1-or-later
 V4L2 Request API patches in
-native/opennow-streamer/vendor/ffmpeg-sys-next/patches/v4l2-request, taken from
+native/litsnow-streamer/vendor/ffmpeg-sys-next/patches/v4l2-request, taken from
 LibreELEC at commit 9739578403815cdbbff8623777d6bfa53faa3e39:
 https://github.com/LibreELEC/LibreELEC.tv/tree/9739578403815cdbbff8623777d6bfa53faa3e39/packages/multimedia/ffmpeg/patches
 Other Linux architectures retain the upstream FFmpeg release/9.0 source path:
 https://github.com/FFmpeg/FFmpeg/tree/release/9.0
 
-The OpenNOW source distribution contains the build configuration in
-native/opennow-streamer/vendor/ffmpeg-sys-next/build.rs and the Qt/Rust build
+The Litsnow source distribution contains the build configuration in
+native/litsnow-streamer/vendor/ffmpeg-sys-next/build.rs and the Qt/Rust build
 files needed to rebuild the application with modified FFmpeg libraries.
 The fetched FFmpeg checkout preserves its original copyright and COPYING
 files. Distributors of a statically linked binary must provide its exact
@@ -108,7 +108,7 @@ https://github.com/cisco/openh264
 Lucide
 ======
 
-The Qt desktop shell uses Lucide 1.31.0 icons, recolored to match the OpenNOW
+The Qt desktop shell uses Lucide 1.31.0 icons, recolored to match the Litsnow
 interface. Lucide is available under the ISC license, with icons derived from
 Feather also covered by the MIT license. The complete Lucide-LICENSE.txt is
 packaged beside this notice.
@@ -155,7 +155,7 @@ https://opus-codec.org/
 macforce-now
 ============
 
-OpenNOW's NVST transport, control, input, audio, and interoperability tests
+Litsnow's NVST transport, control, input, audio, and interoperability tests
 include code and behavior specifications adapted from macforce-now pull request
 66 at commit 439c0adb3a4bc875d4601581879f27a406cfe0a6:
 
@@ -186,7 +186,7 @@ SOFTWARE.
 oxideav-core and oxideav-mkv
 ============================
 
-OpenNOW uses oxideav-core 0.1.34 and oxideav-mkv 0.0.9 for its pure-Rust
+Litsnow uses oxideav-core 0.1.34 and oxideav-mkv 0.0.9 for its pure-Rust
 Matroska recording path:
 
 https://github.com/OxideAV/oxideav-core
@@ -217,12 +217,12 @@ SOFTWARE.
 scuffle-av1 and scuffle-bytes-util
 ===================================
 
-OpenNOW uses scuffle-av1 0.1.4 and scuffle-bytes-util 0.1.5 to validate AV1
+Litsnow uses scuffle-av1 0.1.4 and scuffle-bytes-util 0.1.5 to validate AV1
 sequence headers and construct the required AV1 codec configuration record:
 
 https://github.com/scufflecloud/scuffle
 
-These packages are available under MIT OR Apache-2.0. OpenNOW redistributes
+These packages are available under MIT OR Apache-2.0. Litsnow redistributes
 them under the MIT option.
 
 Copyright 2025 Scuffle LLC.
@@ -249,7 +249,7 @@ Framegen (frame-generation design attribution)
 =====================================
 
 The interpolation design, pacing rules and capability test credit Framegen by
-MONZik. OpenNOW's shipped Qt/QRhi engine uses block matching, not the Framegen
+MONZik. Litsnow's shipped Qt/QRhi engine uses block matching, not the Framegen
 v7-small neural runtime. No model weights are redistributed in this tree.
 Attribution details live under third_party/framegen/.
 

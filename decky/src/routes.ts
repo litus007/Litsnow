@@ -1,1 +1,1 @@
-export const ROUTE = "/opennow";
+export const ROUTE = "/litsnow";

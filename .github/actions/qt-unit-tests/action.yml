@@ -71,10 +71,10 @@ runs:
         components: clippy, rustfmt
     - name: Check Rust formatting
       shell: bash
-      working-directory: ${{ env.OPENNOW_CHECKOUT }}
+      working-directory: ${{ env.LITSNOW_CHECKOUT }}
       run: |
-        cargo fmt --manifest-path native/opennow-core/Cargo.toml -- --check
-        cargo fmt --manifest-path native/opennow-streamer/Cargo.toml --all -- --check
+        cargo fmt --manifest-path native/litsnow-core/Cargo.toml -- --check
+        cargo fmt --manifest-path native/litsnow-streamer/Cargo.toml --all -- --check
     - name: Install Linux test dependencies
       if: runner.os == 'Linux'
       shell: bash
@@ -119,22 +119,22 @@ runs:
       with:
         shared-key: qt-checks-${{ inputs.label }}
         workspaces: |
-          native/opennow-core -> target
-          native/opennow-streamer -> target
-          native/opennow-core -> ../../build/opennow-qt-checks/rust-target
+          native/litsnow-core -> target
+          native/litsnow-streamer -> target
+          native/litsnow-core -> ../../build/litsnow-qt-checks/rust-target
     - name: Check QML syntax
       shell: bash
-      working-directory: ${{ env.OPENNOW_CHECKOUT }}
-      run: find opennow-qt/qml -name '*.qml' -print0 | xargs -0 -n1 "$QT_ROOT_DIR/bin/qmlformat" > /dev/null
+      working-directory: ${{ env.LITSNOW_CHECKOUT }}
+      run: find litsnow-qt/qml -name '*.qml' -print0 | xargs -0 -n1 "$QT_ROOT_DIR/bin/qmlformat" > /dev/null
     - name: Lint Rust
       shell: bash
-      working-directory: ${{ env.OPENNOW_CHECKOUT }}
+      working-directory: ${{ env.LITSNOW_CHECKOUT }}
       env:
         CARGO_BUILD_JOBS: ${{ inputs.parallel }}
       run: python .github/scripts/run-native-checks.py lint --parallel "$CARGO_BUILD_JOBS"
     - name: Build Rust and Qt tests concurrently
       shell: bash
-      working-directory: ${{ env.OPENNOW_CHECKOUT }}
+      working-directory: ${{ env.LITSNOW_CHECKOUT }}
       env:
         CARGO_BUILD_JOBS: ${{ inputs.parallel }}
         TARGET_ARCH: ${{ inputs.target-arch }}
@@ -147,7 +147,7 @@ runs:
         .github/scripts/ensure-windows-media-foundation.ps1
     - name: Test Rust
       shell: bash
-      working-directory: ${{ env.OPENNOW_CHECKOUT }}
+      working-directory: ${{ env.LITSNOW_CHECKOUT }}
       env:
         CARGO_BUILD_JOBS: ${{ inputs.parallel }}
       run: python .github/scripts/run-native-checks.py test --parallel "$CARGO_BUILD_JOBS"
@@ -158,9 +158,9 @@ runs:
         name: native-check-diagnostics-${{ inputs.label }}
         path: |
           build/ci-native-logs
-          build/opennow-qt-checks/qt-unit-tests.xml
-          build/opennow-qt-checks/Testing/Temporary
-          native/opennow-core/target/cargo-timings
-          native/opennow-streamer/target/cargo-timings
+          build/litsnow-qt-checks/qt-unit-tests.xml
+          build/litsnow-qt-checks/Testing/Temporary
+          native/litsnow-core/target/cargo-timings
+          native/litsnow-streamer/target/cargo-timings
         if-no-files-found: ignore
         retention-days: 7

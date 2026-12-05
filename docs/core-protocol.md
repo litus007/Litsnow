@@ -1,4 +1,4 @@
-# OpenNOW shell/core protocol
+# Lits now shell/core protocol
 
 The Qt shell and Rust application core communicate over newline-delimited UTF-8
 JSON on inherited standard input/output. Standard error is reserved for redacted
@@ -628,13 +628,13 @@ existing scope and termination semantics.
 `automaticBugReports.v2` replaces `automaticBugReports.v1` and removes
 `telemetry.sync` and the `optInTelemetry` capability. The core owns every
 network call: reports go to `POST {base}/v1/reports` and usage events to
-`POST {base}/v1/events`, where `base` is `https://opennow-reports-production.up.railway.app` unless the
-`OPENNOW_REPORTS_API` environment variable names another `http(s)` origin when
+`POST {base}/v1/events`, where `base` is `https://litsnow-reports-production.up.railway.app` unless the
+`LITSNOW_REPORTS_API` environment variable names another `http(s)` origin when
 the core starts.
 
 One setting, `automaticBugReports` (`unset`, `enabled`, `disabled`), labelled
 "Usage & bug reports", gates automatic reports and usage events. `unset` means
-the notice has not been answered and is treated as enabled while OpenNOW is
+the notice has not been answered and is treated as enabled while Lits now is
 experimental. Loading settings migrates the legacy `errorReportingConsent`:
 `denied` together with `unset` becomes `disabled`; the legacy key is otherwise
 inert. `settings.set` for `automaticBugReports` accepts an optional `source`
@@ -1107,7 +1107,7 @@ saved preference.
 Before creating the Qt graphics device, the shell may run:
 
 ```text
-opennow-core --graphics-preferences
+litsnow-core --graphics-preferences
 ```
 
 This mode emits one JSON line, then exits without initializing account, network,
@@ -1118,7 +1118,7 @@ catalog, telemetry, or streaming services:
 ```
 
 It uses the normal data-directory resolution, including `--data-dir`,
-`OPENNOW_DATA_DIR`, and legacy-directory discovery. The read is limited to 1 MiB
+`LITSNOW_DATA_DIR`, and legacy-directory discovery. The read is limited to 1 MiB
 and never saves migrations, creates directories, or renames corrupt settings.
 Missing, corrupt, or oversized input selects Automatic. Qt bounds the subprocess
 and its output and also uses Automatic if bootstrap fails.
@@ -1698,7 +1698,7 @@ first frame. Gameplay focus/input still waits for streaming; startup overlays
 may cover the same video item without preventing presentation initialization.
 
 `acceptance.export` is available only through the Qt shell's Diagnostics screen. It rejects
-headless window systems and writes an atomic, redacted `opennow.live-acceptance` JSON file. The
+headless window systems and writes an atomic, redacted `litsnow.live-acceptance` JSON file. The
 file records machine-observed ten-minute streaming, first-frame, guide/input ownership, surface,
 microphone, recording, hashed media, bounded recovery and terminal-error checks. It contains no
 account identifiers, session identifiers, URLs, process identifiers, executable paths or local
@@ -1708,8 +1708,8 @@ a pass by the release verifier.
 Network work runs outside the protocol reader with a fixed concurrency ceiling,
 connect/request deadlines, one serialized output writer and best-effort response
 suppression after cancellation. The full Electron API inventory remains tracked
-in [the machine-readable parity manifest](../native/opennow-core/contracts/legacy-open-now-api.json),
-validated against its [JSON schema](../native/opennow-core/contracts/legacy-open-now-api.schema.json)
+in [the machine-readable parity manifest](../native/litsnow-core/contracts/legacy-open-now-api.json),
+validated against its [JSON schema](../native/litsnow-core/contracts/legacy-open-now-api.schema.json)
 and executable golden-fixture tests. A method is not considered ported until its
 owner, wire shape, fixtures and replacement disposition are recorded there.
 

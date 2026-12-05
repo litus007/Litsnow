@@ -1,4 +1,4 @@
-# OpenNOW Qt acceptance runbook
+# Lits now Qt acceptance runbook
 
 This runbook turns the remaining migration gates into reproducible evidence. A development-host
 smoke test is not release acceptance. The legacy Electron source has been removed, but release
@@ -46,13 +46,13 @@ statistics. Qt `frameSwapped` remains queued-presentation diagnostics, not scano
 The rendering estimate uses measured CPU preparation/rendering time, not GPU service time.
 Reports require supported, explicit server estimator settings and sufficient valid samples;
 unsupported or ambiguous timing suppresses feedback instead of sending nominal FPS values.
-See the [FFI timing contract](../native/opennow-streamer/crates/opennow-streamer-ffi/README.md#measured-presentation-feedback-introduced-in-abi-16).
+See the [FFI timing contract](../native/litsnow-streamer/crates/litsnow-streamer-ffi/README.md#measured-presentation-feedback-introduced-in-abi-16).
 
 Run the focused checks before hardware acceptance:
 
 ```sh
-ctest --test-dir build/opennow-qt --output-on-failure -R 'opennow-(senderpacing|streampresentation.*|nativepresentation|nativeframegeneration|nativestreamruntime|streamvideo)-tests'
-cargo test --manifest-path native/opennow-streamer/Cargo.toml -p opennow-streamer-transport presentation
+ctest --test-dir build/litsnow-qt --output-on-failure -R 'litsnow-(senderpacing|streampresentation.*|nativepresentation|nativeframegeneration|nativestreamruntime|streamvideo)-tests'
+cargo test --manifest-path native/litsnow-streamer/Cargo.toml -p litsnow-streamer-transport presentation
 ```
 
 On a Windows NVIDIA/VRR display, compare the same game, stream FPS, codec and color format
@@ -110,8 +110,8 @@ it permanently.
 After building, run the settings and presenter checks:
 
 ```sh
-ctest --test-dir build/opennow-qt --output-on-failure -R 'fsrupscaler|qml-upscaling|qml-onboarding|opennow-streamvideo-tests'
-cargo test --manifest-path native/opennow-core/Cargo.toml upscaling
+ctest --test-dir build/litsnow-qt --output-on-failure -R 'fsrupscaler|qml-upscaling|qml-onboarding|litsnow-streamvideo-tests'
+cargo test --manifest-path native/litsnow-core/Cargo.toml upscaling
 ```
 
 On Windows D3D11 and Linux Vulkan hardware, enlarge an SDR stream and switch between Off
@@ -126,20 +126,20 @@ or image quality on these devices.
 After building the Qt application, run:
 
 ```sh
-ctest --test-dir build/opennow-qt --output-on-failure -R 'stream-stats|streamtoasts|queue-drops|frame-generation-stats|fullscreen.*stats'
-bash scripts/capture-qt-stream-stats.sh build/opennow-qt/opennow-qt build/stats-v2-captures
+ctest --test-dir build/litsnow-qt --output-on-failure -R 'stream-stats|streamtoasts|queue-drops|frame-generation-stats|fullscreen.*stats'
+bash scripts/capture-qt-stream-stats.sh build/litsnow-qt/litsnow-qt build/stats-v2-captures
 ```
 
 The capture script renders compact, expanded, degraded, 1.5× scale, and controller/packet-loss
 toast states using synthetic telemetry, without an account or a live session. Compare them with
-OpenNOW Socket → Desktop Renew → Renew 08 and Renew 09a–c in Paper. These images verify layout,
+Lits now Socket → Desktop Renew → Renew 08 and Renew 09a–c in Paper. These images verify layout,
 not network quality or hardware decode. Unsupported FEC recovery and decoder queue values are
 not populated from the design's example numbers. The bitrate bar divides measured Mbps by the
 prepared session's allocation and clamps its fill to 0–100%.
 
 ## Steam Deck mouse latency measurements
 
-Compare OpenNOW and the official client on the same display output, codec, resolution,
+Compare Lits now and the official client on the same display output, codec, resolution,
 stream FPS and game settings. Record the requested FPS separately from measured stream
 FPS and display refresh. A requested 90 FPS stream on a 60 Hz output does not establish
 that either client receives 90 FPS or that a presentation queue is growing.
@@ -175,8 +175,8 @@ rule out only that measured stage, not the reported cursor delay.
 Account-free checks:
 
 ```sh
-cargo test --manifest-path native/opennow-streamer/Cargo.toml -p opennow-streamer-core mouse
-QT_QPA_PLATFORM=offscreen build/opennow-qt/opennow-streamvideo-tests absoluteMouseReportsDoNotWaitForAFrame
+cargo test --manifest-path native/litsnow-streamer/Cargo.toml -p litsnow-streamer-core mouse
+QT_QPA_PLATFORM=offscreen build/litsnow-qt/litsnow-streamvideo-tests absoluteMouseReportsDoNotWaitForAFrame
 ```
 
 The synthetic timing tests inject capture and queue times. The Qt test dispatches
@@ -190,14 +190,14 @@ reporting, VA-API decode latency or a GFN session.
 Run the orchestration and protocol regression tests:
 
 ```sh
-ctest --test-dir build/opennow-qt --output-on-failure -R 'embedded-orchestration|qml-session-resume'
-cargo test --manifest-path native/opennow-core/Cargo.toml cloudmatch::tests
+ctest --test-dir build/litsnow-qt --output-on-failure -R 'embedded-orchestration|qml-session-resume'
+cargo test --manifest-path native/litsnow-core/Cargo.toml cloudmatch::tests
 ```
 
 After building the app, capture the different-game confirmation without signing in:
 
 ```sh
-build/opennow-qt/opennow-qt --smoke-test --allow-multiple-instances \
+build/litsnow-qt/litsnow-qt --smoke-test --allow-multiple-instances \
   --desktop --route inserting --reduced-motion --smoke-width 960 --smoke-height 640 \
   --smoke-session-resume conflict --screenshot /absolute/path/session-conflict.png
 ```
@@ -215,14 +215,14 @@ normal session end. Capture terminal cases at 960×640 and 1600×900 with the sa
 `--smoke-width`, `--smoke-height`, and `--screenshot` options.
 
 With an authorized account, disconnect from a game without ending its cloud session,
-restart OpenNOW, and select Play for the same game. Check that OpenNOW reconnects
+restart Lits now, and select Play for the same game. Check that Lits now reconnects
 without asking to create another session. Select a different game and verify that
 Cancel preserves the running game, Return to game reconnects to it, and End game and
 start new closes it only after you choose that action. Repeat with the session in a
 different region and while the network is unavailable. A failed lookup must offer a
 retry rather than create another session. Verify windowed and fullscreen presentation.
 
-Run `ctest --test-dir build/opennow-qt --output-on-failure -R 'stream-recovery|language-settings|coreclient'`
+Run `ctest --test-dir build/litsnow-qt --output-on-failure -R 'stream-recovery|language-settings|coreclient'`
 for authentication changes during claim/preparation, stale recovery responses, rapid
 settings edits, and settings event/response ordering. With a real account, repeat
 reauthentication during a reconnect: recovery must either continue under the seat's
@@ -235,7 +235,7 @@ that Accounts and PIN entry retain the same native video item, and that a succes
 unlock returns to the stream. Repeat in windowed and fullscreen modes. An explicit
 add-account flow must stay on sign-in rather than reopen the saved-account picker.
 
-Run `cargo test --manifest-path native/opennow-streamer/Cargo.toml -p opennow-streamer-core decode_recovery_has_a_terminal_deadline_unless_output_resumes`
+Run `cargo test --manifest-path native/litsnow-streamer/Cargo.toml -p litsnow-streamer-core decode_recovery_has_a_terminal_deadline_unless_output_resumes`
 to inject permanently silent decoder feedback into the real engine loop. The failed
 case must emit one terminal error and stopped status after its recovery grace; resumed
 output must keep the session connected. This fixture does not validate a physical
@@ -246,8 +246,8 @@ driver hung inside a codec call.
 Run the native negotiation and Qt orchestration checks before testing an affected provider:
 
 ```sh
-cargo test --manifest-path native/opennow-streamer/Cargo.toml -p opennow-streamer-core nvst_rtsp
-ctest --test-dir build/opennow-qt --output-on-failure -R 'embedded-orchestration|alliance|auth|stream-recovery'
+cargo test --manifest-path native/litsnow-streamer/Cargo.toml -p litsnow-streamer-core nvst_rtsp
+ctest --test-dir build/litsnow-qt --output-on-failure -R 'embedded-orchestration|alliance|auth|stream-recovery'
 ```
 
 Verify provider-list timeout recovery, a fresh login after an expired device challenge,
@@ -300,9 +300,9 @@ Qt video item remain the same as the NVST path.
 After building, run the automated checks:
 
 ```sh
-cargo test --manifest-path native/opennow-core/Cargo.toml
-cargo test --manifest-path native/opennow-streamer/Cargo.toml --workspace
-ctest --test-dir build/opennow-qt --output-on-failure -R 'embedded-orchestration|network-test|stream-recovery|streamvideo'
+cargo test --manifest-path native/litsnow-core/Cargo.toml
+cargo test --manifest-path native/litsnow-streamer/Cargo.toml --workspace
+ctest --test-dir build/litsnow-qt --output-on-failure -R 'embedded-orchestration|network-test|stream-recovery|streamvideo'
 ```
 
 Repeat the live check with NVIDIA and alliance accounts:
@@ -316,7 +316,7 @@ Repeat the live check with NVIDIA and alliance accounts:
    modes. Confirm that the same video surface continues and remote controls do not remain pressed.
 6. Disconnect and reconnect the network. Confirm bounded recovery of the same seat, or an
    actionable terminal error that leaves the remote game available to resume.
-7. Restart OpenNOW and resume the same seat. Confirm that its transport remains WebRTC.
+7. Restart Lits now and resume the same seat. Confirm that its transport remains WebRTC.
 8. End the game, disable compatibility, and launch another game. Confirm that NVST is restored.
 
 Record the build commit, provider, region, negotiated profile, first-frame result,
@@ -351,12 +351,12 @@ alone is not performance or zero-copy evidence.
 
 ## Custom library collections
 
-Run `ctest --test-dir build/opennow-qt -R qml-collections --output-on-failure`
+Run `ctest --test-dir build/litsnow-qt -R qml-collections --output-on-failure`
 for the isolated 960- and 1440-pixel collection workflows in dark and light themes. These exercise the real
 Qt library, collection editor, and state owner with a mock core transport, including
 create/rename/delete, multiple membership, search/store/hidden filters, rejected
 names, failed saves, and disconnect recovery. Persistence and validation are covered
-by `cargo test --manifest-path native/opennow-core/Cargo.toml settings::tests`.
+by `cargo test --manifest-path native/litsnow-core/Cargo.toml settings::tests`.
 
 For visual evidence, run the built app with `--smoke-test --allow-multiple-instances
 --desktop --route library --smoke-collections --reduced-motion --screenshot
@@ -369,7 +369,7 @@ remove games from the library.
 
 ## Queue-drop reporting
 
-Run `ctest --test-dir build/opennow-qt -R qml-queue-drops --output-on-failure`
+Run `ctest --test-dir build/litsnow-qt -R qml-queue-drops --output-on-failure`
 for the 960- and 1440-pixel stats and session-report workloads. They exercise typed
 video/audio/callback counters, sample-to-duration conversion, invalid inputs,
 same-session reconnects, shutdown deltas, new-session reset, retained exports,
@@ -388,14 +388,14 @@ Run the release package on the agreed baseline iGPU with its native display back
 capture tools, screen recorders, and unrelated GPU workloads. Run both physical-pixel workloads:
 
 ```sh
-opennow-qt --allow-multiple-instances \
-  --performance-report /absolute/path/opennow-1080p.json \
+litsnow-qt --allow-multiple-instances \
+  --performance-report /absolute/path/litsnow-1080p.json \
   --performance-width 1920 --performance-height 1080 \
   --performance-cycles 3 --performance-label <machine-id> \
   --performance-require-hardware
 
-opennow-qt --allow-multiple-instances \
-  --performance-report /absolute/path/opennow-4k.json \
+litsnow-qt --allow-multiple-instances \
+  --performance-report /absolute/path/litsnow-4k.json \
   --performance-width 3840 --performance-height 2160 \
   --performance-cycles 3 --performance-label <machine-id> \
   --performance-require-hardware
@@ -468,7 +468,7 @@ support and the server's negotiated native-bundle microphone support. Confirm th
 receives voice while game audio and video continue. Exercise live mute and unmute, input-device loss,
 session end and restart, and denied OS permission on each supported target. A local `ready` state does
 not prove that the remote game receives audio. Follow the
-[native microphone checks](../native/opennow-streamer/README.md#microphone-upstream) for the capture
+[native microphone checks](../native/litsnow-streamer/README.md#microphone-upstream) for the capture
 and negotiation limits. Local microphone audio is not added to source recordings.
 
 Retain the two performance JSON files, redacted diagnostic export, screenshot, recording, package
@@ -488,14 +488,14 @@ have succeeded.
 Run the verifier shipped beside the Qt executable (repeat `--package` for every required artifact):
 
 ```sh
-opennow-acceptance-verify \
-  --live /absolute/path/opennow-live-acceptance.json \
-  --performance-1080p /absolute/path/opennow-1080p.json \
-  --performance-4k /absolute/path/opennow-4k.json \
-  --attestations /absolute/path/opennow-attestations.json \
-  --package /absolute/path/OpenNOW.AppImage \
-  --package /absolute/path/opennow.deb \
-  --output /absolute/path/opennow-verification.json
+litsnow-acceptance-verify \
+  --live /absolute/path/litsnow-live-acceptance.json \
+  --performance-1080p /absolute/path/litsnow-1080p.json \
+  --performance-4k /absolute/path/litsnow-4k.json \
+  --attestations /absolute/path/litsnow-attestations.json \
+  --package /absolute/path/Litsnow.AppImage \
+  --package /absolute/path/litsnow.deb \
+  --output /absolute/path/litsnow-verification.json
 ```
 
 Exit status 0 is the only pass. Status 1 writes a fail-closed report listing unmet gates; status 2
@@ -507,7 +507,7 @@ only input basenames, sizes and hashes rather than local paths.
 
 ## Local Store paging checks
 
-Run `ctest --test-dir build/opennow-qt --output-on-failure -R "qml-store-(paging|navigation)"`.
+Run `ctest --test-dir build/litsnow-qt --output-on-failure -R "qml-store-(paging|navigation)"`.
 The fixture covers demand-only continuation, global facets, local ranking passthrough,
 six-result command-palette queries, cancellation, offscreen shelf requests, partial-row
 poster sizing, and keyboard/manual scrolling at both motion settings.
@@ -515,7 +515,7 @@ poster sizing, and keyboard/manual scrolling at both motion settings.
 With a signed-in account and a complete saved Store catalog, run the optional live check:
 
 ```powershell
-./opennow-qt/tests/verify_store_local.ps1 -CorePath ./build/opennow-qt/opennow-core.exe
+./litsnow-qt/tests/verify_store_local.ps1 -CorePath ./build/litsnow-qt/litsnow-core.exe
 ```
 
 It opens a separate core process, checks bounded local pages and all saved categories,
@@ -536,14 +536,14 @@ even when the displayed window is correct. This flag does not exercise HDR;
 run HDR acceptance separately without it. It has no effect outside screenshot
 smoke workloads.
 
-Run `ctest --test-dir build/opennow-qt -R qml-settings-layout --output-on-failure`
+Run `ctest --test-dir build/litsnow-qt -R qml-settings-layout --output-on-failure`
 to check all nine settings pages at desktop width, compact width, and 1.25 interface
 scale. The checks open Advanced and reject overlapping or overflowing row content.
 
 Capture the actual Qt pages with account-free smoke data:
 
 ```sh
-bash scripts/capture-qt-settings.sh build/opennow-qt/opennow-qt /absolute/path/settings-captures
+bash scripts/capture-qt-settings.sh build/litsnow-qt/litsnow-qt /absolute/path/settings-captures
 ```
 
 The script captures every page, compact and scaled views, expanded conditional
@@ -558,10 +558,10 @@ or persist account preferences.
 `qml-idle-mode` verifies that expiry of the mouse grace period cannot change the
 selected shell, general input-mode changes cannot trigger console mode, an explicit
 desktop choice wins over automatic controller switching, and fresh controller actions
-still honor the automatic-switch preference. `opennow-controllerinput-tests` checks
+still honor the automatic-switch preference. `litsnow-controllerinput-tests` checks
 that hotplug, stick drift and held navigation repeats do not emit fresh activity.
 
-Run `ctest --test-dir build/opennow-qt -R qml-settings-motion --output-on-failure`
+Run `ctest --test-dir build/litsnow-qt -R qml-settings-motion --output-on-failure`
 for windowed/fullscreen and normal/reduced-motion coverage. These cases verify that
 Account activity-sharing and crash-report controls are visible with Advanced closed
 (without changing either preference), inline pickers and Advanced sections have
@@ -577,16 +577,16 @@ between settings sections and desktop pages.
   statistics must be pointer-transparent while the stream's relative mouse mode is
   enabled. F3/configured stats and copy shortcuts must still work. Unlocking restores
   panel taps/scrolling. `qml-stream-recovery` covers both panel enablement states;
-  `opennow-streamvideo-tests` verifies native Windows raw-input confinement remains
+  `litsnow-streamvideo-tests` verifies native Windows raw-input confinement remains
   one pixel in windowed/fullscreen modes and is released when overlays disable input.
 
 - Run `qml-stream-recovery`: claim acknowledgement and transient status `6` must
   not prepare a streamer; a fresh ready poll must. Recovery must discover and claim
   the exact previous session, ignore other games, and respect the retry budget.
-- Run `opennow-nativestreamruntime-tests`: presentation is invalidated immediately
+- Run `litsnow-nativestreamruntime-tests`: presentation is invalidated immediately
   on stop, failure, shutdown and a new start; only the matching successful start
   response can enable it again.
-- Run `opennow-streamvideo-tests` on the native Windows platform (not just offscreen):
+- Run `litsnow-streamvideo-tests` on the native Windows platform (not just offscreen):
   clearing imported video must reveal the background while preserving overlay pixels,
   and new frames must import normally in windowed/fullscreen views.
 - With a real account, resume an existing seat and verify RESUME acceptance followed
@@ -603,7 +603,7 @@ between settings sections and desktop pages.
   with `spctl --assess`, and notarization attachment with `stapler validate`; test the native
   package on each architecture rather than treating Rosetta as Apple-Silicon proof.
 - Linux: launch each AppImage on its native architecture, install/uninstall the DEB, verify desktop
-  and `opennow://` associations, and confirm the package uses its bundled core and streamer.
+  and `litsnow://` associations, and confirm the package uses its bundled core and streamer.
 - Verify the published SHA-256 hashes and production Ed25519 update manifest before exposing a
   release to any update channel. Keep the signing key outside CI build workers.
 
@@ -612,9 +612,9 @@ between settings sections and desktop pages.
 Run the packaging contract checks on any host:
 
 ```sh
-	python3 -m unittest discover -s opennow-qt/packaging -p test_macos_awdl.py
-	python3 -m unittest discover -s opennow-qt/tests -p 'test_macos_*.py'
-	cargo test --manifest-path native/opennow-streamer/Cargo.toml -p opennow-awdl-helper
+	python3 -m unittest discover -s litsnow-qt/packaging -p test_macos_awdl.py
+	python3 -m unittest discover -s litsnow-qt/tests -p 'test_macos_*.py'
+	cargo test --manifest-path native/litsnow-streamer/Cargo.toml -p litsnow-awdl-helper
 ```
 
 The static checks inspect generated ARM64 and Intel CMake rules, Debug and Release
@@ -623,13 +623,13 @@ launchd, privilege prompts, or network-interface changes. Use a real Mac for the
 
 1. Copy the packaged app from both the DMG and ZIP to a new location. Verify the
    outer app with `codesign --verify --deep --strict`. Verify the executable at
-   `Contents/Helpers/opennow-awdl-helper` with `codesign --verify --strict`, and
+   `Contents/Helpers/litsnow-awdl-helper` with `codesign --verify --strict`, and
    check its architecture with `lipo <helper> -verify_arch arm64`. Use `x86_64` for
    an Intel development build. Check `otool -L <helper>` for dependencies outside
    `/usr/lib` and `/System/Library`; there must be none. Lint
-   `Contents/Resources/opennow-awdl.plist` with `plutil -lint`.
+   `Contents/Resources/litsnow-awdl.plist` with `plutil -lint`.
 2. Check the helper's signing identifier is
-   `io.github.opencloudgaming.OpenNOW.awdl-helper`. For an ad-hoc nightly, confirm
+   `io.github.litus007.Litsnow.awdl-helper`. For an ad-hoc nightly, confirm
    `Signature=adhoc` and no TeamIdentifier. For a Developer ID release, verify the
    helper's TeamIdentifier matches the app, no app entitlements are attached, and
    the app and DMG pass Gatekeeper and stapler checks.
@@ -642,14 +642,14 @@ launchd, privilege prompts, or network-interface changes. Use a real Mac for the
    [installation contract](macos-awdl-helper.md#installation-contract).
    Inspect `root:wheel` ownership and modes
    `0755` for the installed executable and `0644` for the installed plist.
-   `launchctl print system/io.github.opencloudgaming.OpenNOW.awdl` must show the
+   `launchctl print system/io.github.litus007.Litsnow.awdl` must show the
    service. Installing while idle must not change `awdl0`.
 5. Record whether `awdl0` is initially up. Enable suppression and start a real session.
    Confirm the interface goes down only after streaming becomes active. Re-enable
    `awdl0` as administrator while streaming and confirm the helper suppresses it again.
    Toggle local overlays, focus, fullscreen, and pointer lock. They must not release
    the lease, restart media, or restore the interface.
-6. End the session, turn the preference off, and terminate OpenNOW unexpectedly in
+6. End the session, turn the preference off, and terminate Lits now unexpectedly in
    separate runs. Confirm the interface returns to up only when the helper found it
    up before acquisition. Repeat with the interface initially down and confirm it
    remains down. Check that the journal clears after successful restoration.

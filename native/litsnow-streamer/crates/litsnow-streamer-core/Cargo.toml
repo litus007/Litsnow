@@ -1,0 +1,23 @@
+[package]
+name = "litsnow-streamer-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+base64.workspace = true
+getrandom.workspace = true
+litsnow-streamer-platform = { path = "../litsnow-streamer-platform" }
+litsnow-streamer-hid = { path = "../litsnow-streamer-hid" }
+litsnow-streamer-protocol = { path = "../litsnow-streamer-protocol" }
+litsnow-streamer-transport = { path = "../litsnow-streamer-transport" }
+rustls.workspace = true
+serde_json.workspace = true
+tungstenite.workspace = true
+
+[dev-dependencies]
+openh264.workspace = true
+str0m.workspace = true
+litsnow-streamer-platform = { path = "../litsnow-streamer-platform", features = ["test-runtime"] }
+rcgen = { version = "0.14", default-features = false, features = ["crypto", "ring"] }

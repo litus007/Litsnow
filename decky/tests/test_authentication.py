@@ -13,7 +13,7 @@ from pathlib import Path
 from unittest import mock
 
 from tests import support
-from opennow_decky import host, installer, net
+from litsnow_decky import host, installer, net
 
 
 class Response(io.BytesIO):
@@ -25,7 +25,7 @@ class Response(io.BytesIO):
 class AuthenticationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.directory = tempfile.TemporaryDirectory(prefix="opennow-test-signing-")
+        cls.directory = tempfile.TemporaryDirectory(prefix="litsnow-test-signing-")
         cls.root = Path(cls.directory.name)
         cls.openssl = shutil.which("openssl", path=host.host_environment().get("PATH"))
         if not cls.openssl:
@@ -48,7 +48,7 @@ class AuthenticationTests(unittest.TestCase):
                          "sha256": hashlib.sha256(b"bundle").hexdigest()}
 
     def sign(self, manifest):
-        payload = ("OpenNOW update manifest v1\n"
+        payload = ("Litsnow update manifest v1\n"
                    f"version={manifest['version'].removeprefix('v')}\nasset={manifest['asset']}\n"
                    f"size={manifest['size']}\nsha256={manifest['sha256'].lower()}\n").encode()
         (self.root / "payload").write_bytes(payload)
@@ -131,7 +131,7 @@ class AuthenticationTests(unittest.TestCase):
         signed = self.sign(self.manifest)
         invalid = [b"{}", b"not json", json.dumps({**signed, "signature": ""}).encode(),
                    json.dumps({**signed, "sha256": "a" * 64}).encode()]
-        for fields in ({"version": "1.0.3"}, {"asset": "OpenNOW-Qt-1.0.4-Linux-arm64.flatpak"},
+        for fields in ({"version": "1.0.3"}, {"asset": "Litsnow-Qt-1.0.4-Linux-arm64.flatpak"},
                        {"size": 7}, {"schemaVersion": 2}):
             invalid.append(json.dumps(self.sign({**self.manifest, **fields})).encode())
         for droiddeck in (False, True):

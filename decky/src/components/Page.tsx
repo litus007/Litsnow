@@ -16,7 +16,7 @@ import { CSSProperties, ReactNode, useEffect, useRef, useState } from "react";
 import { FaCheck, FaDownload, FaInfoCircle, FaLock, FaPlus, FaRedo, FaSearch, FaSlidersH, FaTh, FaTimes, FaTrash } from "react-icons/fa";
 import { backend, CatalogGame, CatalogVariant, Codec, PreferenceKey, StreamSettings, StreamValues } from "../backend";
 import { errorText, homePath, installKind, installSummary, resolutionLabel, settingsFile } from "../format";
-import { addGame, closeOpenNOW, recreateLauncher, removeGame, syncShortcuts } from "../opennow";
+import { addGame, closeLitsnow, recreateLauncher, removeGame, syncShortcuts } from "../litsnow";
 import { ROUTE } from "../routes";
 import { refresh, useSnapshot } from "../store";
 import { StoreIcon, storeLabel } from "../stores";
@@ -27,7 +27,7 @@ const CODEC_LABELS: Record<Codec, string> = { auto: "Auto", av1: "AV1", h265: "H
 const COMPACT: CSSProperties = { minWidth: 0, width: "auto", padding: "0 16px", display: "flex", alignItems: "center", gap: 8 };
 
 function report(error: unknown) {
-  toaster.toast({ title: "OpenNOW", body: errorText(error) });
+  toaster.toast({ title: "Litsnow", body: errorText(error) });
 }
 
 function Section({ title, children }: { title?: string; children: ReactNode }) {
@@ -209,12 +209,12 @@ function Stream() {
     <>
       {locked && (
         <Field
-          label={status?.running ? "Locked while OpenNOW is running." : settings.error ?? "Install OpenNOW to change stream settings."}
+          label={status?.running ? "Locked while Litsnow is running." : settings.error ?? "Install Litsnow to change stream settings."}
           icon={<FaLock />}
         >
           {status?.running && (
-            <DialogButton style={COMPACT} onClick={() => closeOpenNOW().catch(report)}>
-              <FaTimes size={12} /> Close OpenNOW
+            <DialogButton style={COMPACT} onClick={() => closeLitsnow().catch(report)}>
+              <FaTimes size={12} /> Close Litsnow
             </DialogButton>
           )}
         </Field>
@@ -292,18 +292,18 @@ function Install() {
   if (!status) return <Spinner style={{ height: 32 }} />;
   const install = status.install;
   const release = status.release;
-  const runInstall = () => backend.installOpenNOW().then(refresh).catch(report);
+  const runInstall = () => backend.installLitsnow().then(refresh).catch(report);
   const pickPath = () =>
     openFilePicker(FileSelectionType.FILE, "/home")
       .then((result) => backend.setCustomPath(result.realpath))
       .then(syncShortcuts)
       .catch(report);
   const offer = !install
-    ? { title: "OpenNOW isn't installed", action: "Install OpenNOW" }
+    ? { title: "Litsnow isn't installed", action: "Install Litsnow" }
     : release?.updateAvailable
-      ? { title: "OpenNOW " + release.version + " is available", action: "Update to " + release.version }
+      ? { title: "Litsnow " + release.version + " is available", action: "Update to " + release.version }
       : install.kind === "flatpak" && release?.asset && !release.installedVersionKnown
-        ? { title: "Latest release is " + release.version, action: "Install OpenNOW " + release.version }
+        ? { title: "Latest release is " + release.version, action: "Install Litsnow " + release.version }
         : null;
   return (
     <>
@@ -316,7 +316,7 @@ function Install() {
           <Field label={<span style={{ display: "flex", alignItems: "center" }}><StatusDot colour="blue" />{offer.title}</span>} bottomSeparator="none" />
           <Field
             childrenLayout="below"
-            description="Downloads the official Flatpak bundle from the OpenNOW GitHub release."
+            description="Downloads the official Flatpak bundle from the Litsnow GitHub release."
           >
             <DialogButton onClick={runInstall} disabled={status.running && !!install} style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>
               <FaDownload size={14} /> {offer.action}
@@ -371,8 +371,8 @@ function Install() {
 }
 
 const LAUNCH_PREFERENCES: [PreferenceKey, string, string][] = [
-  ["consoleLayout", "Open the Game Mode UI on launch", "Starts OpenNOW in its controller UI (--console)."],
-  ["gamePageButton", "Play on OpenNOW button", "Shows it on game pages for games that are on GeForce NOW."],
+  ["consoleLayout", "Open the Game Mode UI on launch", "Starts Litsnow in its controller UI (--console)."],
+  ["gamePageButton", "Play on Litsnow button", "Shows it on game pages for games that are on GeForce NOW."],
 ];
 
 function Library() {
@@ -383,7 +383,7 @@ function Library() {
   return (
     <>
       <Section title="Library shortcut">
-        <Field label="OpenNOW in your Steam library" description="Non-Steam shortcut that opens OpenNOW">
+        <Field label="Litsnow in your Steam library" description="Non-Steam shortcut that opens Litsnow">
           <DialogButton
             style={COMPACT}
             disabled={busy}
@@ -396,7 +396,7 @@ function Library() {
           </DialogButton>
         </Field>
         <ToggleField
-          label={"Keep games in an \"OpenNOW\" collection"}
+          label={"Keep games in an \"Litsnow\" collection"}
           checked={state?.preferences.collection ?? true}
           onChange={(value) => preference("collection", value)}
         />
@@ -407,7 +407,7 @@ function Library() {
             onChange={(value) => preference(key, value)} />
         ))}
       </Section>
-      <Section title={"Your OpenNOW games" + (state?.games.length ? " · " + state.games.length : "")}>
+      <Section title={"Your Litsnow games" + (state?.games.length ? " · " + state.games.length : "")}>
         <GameList />
       </Section>
     </>
@@ -418,11 +418,11 @@ function About() {
   const { status } = useSnapshot();
   const [refreshing, setRefreshing] = useState(false);
   return (
-    <Section title="OpenNOW for Decky">
+    <Section title="Litsnow for Decky">
       <Value label="Plugin version" value={status?.pluginVersion} />
-      <Value label="OpenNOW" value={status?.install ? installSummary(status.install) : "Not installed"} />
+      <Value label="Litsnow" value={status?.install ? installSummary(status.install) : "Not installed"} />
       <Value label="Plugin log" value={status ? homePath(status.logPath) : undefined} />
-      <Value label="Source" value="github.com/OpenCloudGaming/OpenNOW" />
+      <Value label="Source" value="github.com/litus007/Litsnow" />
       <Field label="GeForce NOW catalog">
         <DialogButton
           style={COMPACT}
@@ -430,7 +430,7 @@ function About() {
           onClick={() => {
             setRefreshing(true);
             backend.refreshCatalog()
-              .then((count) => toaster.toast({ title: "OpenNOW", body: count.toLocaleString() + " games in the catalog" }))
+              .then((count) => toaster.toast({ title: "Litsnow", body: count.toLocaleString() + " games in the catalog" }))
               .catch(report)
               .finally(() => setRefreshing(false));
           }}
@@ -442,7 +442,7 @@ function About() {
   );
 }
 
-export function OpenNOWPage() {
+export function LitsnowPage() {
   useEffect(() => {
     refresh();
     const timer = setInterval(refresh, 3000);
@@ -450,7 +450,7 @@ export function OpenNOWPage() {
   }, []);
   return (
     <SidebarNavigation
-      title="OpenNOW"
+      title="Litsnow"
       showTitle
       pages={[
         { title: "Add games", icon: <FaSearch />, route: ROUTE + "/add", content: <AddGames /> },

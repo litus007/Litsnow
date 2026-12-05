@@ -11,9 +11,9 @@ If a tradeoff is required, choose correctness and robustness over short-term con
 
 ## Active Product Scope
 
-- The supported desktop product is the Qt 6 application in `opennow-qt/` backed by
-  `native/opennow-core/` and `native/opennow-streamer/`.
-- Interpret unqualified references to OpenNOW, the desktop app, the client, the stream view, or
+- The supported desktop product is the Qt 6 application in `litsnow-qt/` backed by
+  `native/litsnow-core/` and `native/litsnow-streamer/`.
+- Interpret unqualified references to Lits now, the desktop app, the client, the stream view, or
   the streamer as referring to this Qt/native stack.
 - Electron implementations, Node-based desktop shells, browser renderer processes, preload
   scripts, and Electron IPC are legacy or out of scope. Do not modify, restore, build, test, or
@@ -25,22 +25,22 @@ If a tradeoff is required, choose correctness and robustness over short-term con
 
 ## Repository Layout
 
-- `opennow-qt/` is the current OpenNOW desktop application. C++ shell/runtime integration lives
+- `litsnow-qt/` is the current Lits now desktop application. C++ shell/runtime integration lives
   in `src/`, Qt Quick UI lives in `qml/`, packaging assets live in `packaging/`, and Qt tests live
   in `tests/`.
-- `native/opennow-core/` is the Rust application core. It owns settings, credentials, NVIDIA/GFN
+- `native/litsnow-core/` is the Rust application core. It owns settings, credentials, NVIDIA/GFN
   account and session orchestration, catalog services, CloudMatch, diagnostics, and updates.
-- `native/opennow-streamer/` is the in-process native NVST streaming workspace. Its focused crates
+- `native/litsnow-streamer/` is the in-process native NVST streaming workspace. Its focused crates
   own protocol, transport, platform decode/audio/input, the engine, and the C FFI consumed by Qt.
 - `locales/` contains localization sources and generated Crowdin output. See Localization before
   editing.
 - `docs/` contains the protocol, migration, acceptance, and streamer-comparison references.
-- `OpenNOW-Site/` is a separate repository when present; do not modify it from OpenNOW tasks unless
+- `Litsnow-Site/` is a separate repository when present; do not modify it from Lits now tasks unless
   explicitly requested.
 
 ### Qt C++ Module Map
 
-All paths below are relative to `opennow-qt/`. Use `src/` as the include root and qualify
+All paths below are relative to `litsnow-qt/`. Use `src/` as the include root and qualify
 cross-module includes, for example `"streaming/NativeStreamRuntime.h"`. Keep existing owners
 intact when splitting their implementation across translation units.
 
@@ -65,7 +65,7 @@ new presenters, runtime instances, threads, or capture owners.
 
 ### Qt QML Module Map
 
-The QML files remain one `OpenNOW` module with stable public type names. Folder boundaries
+The QML files remain one `Litsnow` module with stable public type names. Folder boundaries
 organize features; they do not create additional QML engines or desktop runtimes.
 
 - `qml/Main.qml` composes desktop/console surfaces and application-level shortcuts.
@@ -121,7 +121,7 @@ CLI switches stable so the acceptance runbook and CI continue exercising the sam
 - The native streamer owns NVST RTSPS setup, Mjolnir/ICE/DTLS/SCTP transport, decode, audio,
   recording, and typed gameplay input. It publishes opaque native frame handles to Qt; do not add
   a second presenter window or CPU-copy frame path to the normal embedded flow.
-- `native/opennow-core` prepares one complete session context. Qt must not duplicate GFN request,
+- `native/litsnow-core` prepares one complete session context. Qt must not duplicate GFN request,
   authentication, endpoint, proxy, session-refresh, or error-parsing logic.
 
 ## Qt Desktop Rules
@@ -136,7 +136,7 @@ CLI switches stable so the acceptance runbook and CI continue exercising the sam
   viewport and native window geometry; never reuse stale pre-fullscreen dimensions.
 - Local shortcuts are handled before gameplay forwarding. A consumed local shortcut must not leak
   to the remote session, while unconsumed gameplay keys such as Escape must reach the stream.
-- Any action that ends a session or quits OpenNOW must use the Qt confirmation flow unless the
+- Any action that ends a session or quits Lits now must use the Qt confirmation flow unless the
   shutdown is already unavoidable. Showing or dismissing a confirmation must not disturb media.
 - Test behavior in windowed and fullscreen modes, with overlays both open and closed, whenever a
   change touches focus, pointer mapping, keyboard routing, video composition, or scene-graph state.
@@ -167,8 +167,8 @@ CLI switches stable so the acceptance runbook and CI continue exercising the sam
 
 - `CoreClient` communicates with the Rust core using the versioned JSON protocol documented in
   `docs/core-protocol.md`.
-- `NativeStreamRuntime` communicates with `opennow-streamer-ffi` through the versioned C ABI in
-  `native/opennow-streamer/crates/opennow-streamer-ffi/include/`.
+- `NativeStreamRuntime` communicates with `litsnow-streamer-ffi` through the versioned C ABI in
+  `native/litsnow-streamer/crates/litsnow-streamer-ffi/include/`.
 - Keep all values crossing either boundary serializable, bounded, and explicitly typed. When a
   protocol or ABI changes, update every producer, consumer, fixture, and version check together.
 - Do not expose platform handles or native graphics objects to QML. Keep them inside C++/Rust
@@ -199,14 +199,14 @@ Crowdin and should change only through Crowdin synchronization pull requests.
 
 ## Build and Checks
 
-- Configure: `cmake -S opennow-qt -B build/opennow-qt -DCMAKE_BUILD_TYPE=Debug`
-- Build: `cmake --build build/opennow-qt`
-- Test: `ctest --test-dir build/opennow-qt --output-on-failure`
+- Configure: `cmake -S litsnow-qt -B build/litsnow-qt -DCMAKE_BUILD_TYPE=Debug`
+- Build: `cmake --build build/litsnow-qt`
+- Test: `ctest --test-dir build/litsnow-qt --output-on-failure`
 - Run the narrowest relevant Qt test first, then build and run the complete Qt test suite when
   practical.
 - For Rust core changes, run the affected crate tests from its Cargo workspace.
 - For native streamer changes, run the affected crate test first, then
-  `cargo test --manifest-path native/opennow-streamer/Cargo.toml --workspace` when practical.
+  `cargo test --manifest-path native/litsnow-streamer/Cargo.toml --workspace` when practical.
 - For localization changes, run `npm run locales:check`.
 - Do not claim completion if a relevant acceptance check fails. Report the failing command and
   failure point.
@@ -215,11 +215,11 @@ Crowdin and should change only through Crowdin synchronization pull requests.
 
 - Qt 6.8+, CMake 3.24+, a C++20 toolchain, SDL3, Cargo, and the platform media dependencies are
   required.
-- On Windows the development executable is normally `build/opennow-qt/OpenNOW.exe`; on Linux it is
-  normally `build/opennow-qt/opennow-qt`.
-- Build before restarting the development application. Stop only OpenNOW processes from this
-  workspace, then launch the freshly built Qt executable from `build/opennow-qt` so bundled runtime
+- On Windows the development executable is normally `build/litsnow-qt/Litsnow.exe`; on Linux it is
+  normally `build/litsnow-qt/litsnow-qt`.
+- Build before restarting the development application. Stop only Lits now processes from this
+  workspace, then launch the freshly built Qt executable from `build/litsnow-qt` so bundled runtime
   libraries and the Rust core resolve predictably.
 - Full login and gameplay validation requires a real NVIDIA/GFN account. Without credentials, use
-  the Qt unit, smoke, screenshot, and performance harnesses documented in `opennow-qt/README.md`
+  the Qt unit, smoke, screenshot, and performance harnesses documented in `litsnow-qt/README.md`
   and `docs/qt-acceptance.md`.

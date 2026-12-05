@@ -21,7 +21,7 @@ ABI_VARIABLES = re.compile(
     r"SDKROOT|MACOSX_DEPLOYMENT_TARGET|IPHONEOS_DEPLOYMENT_TARGET|"
     r"LIBCLANG_PATH|BINDGEN_EXTRA_CLANG_ARGS.*|PKG_CONFIG.*|"
     r"VCToolsVersion|VCToolsInstallDir|WindowsSDKVersion|WindowsSdkDir|"
-    r"VSCMD_ARG_TGT_ARCH|INCLUDE|LIB|LIBPATH|OPENNOW_MACOS_ARCH|SDL_VERSION)$"
+    r"VSCMD_ARG_TGT_ARCH|INCLUDE|LIB|LIBPATH|LITSNOW_MACOS_ARCH|SDL_VERSION)$"
 )
 TOOL_VARIABLES = re.compile(r"^((CC|CXX|AR|LD)(_.+)?|HOST_(CC|CXX|AR)|TARGET_(CC|CXX|AR)|CARGO_TARGET_.*_LINKER)$")
 
@@ -130,7 +130,7 @@ def trusted_writer(env, commit):
 def cache_keys(env, identity, lockfiles, commit):
     namespace = digest({"repository": env["GITHUB_REPOSITORY"],
                         "shared-key": env["RUST_CACHE_SHARED_KEY"]})
-    prefix = f"opennow-rust-v1-{env['RUNNER_OS']}-{env['RUNNER_ARCH']}-{namespace}-{digest(identity)}-"
+    prefix = f"litsnow-rust-v1-{env['RUNNER_OS']}-{env['RUNNER_ARCH']}-{namespace}-{digest(identity)}-"
     locked_prefix = f"{prefix}{digest(lockfiles)}-"
     return {
         "disk-key": prefix.rstrip("-"),
@@ -158,7 +158,7 @@ def prepare(env):
         "targets": [str(path.relative_to(root)) for path in targets],
         "recipe": file_digest(Path(__file__)),
         "vendored-inputs": command_output([
-            "git", "-C", str(root), "ls-tree", "HEAD", "--", "native/opennow-streamer/vendor",
+            "git", "-C", str(root), "ls-tree", "HEAD", "--", "native/litsnow-streamer/vendor",
         ], required=True),
         "cargo-config": {
             str(path): file_digest(path)
@@ -173,14 +173,14 @@ def prepare(env):
     values = {**keys, "save": str(trusted_writer(env, commit)).lower(),
               "paths": "\n".join(str(path) for path in paths)}
     write_outputs(values, Path(env["GITHUB_OUTPUT"]))
-    disk = Path(env["RUNNER_TEMP"]) / "opennow-rust-cache"
+    disk = Path(env["RUNNER_TEMP"]) / "litsnow-rust-cache"
     links = [{"source": str(path), "destination": str(disk / "cargo" / path.name)}
              for path in paths[:2]]
     links.extend({"source": str(path),
                   "destination": str(disk / "targets" / digest(str(path.relative_to(root))))}
                  for path in targets)
     plan = {"started": started, "links": links, "save": values["save"], "disk-key": keys["disk-key"]}
-    (Path(env["RUNNER_TEMP"]) / "opennow-rust-cache-plan.json").write_text(json.dumps(plan))
+    (Path(env["RUNNER_TEMP"]) / "litsnow-rust-cache-plan.json").write_text(json.dumps(plan))
     print(f"Rust cache identity prepared in {time.time() - started:.2f}s; writer={values['save']}")
 
 
@@ -220,9 +220,9 @@ def restore_source_mtimes(root, manifest, targets):
     }
     tracked = subprocess.check_output([
         "git", "-C", str(root), "ls-files", "-z", "--",
-        "native/opennow-core", "native/opennow-streamer",
+        "native/litsnow-core", "native/litsnow-streamer",
     ])
-    excluded = [root / "native/opennow-core/target", root / "native/opennow-streamer/target", *targets]
+    excluded = [root / "native/litsnow-core/target", root / "native/litsnow-streamer/target", *targets]
     current = {}
     restored = 0
     for name in tracked.split(b"\0"):
@@ -254,7 +254,7 @@ def restore_source_mtimes(root, manifest, targets):
     for relative in previous.keys() - current.keys():
         path = Path(relative)
         if path.is_absolute() or ".." in path.parts or not path.parts[:2] in {
-            ("native", "opennow-core"), ("native", "opennow-streamer"),
+            ("native", "litsnow-core"), ("native", "litsnow-streamer"),
         }:
             continue
         for parent in (root / path).parents:
@@ -286,13 +286,13 @@ def main():
     if args.command == "prepare":
         prepare(os.environ)
         return
-    plan = json.loads((Path(os.environ["RUNNER_TEMP"]) / "opennow-rust-cache-plan.json").read_text())
+    plan = json.loads((Path(os.environ["RUNNER_TEMP"]) / "litsnow-rust-cache-plan.json").read_text())
     if args.command == "link":
         for entry in plan["links"]:
             link_directory(Path(entry["source"]), Path(entry["destination"]))
         restore_source_mtimes(
             Path(os.environ["GITHUB_WORKSPACE"]).resolve(),
-            Path(os.environ["RUNNER_TEMP"]) / "opennow-rust-cache/source-mtimes.json",
+            Path(os.environ["RUNNER_TEMP"]) / "litsnow-rust-cache/source-mtimes.json",
             [Path(entry["source"]) for entry in plan["links"]],
         )
     else:

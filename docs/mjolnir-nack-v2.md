@@ -13,7 +13,7 @@ a little-endian `u16` payload length. The NACK-v2 payload is:
 | Offset | Type | Meaning |
 | --- | --- | --- |
 | 0 | `u8` | Version, always 2 |
-| 1 | `u8` | Zero-based video stream ordinal, 0 for OpenNOW's single video stream |
+| 1 | `u8` | Zero-based video stream ordinal, 0 for Lits now's single video stream |
 | 2 | `u8` | Number of records |
 | 3 + 10n | `u16LE` | Missing base RTP sequence for record n |
 | 5 + 10n | `u64LE` | Bitmap for base+1 through base+64, modulo 65536 |
@@ -55,7 +55,7 @@ three-send cap. Receiver Reports, PLI, IDR, and the shared channel profile are
 unchanged. The official initial-delay and mode-dependent 52/68 ms wait policies
 are outside this implementation.
 
-OpenNOW's partial control channel is unordered with a 300 ms lifetime. The
+Lits now's partial control channel is unordered with a 300 ms lifetime. The
 inspected official default is ordered with two SCTP retransmissions. Reusing the
 named channel matches routing, not that default reliability policy. Changing the
 shared input channel requires separate validation.
@@ -75,7 +75,7 @@ Addresses below are ELF virtual addresses in that artifact:
   `0x3cf3b8` attach the Mjolnir receiver to that queue.
 - `0x2c391a` maps logical channel 1 to the channel created at `0x2c4769`
   through `0x2c478f` with label `control_channel_partially_reliable`.
-  Logical channel 1 is not SCTP SID 1; OpenNOW's profile uses SID 6.
+  Logical channel 1 is not SCTP SID 1; Lits now's profile uses SID 6.
 - `0x284c62` initializes the video ordinal to zero. `0x2b6b14` stores it in
   the feedback owner, and `0x2b74e5` writes its low byte into payload byte 1.
 - `0x33e2b9` through `0x33e321` compare retry age against RTT plus extra wait.

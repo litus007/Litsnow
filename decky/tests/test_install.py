@@ -7,18 +7,18 @@ from pathlib import Path
 from unittest import mock
 
 from tests import support  # noqa: F401
-from opennow_decky import install
+from litsnow_decky import install
 
 FLATPAK_COMMIT = "9aabdedaf13f04ad3ff22c8b88e8d8ce5b4728844787351e5d0b97d4a2f2d8ca"
 FLATPAK_INFO = """
-OpenNOW - A controller-first GeForce NOW client
+Litsnow - A controller-first GeForce NOW client
 
-          ID: io.github.opencloudgaming.OpenNOW
-         Ref: app/io.github.opencloudgaming.OpenNOW/x86_64/master
+          ID: io.github.litus007.Litsnow
+         Ref: app/io.github.litus007.Litsnow/x86_64/master
         Arch: x86_64
       Branch: master
      License: MIT
-      Origin: opennow-origin
+      Origin: litsnow-origin
   Collection: 
 Installation: user
    Installed: 122.3 MB
@@ -26,7 +26,7 @@ Installation: user
          Sdk: org.kde.Sdk/x86_64/6.10
 
       Commit: 9aabdedaf13f04ad3ff22c8b88e8d8ce5b4728844787351e5d0b97d4a2f2d8ca
-     Subject: Export io.github.opencloudgaming.OpenNOW
+     Subject: Export io.github.litus007.Litsnow
         Date: 2026-10-15 23:48:57 +0000
 """
 
@@ -66,7 +66,7 @@ class InstallDetectionTests(unittest.TestCase):
         self.assertEqual(found.revision, "9aabdedaf13f04ad3ff22c8b88e8d8ce5b4728844787351e5d0b97d4a2f2d8ca")
         self.assertEqual(found.exe, "/usr/bin/flatpak")
         self.assertEqual(found.args, ("run", "--user", install.FLATPAK_ID))
-        self.assertEqual(found.data_dir, str(self.home / ".var/app/io.github.opencloudgaming.OpenNOW/config/OpenNOW"))
+        self.assertEqual(found.data_dir, str(self.home / ".var/app/io.github.litus007.Litsnow/config/Litsnow"))
         self.assertEqual(run.calls, [
             ["flatpak", "info", "--user", "--show-commit", install.FLATPAK_ID],
             ["flatpak", "info", "--user", install.FLATPAK_ID],
@@ -95,7 +95,7 @@ class InstallDetectionTests(unittest.TestCase):
                     "revision": FLATPAK_COMMIT,
                     "exe": "/usr/bin/flatpak",
                     "args": ["run", "--user", install.FLATPAK_ID],
-                    "data_dir": str(self.home / ".var/app" / install.FLATPAK_ID / "config/OpenNOW"),
+                    "data_dir": str(self.home / ".var/app" / install.FLATPAK_ID / "config/Litsnow"),
                 })
 
     def test_failed_version_query_keeps_machine_readable_revision(self):
@@ -141,23 +141,23 @@ class InstallDetectionTests(unittest.TestCase):
             })
 
     def test_newest_appimage_wins_and_release_beats_its_nightly(self):
-        executable(self.home / "Applications/OpenNOW-Qt-1.0.2-Linux-x64.AppImage")
-        executable(self.home / "Downloads/OpenNOW-Qt-1.0.3-nightly.1158.1-Linux-x64.AppImage")
-        newest = executable(self.home / "Downloads/OpenNOW-Qt-1.0.3-Linux-x64.AppImage")
+        executable(self.home / "Applications/Litsnow-Qt-1.0.2-Linux-x64.AppImage")
+        executable(self.home / "Downloads/Litsnow-Qt-1.0.3-nightly.1158.1-Linux-x64.AppImage")
+        newest = executable(self.home / "Downloads/Litsnow-Qt-1.0.3-Linux-x64.AppImage")
         found = install.detect(self.home, run=runner(user_code=1, system_code=1))
         self.assertEqual(found.kind, "appimage")
         self.assertEqual(found.path, str(newest))
         self.assertEqual(found.version, "1.0.3")
-        self.assertEqual(found.data_dir, str(self.home / ".config/OpenNOW"))
+        self.assertEqual(found.data_dir, str(self.home / ".config/Litsnow"))
 
     def test_appimage_without_execute_permission_is_ignored(self):
-        path = self.home / "Applications/OpenNOW-Qt-1.0.3-Linux-x64.AppImage"
+        path = self.home / "Applications/Litsnow-Qt-1.0.3-Linux-x64.AppImage"
         path.parent.mkdir(parents=True)
         path.write_text("")
         self.assertIsNone(install.detect_appimage(self.home))
 
     def test_custom_path_overrides_detection(self):
-        custom = executable(self.home / "builds/opennow-qt")
+        custom = executable(self.home / "builds/litsnow-qt")
         found = install.detect(self.home, str(custom), run=runner())
         self.assertEqual((found.kind, found.exe), ("custom", str(custom)))
         self.assertIsNone(install.detect(self.home, str(self.home / "missing"), run=runner()))
@@ -176,10 +176,10 @@ class InstallDetectionTests(unittest.TestCase):
 
     def test_droiddeck_imported_appimage_runs_through_droiddeck(self):
         imported = self.home / "opt/appimages/user"
-        executable(imported / "opennow/app/AppRun")
-        (imported / "opennow/github-tag").write_text("v1.0.4-nightly.1210.1\n")
+        executable(imported / "litsnow/app/AppRun")
+        (imported / "litsnow/github-tag").write_text("v1.0.4-nightly.1210.1\n")
         older = executable(imported / "my-cloud-app/app/AppRun").parents[1]
-        (older / "github-repo").write_text("OpenCloudGaming/OpenNOW")
+        (older / "github-repo").write_text("litus007/Litsnow")
         (older / "github-tag").write_text("v1.0.3")
         executable(imported / "duckstation/app/AppRun")
         runner_script = executable(self.home / "droiddeck-appimage-run")
@@ -188,19 +188,19 @@ class InstallDetectionTests(unittest.TestCase):
             found = install.detect(self.home, run=runner(user_code=1, system_code=1))
         self.assertEqual(found.kind, "appimage")
         self.assertEqual(found.version, "1.0.4-nightly.1210.1")
-        self.assertEqual((found.exe, found.args), (str(runner_script), (str(imported / "opennow"),)))
-        self.assertEqual(found.data_dir, str(self.home / ".config/OpenNOW"))
+        self.assertEqual((found.exe, found.args), (str(runner_script), (str(imported / "litsnow"),)))
+        self.assertEqual(found.data_dir, str(self.home / ".config/Litsnow"))
 
     def test_imported_appimages_are_ignored_outside_droiddeck(self):
         imported = self.home / "opt/appimages/user"
-        executable(imported / "opennow/app/AppRun")
+        executable(imported / "litsnow/app/AppRun")
         with mock.patch.object(install, "DROIDDECK_APPIMAGES", imported), \
                 mock.patch.object(install, "DROIDDECK_APPIMAGE_RUN", str(self.home / "missing")):
             self.assertIsNone(install.detect_droiddeck_appimage(self.home))
 
     def test_legacy_lowercase_data_dir_is_kept_when_it_is_the_only_one(self):
-        (self.home / ".config/opennow").mkdir(parents=True)
-        self.assertEqual(install.native_data_dir(self.home), self.home / ".config/opennow")
+        (self.home / ".config/litsnow").mkdir(parents=True)
+        self.assertEqual(install.native_data_dir(self.home), self.home / ".config/litsnow")
 
     def test_version_ordering(self):
         self.assertGreater(install.version_key("1.0.4"), install.version_key("1.0.3"))

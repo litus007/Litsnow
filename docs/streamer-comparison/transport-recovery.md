@@ -17,7 +17,7 @@ RFI remains available for every typed-frame episode. A late response is not proo
 that the server lacks RFI support. No unsupported-episode threshold is introduced:
 the audit verifies repeated pending requests, not a threshold that permanently
 disables the feature. The 250 ms backstop and unconditional RefPic-I clearing are
-retained OpenNOW policies, not claims of full GFN policy parity.
+retained Lits now policies, not claims of full GFN policy parity.
 
 The audit's TR15/TR16/TR18 cite **D** macOS `0xf4960`, `0xf3c80` and Windows
 `0x18071e160`, `0x180721240`, `0x180721fd0`, `0x180722720`. The collector retry
@@ -46,7 +46,7 @@ TR13 cites **D** macOS timed source-queue operations and **L** Windows
 Unified-socket Mjolnir calls the same produced-frame watchdog and publishes the
 same typed stall and recovery events as the dedicated receiver. Authenticated
 partial video can no longer keep that route frozen indefinitely while resetting
-packet liveness. TR28 is verified by reading both OpenNOW receive loops; the
+packet liveness. TR28 is verified by reading both Lits now receive loops; the
 existing watchdog deadlines are unchanged.
 
 Prepared-session video startup waits for the existing PLAY-completion signal.
@@ -86,5 +86,5 @@ Focused tests cover prioritized canonical recovery frames, sender-only gaps,
 RFI retransmission/deadline preservation, later RFI episodes, per-packet NACK
 aging/attempt limits/overflow, idle reorder/FEC expiry, unified-loop watchdog
 events, and delayed-PLAY startup budgets using only local authenticated packet
-fixtures. The PLAY-clock change follows the existing OpenNOW coordinator's
+fixtures. The PLAY-clock change follows the existing Lits now coordinator's
 ownership contract; it is not a new GFN timeout value.

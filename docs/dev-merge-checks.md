@@ -6,7 +6,7 @@ the Rust transport and Qt build/test guidance below remain relevant.
 ## Security alert 55: no crypto change
 
 The reported `js/weak-cryptographic-algorithm` sink is
-`opennow-stable/src/main/platforms/gfn/nvstRtsp/probe.ts:226`.
+`litsnow-stable/src/main/platforms/gfn/nvstRtsp/probe.ts:226`.
 It creates STUN MESSAGE-INTEGRITY attribute `0x0008`, a 20-byte HMAC-SHA1
 keyed by the negotiated ICE password. Username fragments are authenticated
 message bytes, not the secret key. The callers at lines 805 and 814 supply
@@ -17,7 +17,7 @@ storage, and the report does not establish a MAC-forgery path.
 specifies HMAC-SHA1 for this field. SHA256 has a different STUN attribute and
 compatibility requirements; substituting it here would change the wire format.
 The supported Rust transport has equivalent keyed construction and constant-time
-MAC verification in `opennow-streamer-transport/src/nvst.rs`, with known-answer,
+MAC verification in `litsnow-streamer-transport/src/nvst.rs`, with known-answer,
 altered-packet, wrong-credential and negotiated-identity tests.
 
 Two independent read-only reviews agreed that this exact algorithm alert is a

@@ -8,7 +8,7 @@ from pathlib import Path
 from unittest import mock
 
 from tests import support  # noqa: F401
-from opennow_decky import installer
+from litsnow_decky import installer
 
 
 class FakeResponse(io.BytesIO):
@@ -17,7 +17,7 @@ class FakeResponse(io.BytesIO):
 
 class DownloadTests(unittest.TestCase):
     def setUp(self):
-        self.destination = Path(tempfile.mkdtemp()) / "OpenNOW.flatpak"
+        self.destination = Path(tempfile.mkdtemp()) / "Litsnow.flatpak"
 
     def test_download_reports_progress_and_leaves_no_partial_file(self):
         seen = []
@@ -27,7 +27,7 @@ class DownloadTests(unittest.TestCase):
                                lambda phase, f: seen.append(f), threading.Event())
         self.assertEqual(seen[-1], 1.0)
         self.assertEqual(self.destination.stat().st_size, 4 * installer.CHUNK)
-        self.assertFalse(self.destination.with_name("OpenNOW.flatpak.part").exists())
+        self.assertFalse(self.destination.with_name("Litsnow.flatpak.part").exists())
 
     def test_cancelling_stops_the_download_before_flatpak_runs(self):
         cancelled = threading.Event()

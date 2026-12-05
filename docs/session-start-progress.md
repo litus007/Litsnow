@@ -19,7 +19,7 @@ explicitly reports cleanup or storage waiting. The core reads
 `seatSetupInfo.queuePosition` before the other containers, and it never reports a
 higher position than the lowest one already reported for the same session.
 CloudMatch can report a different position on successive polls. The official
-client handles this by displaying the lowest position it has seen, and OpenNOW
+client handles this by displaying the lowest position it has seen, and Lits now
 matches that behavior. Cloud steps do not form a fixed
 linear sequence and do not support a calculated percentage. Unknown values do
 not imply completion or failure.
@@ -28,7 +28,7 @@ These numbers are **not** the native bridge's `NVB_SESSION_SETUP_STATE` enum.
 That separate enum uses `3` for starting the streamer and `4` for seat ready.
 Do not apply those meanings directly to `seatSetupStep`. The supplied SDK maps
 raw steps `0`, `1`, `5`, and `6` explicitly and defaults other steps to configuring.
-OpenNOW only names the bounded known range and keeps a generic future-value fallback.
+Lits now only names the bounded known range and keeps a generic future-value fallback.
 
 After navigating to the stream, the existing native `starting` status displays
 connection initialization. The native `streaming` status before the first-frame
@@ -60,20 +60,20 @@ The adapter's separate progress-state conversion is in
 `sources/6231326702bae925/00857-session-manager-adapter.ts:514-550`.
 These are bundled source definitions, not an authenticated native-Linux trace.
 
-OpenNOW Mac's corresponding raw mapping is in
+Lits now Mac's corresponding raw mapping is in
 `Model/Game/OPNSessionModels.swift`, `progressState(seatSetupStep:queuePosition:)`.
-The Qt core normalization is in `native/opennow-core/src/cloudmatch.rs`,
+The Qt core normalization is in `native/litsnow-core/src/cloudmatch.rs`,
 `session_info`.
 
 ## Verification
 
-`opennow-qt/tests/theme/tst_sessionprogress.qml` covers every known raw step,
+`litsnow-qt/tests/theme/tst_sessionprogress.qml` covers every known raw step,
 missing/invalid/future values, bounded queue positions, cleanup/storage precedence,
 backward transitions, lifecycle overrides, and the native first-frame wait.
 
 ```sh
-cmake --build build/opennow-qt --target opennow-theme-tests
-ctest --test-dir build/opennow-qt --output-on-failure -R '^opennow-theme-tests$'
+cmake --build build/litsnow-qt --target litsnow-theme-tests
+ctest --test-dir build/litsnow-qt --output-on-failure -R '^litsnow-theme-tests$'
 npm run locales:check
 ```
 

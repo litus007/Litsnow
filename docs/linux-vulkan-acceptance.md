@@ -22,8 +22,8 @@ option is a failed or unsupported capability probe, not a reason to force-enable
 For a development build, run the Qt device-adoption test on the actual desktop before gameplay:
 
 ```sh
-OPENNOW_TEST_VULKAN_VIDEO=1 QT_QPA_PLATFORM=xcb \
-  ./build/opennow-qt/opennow-linuxvulkangraphics-tests \
+LITSNOW_TEST_VULKAN_VIDEO=1 QT_QPA_PLATFORM=xcb \
+  ./build/litsnow-qt/litsnow-linuxvulkangraphics-tests \
   adoptsBeforeExposureAndSurvivesSceneGraphRecreation
 ```
 
@@ -35,11 +35,11 @@ The separate native HEVC tests require the FFmpeg command-line encoder and a Vul
 Run from the repository root; these opt-in tests fail on unsupported hardware rather than skip:
 
 ```sh
-cargo test --manifest-path native/opennow-streamer/Cargo.toml \
-  -p opennow-streamer-platform-linux --features ffmpeg-bundled \
+cargo test --manifest-path native/litsnow-streamer/Cargo.toml \
+  -p litsnow-streamer-platform-linux --features ffmpeg-bundled \
   shared_vulkan_hevc_nv12_gpu_only -- --ignored --nocapture
-cargo test --manifest-path native/opennow-streamer/Cargo.toml \
-  -p opennow-streamer-platform-linux --features ffmpeg-bundled \
+cargo test --manifest-path native/litsnow-streamer/Cargo.toml \
+  -p litsnow-streamer-platform-linux --features ffmpeg-bundled \
   shared_vulkan_hevc_p010_gpu_only -- --ignored --nocapture
 ```
 
@@ -88,7 +88,7 @@ whether the application recovers or reports a usable failure. Do not equate mini
 with testing device loss.
 
 The shared device is application-owned. A decoder GPU timeout/device-loss failure disables that
-device rather than creating a replacement behind Qt's back; restart OpenNOW after the driver has
+device rather than creating a replacement behind Qt's back; restart Lits now after the driver has
 recovered. Ordinary scene-graph recreation reuses the live device and is a separate test.
 
 ## Evidence

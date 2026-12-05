@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "kind": "opennow.acceptance-attestations",
+  "kind": "litsnow.acceptance-attestations",
   "releaseCandidate": "v0.5.4-rc1",
   "applicationVersion": "0.5.4",
   "matrixRow": "linux-x64-wayland",
@@ -42,14 +42,14 @@
   },
   "packages": [
     {
-      "fileName": "OpenNOW-Qt-0.5.4-Linux-x86_64.AppImage",
+      "fileName": "Litsnow-Qt-0.5.4-Linux-x86_64.AppImage",
       "sizeBytes": 0,
       "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
       "signingVerified": false,
       "updateManifestVerified": false
     },
     {
-      "fileName": "opennow_0.5.4_amd64.deb",
+      "fileName": "litsnow_0.5.4_amd64.deb",
       "sizeBytes": 0,
       "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
       "signingVerified": false,

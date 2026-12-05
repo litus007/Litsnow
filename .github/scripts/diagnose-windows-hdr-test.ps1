@@ -1,7 +1,7 @@
 $ErrorActionPreference = "Stop"
 $PSNativeCommandUseErrorActionPreference = $false
 $output = (New-Item -ItemType Directory -Force "build/windows-hdr-diagnostics").FullName
-$executable = (Resolve-Path "build/opennow-qt-release/Release/opennow-hdrcolor-tests.exe").Path
+$executable = (Resolve-Path "build/litsnow-qt-release/Release/litsnow-hdrcolor-tests.exe").Path
 $runtime = Split-Path $executable
 [pscustomobject]@{
     UserInteractive = [Environment]::UserInteractive

@@ -1,7 +1,7 @@
 # Publish an update-signed stable release
 
 The manual `Qt update-signed stable release` workflow promotes a successful production
-candidate for the numeric version in `opennow-qt/CMakeLists.txt` from an exact commit on
+candidate for the numeric version in `litsnow-qt/CMakeLists.txt` from an exact commit on
 `main`. It never rebuilds or re-signs packages. Build the candidate first with
 `qt-release-candidate`, the existing production update key, and the production Apple
 Developer ID identity. Windows Authenticode remains optional. Keep both protected
@@ -30,7 +30,7 @@ An existing tag/release is not overwritten; a failed upload can leave a draft
 that must be inspected before retrying.
 
 Every candidate build embeds the existing production key from
-`opennow-qt/packaging/update-public-key.base64`, also used by signed v1.0.1.
+`litsnow-qt/packaging/update-public-key.base64`, also used by signed v1.0.1.
 Missing or mismatched signing credentials fail the candidate rather than falling back
 to unsigned updates. v1.0.0 and other builds without a pinned key require one manual
 installation of an update-enabled release; trust cannot be bootstrapped from downloaded
@@ -46,7 +46,7 @@ AppImages embed the stable `latest` GitHub update selector; see
 behavior and its separate trust boundary. CI does not replace the live hardware checks
 in [Qt acceptance](qt-acceptance.md).
 
-For Debian bootstrap installation, use `sudo apt install ./OpenNOW-Qt-<version>-Linux-<arch>.deb`
+For Debian bootstrap installation, use `sudo apt install ./Litsnow-Qt-<version>-Linux-<arch>.deb`
 to resolve dependencies including `pkexec` for graphical update authorization. Users of
 older packages without that dependency can install it with `sudo apt install pkexec`.
 Do not bypass authorization or signature verification.

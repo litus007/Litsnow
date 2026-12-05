@@ -1,14 +1,14 @@
 # NVB features and control binaries
 
-Byte-verifiable control frames only. Official Geronimo logs name feature types and print a heap pointer for `nvbFeatureControl`, not hex. Type 10 has no captured frame; OpenNOW's encoding comes from the decompiled serializers and is marked as such below.
+Byte-verifiable control frames only. Official Geronimo logs name feature types and print a heap pointer for `nvbFeatureControl`, not hex. Type 10 has no captured frame; Lits now's encoding comes from the decompiled serializers and is marked as such below.
 
 Hex in tests is compact lowercase. The same bytes are also written with spaces so you can count fields.
 
-Source of truth for OpenNOW frames is `control_keepalive_and_activation_are_byte_exact` and the neighboring tests in `native/opennow-streamer/crates/opennow-streamer-transport/src/nvst_input.rs`. QoS and IDR vectors live in `nvst_control.rs`.
+Source of truth for Lits now frames is `control_keepalive_and_activation_are_byte_exact` and the neighboring tests in `native/litsnow-streamer/crates/litsnow-streamer-transport/src/nvst_input.rs`. QoS and IDR vectors live in `nvst_control.rs`.
 
 ## Wire header
 
-Every OpenNOW outbound control frame is
+Every Lits now outbound control frame is
 
 | Offset | Type | Meaning |
 |---|---|---|
@@ -22,7 +22,7 @@ Every OpenNOW outbound control frame is
 
 From `geronimo.log` and `geronimo.log.bak` on this machine. `nvbFeatureControl` only prints a heap pointer such as `000001F167CCC990`. That is not a payload.
 
-| NVB type | Log verb | When | Meaning from surrounding lines | OpenNOW command | Payload in this tree |
+| NVB type | Log verb | When | Meaning from surrounding lines | Lits now command | Payload in this tree |
 |---|---|---|---|---|---|
 | 0 | Enabled / Disabled | Every cursor-info change. Official then hides the remote cursor. | Server-composited cursor in the video | `0x0308` `COMMAND_MOUSE_CURSOR_CAPTURE` | Known. See below. |
 | 6 | Enabled | After `Sending haptics state 1 to server` | Gamepad rumble | `0x0206` remote input, inner type 13 | Little-endian u16 enable flag in the timestamp envelope. See test `transport_control_inputs_do_not_disable_native_input`. |
@@ -31,7 +31,7 @@ From `geronimo.log` and `geronimo.log.bak` on this machine. `nvbFeatureControl` 
 
 No other feature type numbers appear in these logs.
 
-## Feature frames OpenNOW does send
+## Feature frames Lits now does send
 
 Proven by `assert_eq!(..., hex(...))` in `nvst_input.rs`.
 
@@ -44,7 +44,7 @@ off  08 03 01 00 00
 on   08 03 01 00 01
 ```
 
-Activation sends **on**. OpenNOW requests **off** after the first cursor notification,
+Activation sends **on**. Lits now requests **off** after the first cursor notification,
 including native bitmap notifications whose pixel layout is not decoded. If the host
 publishes no cursor notification, a three-second watchdog requests **off** instead.
 Tracking stays enabled so notifications keep arriving. Startup capture/tracking retries
@@ -74,9 +74,9 @@ composition starts without a known shape, Qt may use its Arrow fallback without 
 known hidden/relative state. No cursor ABI change is required.
 
 The composition/visibility split and three-second silent-host fallback follow
-OpenNOW-Mac revision `666bd4a3391e13b074b37eecfd61d568e9231d34`
+Litsnow-Mac revision `666bd4a3391e13b074b37eecfd61d568e9231d34`
 (`NativeWebRTCStreamViewCursorVisibility.swift`, `NvstBifrostFreeCursorWatchdog.swift`,
-and `NvstRemoteCursor.swift`). OpenNOW retains its existing system-ID mode mapping;
+and `NvstRemoteCursor.swift`). Lits now retains its existing system-ID mode mapping;
 the reference does not provide a verified native bitmap pixel layout.
 
 Qt hides its local stream cursor only while input capture is active and either the
@@ -105,7 +105,7 @@ the type `0x0e` envelope carried by control command `0x0206`. Disabling uses bod
 `00 00`. The earlier mapping to `0x0322` was incorrect: that command controls cursor
 mimic strategy, not haptics.
 
-This mapping follows OpenNOW-Mac revision `666bd4a3391e13b074b37eecfd61d568e9231d34`,
+This mapping follows Litsnow-Mac revision `666bd4a3391e13b074b37eecfd61d568e9231d34`,
 `GFN/NVST/BifrostFree/NvstRemoteInput.swift` (`hapticsState` and `framed`) and
 `NvstControlCommand.swift` (`mimicCursorStrategy`). Activation and enable/disable
 vectors are checked in `nvst_input.rs`.
@@ -130,7 +130,7 @@ timestamp. Serializer-derived frame for `accel=0, speed=10` at 1 µs:
 `mouse_settings_use_the_bifrost_ri25_frame_on_reliable_control` pins it. Official
 deduplicates by value and resends on upstream ready. On Windows, raw-relative cursor
 mode publishes the local `SPI_GETMOUSE` acceleration flag and `SPI_GETMOUSESPEED`;
-every other mode publishes `(0,10)`. OpenNOW does the same from the embedded capture
+every other mode publishes `(0,10)`. Lits now does the same from the embedded capture
 owner and sends `(0,10)` on Linux and macOS (official macOS maps
 `com.apple.mouse.scaling`, which is not reproduced). Full analysis:
 `reverse-engineering/notes/parity/mouse-settings.md`.
@@ -258,7 +258,7 @@ the client requests pacing mode 2 with feedback mode 0 and stops sending the neu
 claim complete V9 stage timings: its field order and the actual presentation timestamp
 boundary still need capture-backed verification.
 
-OpenNOW sends IDR `0x302` and reference-invalidation `0x301` with sender-authored frame ranges. Pending requests retry every 100 ms. RFI keeps its original bounded IDR-backstop deadline and stays available after a slow episode.
+Lits now sends IDR `0x302` and reference-invalidation `0x301` with sender-authored frame ranges. Pending requests retry every 100 ms. RFI keeps its original bounded IDR-backstop deadline and stays available after a slow episode.
 Mjolnir video uses private NACK v2 and control IDR, not a second RTCP Receiver Report or PLI.
 
 ## Inbound cursor examples
@@ -270,7 +270,7 @@ visible id 1     0f 01 09 00 01 00 00 00 0c 80 16 80 01
 id 0 lock-style  0f 01 04 00 00 00 00 00
 ```
 
-Normalized extract for id 1 is `00 01 00 00 00 00 00 0c 80 16 80`. OpenNOW treats type 0 and cursor id 0 as hidden relative.
+Normalized extract for id 1 is `00 01 00 00 00 00 00 0c 80 16 80`. Lits now treats type 0 and cursor id 0 as hidden relative.
 
 Cursor extraction walks the little-endian command code and payload length at each
 command boundary, as the Mac reference's `NvstControlCommand.parse` does. It skips
@@ -284,8 +284,8 @@ exercise these boundaries without a live session.
 
 ## What is missing on purpose
 
-- A captured feature type 10 frame. OpenNOW's encoding is serializer-derived.
-- Official encoding of type 0 and type 8. OpenNOW’s `0x0308` / `0x030d` match the comments and the session behavior. They are not proven equal to Geronimo’s on-wire feature blob until a capture says so.
+- A captured feature type 10 frame. Lits now's encoding is serializer-derived.
+- Official encoding of type 0 and type 8. Lits now’s `0x0308` / `0x030d` match the comments and the session behavior. They are not proven equal to Geronimo’s on-wire feature blob until a capture says so.
 - Recovery-mode `0x0312` fields and capture-time offsets in the canonical GS frame header. The mounted audit identifies the message length and the timestamp width, but not the complete layouts needed to implement them safely.
 
 When you have a capture, compare it with the type 10 frame above and update the test if they differ.

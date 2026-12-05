@@ -2,7 +2,7 @@
 
 Publication requires a protected `qt-update-signing` environment and an installed
 production key. Each signing job runs separately on `blacksmith-2vcpu-ubuntu-2404`;
-no manually registered `opennow-release-signer` is needed. The workflow does not
+no manually registered `litsnow-release-signer` is needed. The workflow does not
 create the environment, configure its protections, or install a production key.
 
 ## Configure the protected signer
@@ -21,9 +21,9 @@ create the environment, configure its protections, or install a production key.
 6. Retain the existing production Ed25519 key outside CI; do not generate a replacement
    for already deployed clients. Add only its canonical
    base64-encoded 32-byte private seed as the environment secret
-   `OPENNOW_UPDATE_ED25519_PRIVATE_KEY`. Do not put the seed in repository secrets,
+   `LITSNOW_UPDATE_ED25519_PRIVATE_KEY`. Do not put the seed in repository secrets,
    workflow inputs, CMake arguments, build artifacts, logs, or a developer message.
-7. Use the public key recorded in `opennow-qt/packaging/update-public-key.base64` for dispatches.
+7. Use the public key recorded in `litsnow-qt/packaging/update-public-key.base64` for dispatches.
    The public key is not secret. The signing job derives it independently from the
    seed and rejects a mismatch.
 
@@ -68,8 +68,8 @@ Run the packaging and workflow tests:
 
 ```sh
 python3 -m venv build/icon-tools
-build/icon-tools/bin/python -m pip install -r opennow-qt/packaging/icon-requirements.txt
-build/icon-tools/bin/python -m unittest discover -s opennow-qt/tests -p 'test_*.py'
+build/icon-tools/bin/python -m pip install -r litsnow-qt/packaging/icon-requirements.txt
+build/icon-tools/bin/python -m unittest discover -s litsnow-qt/tests -p 'test_*.py'
 actionlint -color=false .github/workflows/qt-ci.yml .github/workflows/qt-checks.yml \
   .github/workflows/qt-build.yml .github/workflows/qt-release-candidate.yml
 ```
@@ -79,7 +79,7 @@ nightly assets with OpenSSL. Candidate promotion tests exercise the production c
 signing script with sixteen fixture assets. Both reject mismatched keys, incomplete inventories, changed
 packages, changed manifests, and invalid public inputs. No production seed is needed.
 
-The platform-check action also runs `opennow-qt/tests/run_update_helper_integration.py`
+The platform-check action also runs `litsnow-qt/tests/run_update_helper_integration.py`
 with `python` on Windows x64 and `python3` on Linux x64 and macOS ARM64. That driver
 builds the helper and candidate fixtures in a temporary Cargo target directory and
 runs all four signed-helper integration tests with an ephemeral key. It runs only

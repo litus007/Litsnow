@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 from tests import support  # noqa: F401
-from opennow_decky.state import PluginState
+from litsnow_decky.state import PluginState
 
 
 class PluginStateTests(unittest.TestCase):

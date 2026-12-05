@@ -37,9 +37,9 @@ on:
       - ".github/actions/**"
       - ".github/cmake/**"
       - ".github/scripts/**"
-      - "opennow-qt/**"
-      - "native/opennow-core/**"
-      - "native/opennow-streamer/**"
+      - "litsnow-qt/**"
+      - "native/litsnow-core/**"
+      - "native/litsnow-streamer/**"
       - "locales/**"
       - "scripts/**"
       - "package.json"
@@ -60,9 +60,9 @@ on:
       - ".github/actions/**"
       - ".github/cmake/**"
       - ".github/scripts/**"
-      - "opennow-qt/**"
-      - "native/opennow-core/**"
-      - "native/opennow-streamer/**"
+      - "litsnow-qt/**"
+      - "native/litsnow-core/**"
+      - "native/litsnow-streamer/**"
       - "locales/**"
       - "scripts/**"
       - "package.json"
@@ -86,19 +86,19 @@ jobs:
           persist-credentials: false
       - name: Require a pinned public key for publication
         env:
-          OPENNOW_UPDATE_PUBLIC_KEY: ${{ inputs.public_key }}
+          LITSNOW_UPDATE_PUBLIC_KEY: ${{ inputs.public_key }}
           PUBLISH_RELEASE: ${{ inputs.publish_nightly }}
-        run: python3 opennow-qt/packaging/sign_nightly_release.py preflight
+        run: python3 litsnow-qt/packaging/sign_nightly_release.py preflight
       - name: Require a nightly base newer than the published stable
         if: inputs.publish_nightly
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          version=$(python3 opennow-qt/packaging/nightly_release.py version \
+          version=$(python3 litsnow-qt/packaging/nightly_release.py version \
             --run "$GITHUB_RUN_NUMBER" --attempt "$GITHUB_RUN_ATTEMPT")
           gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
             > "$RUNNER_TEMP/releases.json"
-          python3 opennow-qt/packaging/sign_nightly_release.py release-guard \
+          python3 litsnow-qt/packaging/sign_nightly_release.py release-guard \
             --version "$version" --releases "$RUNNER_TEMP/releases.json"
 
   contracts:
@@ -135,7 +135,7 @@ jobs:
             parallel: "3"
     env:
       CARGO_TERM_COLOR: always
-      OPENNOW_CHECKOUT: ${{ matrix.label == 'windows-x64' && 'O:/' || github.workspace }}
+      LITSNOW_CHECKOUT: ${{ matrix.label == 'windows-x64' && 'O:/' || github.workspace }}
       MACOSX_DEPLOYMENT_TARGET: ${{ matrix.label == 'macos-arm64' && '13.0' || '' }}
     steps:
       - name: Require shared checks to pass
@@ -179,24 +179,24 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
-          sparse-checkout: opennow-qt/packaging
+          sparse-checkout: litsnow-qt/packaging
       - uses: actions/download-artifact@v4
         with:
-          name: opennow-qt-${{ needs.build.outputs.version }}-complete-unsigned
+          name: litsnow-qt-${{ needs.build.outputs.version }}-complete-unsigned
           path: unsigned-release
       - name: Sign and verify the immutable packages and AppImage sidecars
         env:
-          OPENNOW_UPDATE_PUBLIC_KEY: ${{ inputs.public_key }}
-          OPENNOW_UPDATE_ED25519_PRIVATE_KEY: ${{ secrets.OPENNOW_UPDATE_ED25519_PRIVATE_KEY }}
+          LITSNOW_UPDATE_PUBLIC_KEY: ${{ inputs.public_key }}
+          LITSNOW_UPDATE_ED25519_PRIVATE_KEY: ${{ secrets.LITSNOW_UPDATE_ED25519_PRIVATE_KEY }}
           RELEASE_VERSION: ${{ needs.build.outputs.version }}
           SOURCE_SHA: ${{ github.sha }}
         run: |
-          python3 opennow-qt/packaging/sign_nightly_release.py sign \
+          python3 litsnow-qt/packaging/sign_nightly_release.py sign \
             --source unsigned-release --destination signed-release \
             --version "$RELEASE_VERSION" --commit "$SOURCE_SHA"
       - uses: actions/upload-artifact@v4
         with:
-          name: opennow-qt-${{ needs.build.outputs.version }}-complete-update-signed
+          name: litsnow-qt-${{ needs.build.outputs.version }}-complete-update-signed
           path: signed-release/
           if-no-files-found: error
           compression-level: 0
@@ -215,21 +215,21 @@ jobs:
     env:
       RELEASE_VERSION: ${{ needs.build.outputs.version }}
       SOURCE_SHA: ${{ github.sha }}
-      OPENNOW_UPDATE_PUBLIC_KEY: ${{ inputs.public_key }}
+      LITSNOW_UPDATE_PUBLIC_KEY: ${{ inputs.public_key }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
-          sparse-checkout: opennow-qt/packaging
+          sparse-checkout: litsnow-qt/packaging
       - uses: actions/download-artifact@v4
         with:
-          name: opennow-qt-${{ needs.build.outputs.version }}-complete-update-signed
+          name: litsnow-qt-${{ needs.build.outputs.version }}-complete-update-signed
           path: nightly-release
       - name: Verify signed inventory
         shell: bash
         run: |
-          python3 opennow-qt/packaging/sign_nightly_release.py verify \
+          python3 litsnow-qt/packaging/sign_nightly_release.py verify \
             --source nightly-release --version "$RELEASE_VERSION" --commit "$SOURCE_SHA"
           (cd nightly-release && sha256sum --check --strict SHA256SUMS)
       - name: Upload the complete draft release
@@ -238,12 +238,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          python3 opennow-qt/packaging/verify_release_tag.py \
+          python3 litsnow-qt/packaging/verify_release_tag.py \
             --repository "$GITHUB_REPOSITORY" --tag "v$RELEASE_VERSION" \
             --commit "$SOURCE_SHA" --allow-missing
           gh release create "v$RELEASE_VERSION" nightly-release/* \
             --repo "$GITHUB_REPOSITORY" --target "$SOURCE_SHA" \
-            --title "OpenNOW v$RELEASE_VERSION" --generate-notes \
+            --title "Litsnow v$RELEASE_VERSION" --generate-notes \
             --draft --prerelease --latest=false
       - name: Require a nightly base newer than the published stable
         shell: bash
@@ -252,14 +252,14 @@ jobs:
         run: |
           gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
             > "$RUNNER_TEMP/releases.json"
-          python3 opennow-qt/packaging/sign_nightly_release.py release-guard \
+          python3 litsnow-qt/packaging/sign_nightly_release.py release-guard \
             --version "$RELEASE_VERSION" --releases "$RUNNER_TEMP/releases.json"
       - name: Publish the verified draft
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          python3 opennow-qt/packaging/verify_release_tag.py \
+          python3 litsnow-qt/packaging/verify_release_tag.py \
             --repository "$GITHUB_REPOSITORY" --tag "v$RELEASE_VERSION" \
             --commit "$SOURCE_SHA" --create-missing
           gh release edit "v$RELEASE_VERSION" --repo "$GITHUB_REPOSITORY" \

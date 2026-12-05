@@ -66,8 +66,8 @@ measured end-to-end savings justify another change under the sponsorship.
 Local checks for the cache and release trust contracts:
 
 ```sh
-python3 -m unittest discover -s opennow-qt/tests -p test_ci_build_cache.py
-python3 -m unittest discover -s opennow-qt/tests -p test_ci_release_trust.py
+python3 -m unittest discover -s litsnow-qt/tests -p test_ci_build_cache.py
+python3 -m unittest discover -s litsnow-qt/tests -p test_ci_release_trust.py
 actionlint .github/workflows/qt-ci.yml .github/workflows/qt-release-candidate.yml
 ```
 

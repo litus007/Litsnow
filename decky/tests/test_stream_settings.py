@@ -7,7 +7,7 @@ from pathlib import Path
 from unittest import mock
 
 from tests import support  # noqa: F401
-from opennow_decky import files, stream_settings
+from litsnow_decky import files, stream_settings
 
 
 class StreamSettingsTests(unittest.TestCase):

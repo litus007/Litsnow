@@ -1,7 +1,7 @@
 {
-  "name": "opennow-decky",
+  "name": "litsnow-decky",
   "version": "0.1.1",
-  "description": "Launch and manage OpenNOW from Steam Game Mode",
+  "description": "Launch and manage Litsnow from Steam Game Mode",
   "type": "module",
   "private": true,
   "scripts": {

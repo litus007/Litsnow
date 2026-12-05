@@ -2,7 +2,7 @@ import { Router, sleep } from "@decky/ui";
 import { ELibraryAssetType } from "@decky/ui/dist/globals/steam-client/App";
 import { backend, CatalogArt, LaunchCommand } from "./backend";
 
-export const COLLECTION = "OpenNOW";
+export const COLLECTION = "Litsnow";
 
 interface Collection {
   apps: { has(appId: number): boolean };

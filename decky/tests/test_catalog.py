@@ -3,8 +3,8 @@ import unittest
 from pathlib import Path
 
 from tests import support  # noqa: F401
-from opennow_decky import catalog
-from opennow_decky.net import HostError
+from litsnow_decky import catalog
+from litsnow_decky.net import HostError
 
 
 def item(title, variant_id, store="STEAM", store_id="", **images):

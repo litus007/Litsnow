@@ -74,7 +74,7 @@ True or unknown classification follows the existing bounded
 CloudMatch reconciliation path. Existing authoritative CloudMatch status 7 and
 HTTP 404 handling remains unchanged.
 
-The evidence baseline is `reports/opennow-gfn-parity/audio-input-lifecycle.md`,
+The evidence baseline is `reports/litsnow-gfn-parity/audio-input-lifecycle.md`,
 rows L3 through L5, and Windows `transport-feedback.md`, section 8. Offline Qt
 callback, orchestration, and smoke tests cover delivery and passive composition;
 they do not connect to GFN or execute GFN binaries.

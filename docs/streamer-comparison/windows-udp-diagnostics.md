@@ -3,7 +3,7 @@
 ## Reservation versus reachability
 
 The Qt process owns the embedded streamer's UDP sockets. Firewall rules for a
-standalone `opennow-streamer.exe` do not describe permission for `OpenNOW.exe`.
+standalone `litsnow-streamer.exe` do not describe permission for `Litsnow.exe`.
 The application never changes firewall policy or requests router port forwarding.
 
 Reserve video 49005 and bundle 49006 before ANNOUNCE, retaining both sockets for

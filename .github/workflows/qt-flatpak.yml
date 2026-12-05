@@ -54,19 +54,19 @@ jobs:
           esac
           version=$RELEASE_VERSION
           if [[ -z "$version" ]]; then
-            version=$(python3 opennow-qt/packaging/nightly_release.py version \
+            version=$(python3 litsnow-qt/packaging/nightly_release.py version \
               --run "$GITHUB_RUN_NUMBER" --attempt "$GITHUB_RUN_ATTEMPT" --channel stable)
           fi
           {
             echo "version=$version"
             echo "package_arch=$package_arch"
-            echo "bundle=build/flatpak/OpenNOW-Qt-$version-Linux-$package_arch.flatpak"
+            echo "bundle=build/flatpak/Litsnow-Qt-$version-Linux-$package_arch.flatpak"
           } >> "$GITHUB_OUTPUT"
       - uses: dtolnay/rust-toolchain@stable
       - name: Mount Flatpak SDK and build state
         uses: useblacksmith/stickydisk@3f6be1451e3cad893b778bc93495c80452a5da26
         with:
-          key: opennow-flatpak-v1-${{ inputs.arch }}-${{ hashFiles('.github/workflows/qt-flatpak.yml', 'opennow-qt/packaging/flatpak/io.github.opencloudgaming.OpenNOW.json') }}
+          key: litsnow-flatpak-v1-${{ inputs.arch }}-${{ hashFiles('.github/workflows/qt-flatpak.yml', 'litsnow-qt/packaging/flatpak/io.github.litus007.Litsnow.json') }}
           path: build/flatpak
           commit: ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/main') }}
       - name: Install Flatpak tools and SDK
@@ -87,20 +87,20 @@ jobs:
         env:
           CARGO_HOME: ${{ github.workspace }}/build/flatpak/cargo-home
           RELEASE_VERSION: ${{ steps.identity.outputs.version }}
-          OPENNOW_UPDATE_PUBLIC_KEY: ${{ inputs.update_public_key }}
+          LITSNOW_UPDATE_PUBLIC_KEY: ${{ inputs.update_public_key }}
         run: |
-          python3 -m unittest discover -s opennow-qt/tests -p test_flatpak.py
-          python3 opennow-qt/packaging/flatpak/prepare_sources.py \
-            --version "$RELEASE_VERSION" --update-public-key "$OPENNOW_UPDATE_PUBLIC_KEY"
+          python3 -m unittest discover -s litsnow-qt/tests -p test_flatpak.py
+          python3 litsnow-qt/packaging/flatpak/prepare_sources.py \
+            --version "$RELEASE_VERSION" --update-public-key "$LITSNOW_UPDATE_PUBLIC_KEY"
       - name: Build without network access and export bundle
         env:
           FLATPAK_BUNDLE: ${{ steps.identity.outputs.bundle }}
         run: |
           flatpak-builder --user --force-clean --jobs="$(nproc)" \
             --state-dir=build/flatpak/state --repo=build/flatpak/repo \
-            build/flatpak/app opennow-qt/packaging/flatpak/io.github.opencloudgaming.OpenNOW.generated.json
+            build/flatpak/app litsnow-qt/packaging/flatpak/io.github.litus007.Litsnow.generated.json
           flatpak build-bundle build/flatpak/repo "$FLATPAK_BUNDLE" \
-            io.github.opencloudgaming.OpenNOW master \
+            io.github.litus007.Litsnow master \
             --runtime-repo=https://flathub.org/repo/flathub.flatpakrepo
       - name: Install and verify the exported bundle
         env:
@@ -108,11 +108,11 @@ jobs:
           FLATPAK_BUNDLE: ${{ steps.identity.outputs.bundle }}
         run: |
           flatpak install --user --noninteractive -y "$FLATPAK_BUNDLE"
-          test "$(flatpak info --user --show-ref io.github.opencloudgaming.OpenNOW)" = "app/io.github.opencloudgaming.OpenNOW/$FLATPAK_ARCH/master"
-          python3 opennow-qt/packaging/verify_flatpak.py
+          test "$(flatpak info --user --show-ref io.github.litus007.Litsnow)" = "app/io.github.litus007.Litsnow/$FLATPAK_ARCH/master"
+          python3 litsnow-qt/packaging/verify_flatpak.py
       - uses: actions/upload-artifact@v4
         with:
-          name: opennow-qt-${{ steps.identity.outputs.version }}-linux-${{ steps.identity.outputs.package_arch }}-flatpak-unsigned
+          name: litsnow-qt-${{ steps.identity.outputs.version }}-linux-${{ steps.identity.outputs.package_arch }}-flatpak-unsigned
           path: ${{ steps.identity.outputs.bundle }}
           if-no-files-found: error
           retention-days: 14

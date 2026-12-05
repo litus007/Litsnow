@@ -30,7 +30,7 @@ The `;;` feature section is separately signed (`o=NvStreamer`, `k=HMAC:`).
 ANNOUNCE returns exactly one of its attributes,
 `video[0].videoSplitEncodeStripsPerFrame`, with the server's signed value
 (`forward_server_features` in
-`native/opennow-streamer/crates/opennow-streamer-core/src/nvst_rtsp_negotiation.rs`).
+`native/litsnow-streamer/crates/litsnow-streamer-core/src/nvst_rtsp_negotiation.rs`).
 The value replaces a client line of the same name or is inserted before `t=`,
 and the transport logs `server-features returned=[...]`. Nothing is invented:
 main-section and `||` values are never returned, nothing is sent when `;;` does
@@ -87,7 +87,7 @@ describes the legacy RTSP media plane; the native bundle uses the fixed RTC
 mapping (Opus 111, RED 63) that Bifrost hardcodes, so the transport sends the mic
 as plain Opus on PT 111. `aqos.enableRedundancyForMic` and
 `aqos.redundancyLevelForMic` are not applied to the uplink until a live seat
-confirms it decodes OpenNOW's RED. Microphone negotiation
+confirms it decodes Lits now's RED. Microphone negotiation
 depends on the server's bundle offer, not whether local capture starts muted.
 Negotiation does not enable capture. Windows `audio.md`, `sdp-attributes.md`,
 and the mic-stream strings establish separate mic handling and RED depth 3;
