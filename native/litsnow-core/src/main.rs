@@ -554,7 +554,7 @@ fn dispatch(
             Ok((event.clone(), Some(("settings.changed", event))))
         }
         "settings.get" | "settings.set" | "settings.shortcuts.update" | "settings.reset" => {
-            let reports_available = reporting_enabled(&core);
+            let reports_available = core.reports.enabled();
             settings_rpc::dispatch(&core.settings, method, params, |result| {
                 if !requests::current().cancelled() {
                     publish_response(
