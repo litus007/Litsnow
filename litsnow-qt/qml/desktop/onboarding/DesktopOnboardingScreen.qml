@@ -537,7 +537,7 @@ FocusScope {
                             text: qsTr("Sponsor on GitHub ↗")
                             implicitHeight: DesktopTokens.px(38)
                             leftPadding: DesktopTokens.px(16); rightPadding: DesktopTokens.px(16)
-                            onClicked: Qt.openUrlExternally("https://github.com/sponsors/zortos293")
+                            onClicked: Qt.openUrlExternally("https://github.com/sponsors/litus007")
                         }
                     }
                 }

@@ -315,7 +315,7 @@ struct State {
 
 pub struct AnalyticsService {
     client: Client,
-    endpoint: String,
+    endpoint: Option<String>,
     spool_path: PathBuf,
     state: Mutex<State>,
     wake: Condvar,
@@ -323,14 +323,14 @@ pub struct AnalyticsService {
 }
 
 impl AnalyticsService {
-    pub fn new(base: &str, data_dir: &Path) -> Result<Self, String> {
+    pub fn new(base: Option<&str>, data_dir: &Path) -> Result<Self, String> {
         Ok(Self {
             client: Client::builder()
                 .connect_timeout(Duration::from_secs(10))
                 .timeout(Duration::from_secs(20))
                 .build()
                 .map_err(|error| error.to_string())?,
-            endpoint: format!("{base}/v1/events"),
+            endpoint: base.map(|base| format!("{base}/v1/events")),
             spool_path: data_dir.join("analytics").join("spool.jsonl"),
             state: Mutex::new(State {
                 queue: VecDeque::new(),
@@ -347,8 +347,16 @@ impl AnalyticsService {
         })
     }
 
+    pub fn enabled(&self) -> bool {
+        self.endpoint.is_some()
+    }
+
     pub fn start(self: &Arc<Self>) -> Result<mpsc::Receiver<()>, String> {
         let (done, finished) = mpsc::channel();
+        if !self.enabled() {
+            drop(done);
+            return Ok(finished);
+        }
         let service = Arc::clone(self);
         thread::Builder::new()
             .name("litsnow-analytics".to_owned())
@@ -373,6 +381,9 @@ impl AnalyticsService {
         event: &str,
         props: Map<String, Value>,
     ) -> u64 {
+        if !self.enabled() {
+            return 0;
+        }
         let mut state = self.state.lock().expect("analytics poisoned");
         let mut props = props;
         props.insert(
@@ -517,7 +528,10 @@ impl AnalyticsService {
     }
 
     fn post(&self, batch: &Value, deadline: Option<Instant>) -> Delivery {
-        let mut request = self.client.post(&self.endpoint).json(batch);
+        let Some(endpoint) = self.endpoint.as_deref() else {
+            return Delivery::Rejected;
+        };
+        let mut request = self.client.post(endpoint).json(batch);
         if let Some(deadline) = deadline {
             let remaining = deadline.saturating_duration_since(Instant::now());
             if remaining.is_zero() {
@@ -662,7 +676,7 @@ mod tests {
 
     fn service(base: &str) -> (tempfile::TempDir, AnalyticsService) {
         let directory = tempfile::tempdir().unwrap();
-        let service = AnalyticsService::new(base, directory.path()).unwrap();
+        let service = AnalyticsService::new(Some(base), directory.path()).unwrap();
         (directory, service)
     }
 

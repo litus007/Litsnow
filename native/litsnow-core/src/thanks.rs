@@ -9,7 +9,7 @@ use url::Url;
 
 const CONTRIBUTORS_URL: &str =
     "https://api.github.com/repos/litus007/Litsnow/contributors?per_page=100";
-const SUPPORTERS_URL: &str = "https://github.com/sponsors/zortos293";
+const SUPPORTERS_URL: &str = "https://github.com/sponsors/litus007";
 const MAXIMUM_RESPONSE_BYTES: u64 = 4 * 1024 * 1024;
 
 pub struct ThanksService {

@@ -8,16 +8,20 @@ use url::Url;
 const QUEUE_URL: &str = "https://api.printedwaste.com/gfn/queue/";
 const SERVER_MAPPING_URL: &str =
     "https://remote.printedwaste.com/config/GFN_SERVERID_TO_REGION_MAPPING";
-// The community proxy provisioner is deployed separately from this repository. It
-// is not running today, so proxy sessions surface a network error instead of a
-// credential; host your own and update this constant to restore them.
-const PROVISION_URL: &str = "https://litsnow-proxy-production.up.railway.app/api/public/proxy";
-const COMMUNITY_PROXY_HOST: &str = "altaria.proxy.rlwy.net";
-const COMMUNITY_PROXY_PORT: u16 = 51_545;
+/// Community proxy provisioner configured through `LITSNOW_PROXY_PROVISION_URL`.
+/// No provisioner ships with Lits now, so the community proxy stays off, with no
+/// network traffic, until an operator points that variable at their own service.
+fn provision_url_from_env() -> Option<String> {
+    std::env::var("LITSNOW_PROXY_PROVISION_URL")
+        .ok()
+        .map(|value| value.trim().trim_end_matches('/').to_owned())
+        .filter(|value| value.starts_with("https://") || value.starts_with("http://"))
+}
 const MAXIMUM_RESPONSE_BYTES: u64 = 4 * 1024 * 1024;
 
 pub struct CommunityService {
     client: Client,
+    provision_url: Option<String>,
 }
 
 impl CommunityService {
@@ -28,7 +32,14 @@ impl CommunityService {
             .pool_idle_timeout(Duration::from_secs(30))
             .build()
             .map_err(|error| error.to_string())?;
-        Ok(Self { client })
+        Ok(Self {
+            client,
+            provision_url: provision_url_from_env(),
+        })
+    }
+
+    pub fn proxy_enabled(&self) -> bool {
+        self.provision_url.is_some()
     }
 
     pub fn queue(&self) -> Result<Value, String> {
@@ -42,6 +53,9 @@ impl CommunityService {
     }
 
     pub fn provision_proxy(&self, client_id: &str) -> Result<Value, String> {
+        if !self.proxy_enabled() {
+            return Err("The community proxy is not configured".to_owned());
+        }
         if client_id.len() < 16 || client_id.len() > 128 {
             return Err("Stable device identity is invalid".to_owned());
         }
@@ -66,20 +80,12 @@ impl CommunityService {
         let payload = response
             .json::<ProvisionResponse>()
             .map_err(|_| "Community proxy provision returned invalid JSON".to_owned())?;
-        let proxy_url = if let Some(value) = payload.proxy_url {
-            normalize_community_proxy_url(&value)?
-        } else {
-            build_community_proxy_url(
-                payload
-                    .username
-                    .as_deref()
-                    .ok_or_else(|| "Community proxy response omitted credentials".to_owned())?,
-                payload
-                    .password
-                    .as_deref()
-                    .ok_or_else(|| "Community proxy response omitted credentials".to_owned())?,
-            )?
-        };
+        let proxy_url = normalize_community_proxy_url(
+            payload
+                .proxy_url
+                .as_deref()
+                .ok_or_else(|| "Community proxy response omitted its proxy URL".to_owned())?,
+        )?;
         Ok(json!({"proxyUrl":proxy_url}))
     }
 
@@ -110,8 +116,11 @@ impl CommunityService {
     }
 
     fn provision_request(&self, client_id: &str) -> Result<reqwest::blocking::Response, String> {
+        let Some(provision_url) = self.provision_url.as_deref() else {
+            return Err("The community proxy is not configured".to_owned());
+        };
         self.client
-            .post(PROVISION_URL)
+            .post(provision_url)
             .timeout(Duration::from_secs(45))
             .header(
                 "User-Agent",
@@ -131,8 +140,6 @@ impl CommunityService {
 #[serde(rename_all = "camelCase")]
 struct ProvisionResponse {
     proxy_url: Option<String>,
-    username: Option<String>,
-    password: Option<String>,
 }
 
 fn data_object<'a>(payload: &'a Value, context: &str) -> Result<&'a Map<String, Value>, String> {
@@ -206,26 +213,10 @@ fn normalize_server_mapping(payload: &Value) -> Result<Value, String> {
     Ok(Value::Object(output))
 }
 
-fn build_community_proxy_url(username: &str, password: &str) -> Result<String, String> {
-    if username.is_empty() {
-        return Err("Community proxy response omitted credentials".to_owned());
-    }
-    let mut url = Url::parse(&format!(
-        "http://{COMMUNITY_PROXY_HOST}:{COMMUNITY_PROXY_PORT}"
-    ))
-    .map_err(|_| "Community proxy endpoint is invalid".to_owned())?;
-    url.set_username(username)
-        .map_err(|_| "Community proxy username is invalid".to_owned())?;
-    url.set_password(Some(password))
-        .map_err(|_| "Community proxy password is invalid".to_owned())?;
-    Ok(url.to_string())
-}
-
 fn normalize_community_proxy_url(raw: &str) -> Result<String, String> {
     let url = Url::parse(raw).map_err(|_| "Community proxy returned an invalid URL".to_owned())?;
     if url.scheme() != "http"
-        || url.host_str() != Some(COMMUNITY_PROXY_HOST)
-        || url.port() != Some(COMMUNITY_PROXY_PORT)
+        || url.host_str().is_none()
         || url.username().is_empty()
         || url.password().is_none()
         || (url.path() != "" && url.path() != "/")
@@ -259,13 +250,13 @@ mod tests {
     }
 
     #[test]
-    fn community_proxy_credentials_are_encoded_and_endpoint_scoped() {
-        let value = build_community_proxy_url("player name", "p@ss/word").unwrap();
-        let parsed = Url::parse(&value).unwrap();
-        assert_eq!(parsed.host_str(), Some(COMMUNITY_PROXY_HOST));
-        assert_eq!(parsed.port(), Some(COMMUNITY_PROXY_PORT));
-        assert_eq!(parsed.username(), "player%20name");
-        assert!(normalize_community_proxy_url(&value).is_ok());
-        assert!(normalize_community_proxy_url("http://evil.example:51545/u").is_err());
+    fn community_proxy_urls_must_carry_credentials_and_no_extra_parts() {
+        assert!(
+            normalize_community_proxy_url("http://player%20name:p%40ss@proxy.example:8080/")
+                .is_ok()
+        );
+        assert!(normalize_community_proxy_url("http://proxy.example:8080/").is_err());
+        assert!(normalize_community_proxy_url("https://u:p@proxy.example:8080/").is_err());
+        assert!(normalize_community_proxy_url("http://u:p@proxy.example:8080/?x=1").is_err());
     }
 }

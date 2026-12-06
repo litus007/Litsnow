@@ -54,6 +54,7 @@ use streamer::StreamerService;
 
 const PROTOCOL_VERSION: i64 = 6;
 const MAXIMUM_LINE_BYTES: usize = 1024 * 1024;
+const REPORTING_DISABLED: &str = "Usage and bug reports are unavailable because this build has no collector configured. Set LITSNOW_REPORTS_API to use a collector you operate.";
 static PROFILE_LOCK: OnceLock<std::fs::File> = OnceLock::new();
 
 struct AppCore {
@@ -153,16 +154,16 @@ fn run() -> Result<(), String> {
         thanks: thanks::ThanksService::new()
             .map_err(|error| format!("Could not initialize acknowledgements: {error}"))?,
         discord: discord::DiscordService::new(),
-        reports: reports::ReportsClient::new(&reports_api, &data_dir)
+        reports: reports::ReportsClient::new(reports_api.as_deref(), &data_dir)
             .map_err(|error| format!("Could not initialize reporting services: {error}"))?,
         analytics: Arc::new(
-            analytics::AnalyticsService::new(&reports_api, &data_dir)
+            analytics::AnalyticsService::new(reports_api.as_deref(), &data_dir)
                 .map_err(|error| format!("Could not initialize analytics: {error}"))?,
         ),
         pending_reports_retried: AtomicBool::new(false),
         bug_reports: bug_reports::BugReporter::default(),
     });
-    if !reporting_enabled(&core) {
+    if !reporting_enabled(&core) || !core.reports.enabled() {
         core.analytics.wipe();
         core.reports.clear_pending();
     }
@@ -1094,11 +1095,19 @@ fn dispatch(
             .map(|value| (value, None))
             .map_err(|message| ("server_mapping_fetch_failed".to_owned(), message)),
         "thanks.data.get" => Ok((core.thanks.data(), None)),
-        "communityProxy.provision" => core
-            .community
-            .provision_proxy(core.gfn.device_id())
-            .map(|value| (value, None))
-            .map_err(|message| ("community_proxy_failed".to_owned(), message)),
+        "communityProxy.provision" => {
+            if !core.community.proxy_enabled() {
+                Err((
+                    "community_proxy_disabled".to_owned(),
+                    "The community proxy is not configured on this build. Set LITSNOW_PROXY_PROVISION_URL to use a provisioner you operate.".to_owned(),
+                ))
+            } else {
+                core.community
+                    .provision_proxy(core.gfn.device_id())
+                    .map(|value| (value, None))
+                    .map_err(|message| ("community_proxy_failed".to_owned(), message))
+            }
+        }
         "updater.state.get" => Ok((core.updater.state(), None)),
         "updater.startup.ack" => {
             update_apply::acknowledge_startup_from_env(version::APPLICATION_VERSION)
@@ -1189,6 +1198,9 @@ fn dispatch(
             .map(|value| (value, None))
             .map_err(|message| ("discord_rpc_failed".to_owned(), message)),
         "feedback.submit" => {
+            if !core.reports.enabled() {
+                return Err(("reporting_disabled".to_owned(), REPORTING_DISABLED.to_owned()));
+            }
             let install_id = ensure_install_id(core)?;
             let category = params["category"].as_str().unwrap_or("other");
             if !matches!(category, "bug" | "idea" | "other") {
@@ -1226,6 +1238,9 @@ fn dispatch(
             }
         }
         "bug_report.submit" => {
+            if !core.reports.enabled() {
+                return Err(("reporting_disabled".to_owned(), REPORTING_DISABLED.to_owned()));
+            }
             let install_id = ensure_install_id(core)?;
             let title = reports::required_text(&params["title"], 8, 120, "Bug report title")
                 .map_err(|message| ("bug_report_failed".to_owned(), message))?;
@@ -1349,7 +1364,7 @@ fn reporting_enabled(core: &AppCore) -> bool {
 }
 
 fn track(core: &AppCore, event: &str, props: Value) -> Value {
-    if !reporting_enabled(core) {
+    if !reporting_enabled(core) || !core.analytics.enabled() {
         return json!({"accepted":false,"reason":"disabled"});
     }
     let install_id = match ensure_install_id(core) {
@@ -1411,7 +1426,10 @@ fn observe_sign_in(core: &Arc<AppCore>, restored: bool) {
         json!({"provider_code":identity["providerCode"], "alliance_partner":identity["alliancePartner"],
             "membership_tier":identity["membershipTier"], "restored":restored}),
     );
-    if !reporting_enabled(core) || core.pending_reports_retried.swap(true, Ordering::AcqRel) {
+    if !reporting_enabled(core)
+        || !core.reports.enabled()
+        || core.pending_reports_retried.swap(true, Ordering::AcqRel)
+    {
         return;
     }
     let worker_core = Arc::clone(core);
@@ -1496,7 +1514,7 @@ fn submit_automatic_report(
     output: &mpsc::Sender<Value>,
     incident: bug_reports::Incident,
 ) -> Value {
-    if !reporting_enabled(core) {
+    if !reporting_enabled(core) || !core.reports.enabled() {
         return json!({"accepted":false,"reason":"disabled"});
     }
     let account = core.gfn.bug_report_identity();

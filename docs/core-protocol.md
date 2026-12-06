@@ -606,6 +606,13 @@ and artwork only near the viewport, using the section's local category ID
 - `discord.activity.sync`, `discord.activity.clear`
 - `feedback.submit`, `bug_report.submit`, `bug_report.incident`, `analytics.track`
 
+`communityProxy.provision` provisions the optional session proxy through the
+`http(s)` origin in the `LITSNOW_PROXY_PROVISION_URL` environment variable read
+when the core starts. Lits now ships no provisioner, so with that variable unset
+or not an `http(s)` origin the method fails with `community_proxy_disabled` and
+makes no request. A configured provisioner answers with `proxyUrl`, an `http`
+URL that carries credentials and has no path, query or fragment.
+
 ### Session ad report snapshot identity
 
 The `session.adReportIdentity.v1` capability is required by Qt and relocated
@@ -628,11 +635,12 @@ existing scope and termination semantics.
 `automaticBugReports.v2` replaces `automaticBugReports.v1` and removes
 `telemetry.sync` and the `optInTelemetry` capability. The core owns every
 network call: reports go to `POST {base}/v1/reports` and usage events to
-`POST {base}/v1/events`, where `base` is `https://litsnow-reports-production.up.railway.app` unless the
-`LITSNOW_REPORTS_API` environment variable names another `http(s)` origin when
-the core starts. That default collector is deployed separately from this
-repository and is not running today, so set `LITSNOW_REPORTS_API` to a collector
-you operate if you want reports delivered.
+`POST {base}/v1/events`, where `base` is the `http(s)` origin in the
+`LITSNOW_REPORTS_API` environment variable read when the core starts. Lits now
+ships no collector, so with that variable unset reporting is disabled: the core
+sends no report or usage event, keeps no spool, and `feedback.submit` and
+`bug_report.submit` fail with `reporting_disabled`. Set `LITSNOW_REPORTS_API` to
+a collector you operate to turn reporting on.
 
 One setting, `automaticBugReports` (`unset`, `enabled`, `disabled`), labelled
 "Usage & bug reports", gates automatic reports and usage events. `unset` means
