@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://litsnow.app/contracts/legacy-open-now-api.schema.json",
+  "$id": "https://github.com/litus007/Litsnow/contracts/legacy-open-now-api.schema.json",
   "title": "Litsnow Electron bridge parity inventory",
   "type": "object",
   "required": ["version", "source", "columns", "operations"],

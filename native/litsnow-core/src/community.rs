@@ -8,6 +8,9 @@ use url::Url;
 const QUEUE_URL: &str = "https://api.printedwaste.com/gfn/queue/";
 const SERVER_MAPPING_URL: &str =
     "https://remote.printedwaste.com/config/GFN_SERVERID_TO_REGION_MAPPING";
+// The community proxy provisioner is deployed separately from this repository. It
+// is not running today, so proxy sessions surface a network error instead of a
+// credential; host your own and update this constant to restore them.
 const PROVISION_URL: &str = "https://litsnow-proxy-production.up.railway.app/api/public/proxy";
 const COMMUNITY_PROXY_HOST: &str = "altaria.proxy.rlwy.net";
 const COMMUNITY_PROXY_PORT: u16 = 51_545;

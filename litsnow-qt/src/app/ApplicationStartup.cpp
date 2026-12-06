@@ -114,7 +114,7 @@ static int runApplicationSession(int argc, char *argv[], QString &restartExecuta
     startupTimer.start();
     QGuiApplication::setApplicationName(u"Litsnow"_s);
     QGuiApplication::setOrganizationName(u"litus007"_s);
-    QGuiApplication::setOrganizationDomain(u"litsnow.app"_s);
+    QGuiApplication::setOrganizationDomain(u"io.github.litus007"_s);
     QGuiApplication::setApplicationVersion(QString::fromLatin1(LITSNOW_VERSION));
     for (int index = 1; index < argc; ++index) {
         if (QString::fromLocal8Bit(argv[index]) != u"--request-quit"_s) continue;

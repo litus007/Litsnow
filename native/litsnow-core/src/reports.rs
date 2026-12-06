@@ -6,6 +6,9 @@ use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
+/// Default collector for usage and bug reports. It is deployed separately from
+/// this repository and is not running today, so reports are only delivered when
+/// `LITSNOW_REPORTS_API` names a collector you operate.
 pub const DEFAULT_REPORTS_API: &str = "https://litsnow-reports-production.up.railway.app";
 const MAX_REPORT_JSON_BYTES: usize = 64 * 1024;
 const MAX_LOG_TEXT_BYTES: u64 = 32 * 1024 * 1024;

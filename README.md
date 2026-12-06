@@ -10,7 +10,7 @@
   <a href="https://github.com/litus007/Litsnow/releases">
     <img src="https://img.shields.io/badge/Download-Desktop_builds-56E6A5?style=for-the-badge&logo=github&logoColor=white&labelColor=101916" alt="Download desktop builds" />
   </a>
-  <a href="https://litsnow.zortos.me"><img src="https://img.shields.io/badge/Read_the-Docs-FFFFFF?style=for-the-badge&labelColor=101916" alt="Read the documentation" /></a>
+  <a href="https://github.com/litus007/Litsnow/tree/main/docs"><img src="https://img.shields.io/badge/Read_the-Docs-FFFFFF?style=for-the-badge&labelColor=101916" alt="Read the documentation" /></a>
   <a href="https://discord.gg/8EJYaJcNfD"><img src="https://img.shields.io/badge/Join-Discord-5865F2?style=for-the-badge&labelColor=101916" alt="Join Discord" /></a>
 </p>
 
@@ -167,13 +167,13 @@ run the smoke tests, screenshot fixtures, and performance checks in the
 
 ## Documentation
 
-Start at [litsnow.zortos.me](https://litsnow.zortos.me) for setup and configuration help.
+Start at the [documentation index](docs/) and the [Qt app guide](litsnow-qt/README.md) for setup and configuration help.
 
 | For players | For contributors |
 | --- | --- |
-| [Getting started](https://litsnow.zortos.me/guides/getting-started/) | [Development guide](https://litsnow.zortos.me/development/) |
-| [Configuration](https://litsnow.zortos.me/reference/configuration/) | [Qt application](litsnow-qt/README.md) |
-| [Native streamer](https://litsnow.zortos.me/reference/native-streamer/) | [Protocol, release, and acceptance docs](docs/) |
+| [Getting started](#get-lits-now) | [Development guide](docs/qt-acceptance.md) |
+| [Configuration](docs/core-protocol.md) | [Qt application](litsnow-qt/README.md) |
+| [Native streamer](native/litsnow-streamer/README.md) | [Protocol, release, and acceptance docs](docs/) |
 
 ### Repository map
 

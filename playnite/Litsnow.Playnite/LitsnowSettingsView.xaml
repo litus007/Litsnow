@@ -10,7 +10,7 @@
       <TabItem Header="{DynamicResource LOCLitsnow_SettingsLibraryHeaderLabel}">
         <StackPanel>
           <TextBlock VerticalAlignment="Center" Margin="0,10,0,20">
-            <Hyperlink NavigateUri="https://litsnow.zortos.me/guides/getting-started/"
+            <Hyperlink NavigateUri="https://github.com/litus007/Litsnow#get-lits-now"
                        RequestNavigate="HelpLink_RequestNavigate">
               <Run Text="{DynamicResource LOCLitsnow_SettingsHelpLabel}" />
             </Hyperlink>
@@ -37,7 +37,7 @@
       <TabItem Header="{DynamicResource LOCLitsnow_SettingsOtherLibrariesHeaderLabel}">
         <StackPanel>
           <TextBlock VerticalAlignment="Center" Margin="0,10,0,20">
-            <Hyperlink NavigateUri="https://litsnow.zortos.me/guides/getting-started/"
+            <Hyperlink NavigateUri="https://github.com/litus007/Litsnow#get-lits-now"
                        RequestNavigate="HelpLink_RequestNavigate">
               <Run Text="{DynamicResource LOCLitsnow_SettingsHelpLabel}" />
             </Hyperlink>

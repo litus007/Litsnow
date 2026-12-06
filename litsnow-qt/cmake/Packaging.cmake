@@ -127,7 +127,7 @@ endif()
 
 set(CPACK_PACKAGE_NAME "Litsnow")
 set(CPACK_PACKAGE_VENDOR "litus007")
-set(CPACK_PACKAGE_CONTACT "litus007 <support@litsnow.app>")
+set(CPACK_PACKAGE_CONTACT "litus007 <litus007@users.noreply.github.com>")
 set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "Controller-first GeForce NOW client")
 set(CPACK_PACKAGE_HOMEPAGE_URL "https://github.com/litus007/Litsnow")
 set(CPACK_PACKAGE_VERSION "${LITSNOW_BUILD_VERSION}")

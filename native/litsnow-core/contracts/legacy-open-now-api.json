@@ -88,7 +88,7 @@
     ["onExternalEscape","event","void","void","qt","deterministic back/overlay state","superseded",{},null],
     ["onStreamShortcutAction","event","void","NativeStreamerShortcutAction","streamer","shortcut action in streamer.changed","superseded",{},"screenshot"],
     ["setStreamShortcutInterceptionGate","send","StreamShortcutInterceptionGate","void","streamer","streamer.input.pause ownership gate","superseded",{"enabled":true},null],
-    ["openExternalUrl","request","string","void","qt","AppController.openExternalUrl","ported",{"url":"https://litsnow.app"},null],
+    ["openExternalUrl","request","string","void","qt","AppController.openExternalUrl","ported",{"url":"https://github.com/litus007/Litsnow"},null],
     ["beginRecording","request","RecordingBeginRequest","RecordingBeginResult","core","media.recording.target + streamer.recording.start","superseded",{}, {"recordingId":"fixture"}],
     ["sendRecordingChunk","request","RecordingChunkRequest","void","streamer","source-stream recorder tap","superseded",{},null],
     ["finishRecording","request","RecordingFinishRequest","RecordingEntry","core","streamer.recording.stop","superseded",{}, {"id":"fixture.mkv","kind":"recording"}],

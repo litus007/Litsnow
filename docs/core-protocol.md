@@ -630,7 +630,9 @@ existing scope and termination semantics.
 network call: reports go to `POST {base}/v1/reports` and usage events to
 `POST {base}/v1/events`, where `base` is `https://litsnow-reports-production.up.railway.app` unless the
 `LITSNOW_REPORTS_API` environment variable names another `http(s)` origin when
-the core starts.
+the core starts. That default collector is deployed separately from this
+repository and is not running today, so set `LITSNOW_REPORTS_API` to a collector
+you operate if you want reports delivered.
 
 One setting, `automaticBugReports` (`unset`, `enabled`, `disabled`), labelled
 "Usage & bug reports", gates automatic reports and usage events. `unset` means
