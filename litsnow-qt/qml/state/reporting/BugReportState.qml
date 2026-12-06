@@ -15,8 +15,11 @@ QtObject {
     property var clock: () => Date.now()
 
     readonly property string choice: String(settings.automaticBugReports || "unset")
-    readonly property bool enabled: choice !== "disabled"
-    readonly property bool noticePending: ready && signedIn && choice === "unset"
+    // The core only offers reporting when a collector is configured, so the
+    // shell hides its reporting surfaces instead of showing dead switches.
+    readonly property bool available: settings.reportsAvailable === true
+    readonly property bool enabled: available && choice !== "disabled"
+    readonly property bool noticePending: available && ready && signedIn && choice === "unset"
     readonly property int frameDropThreshold: 300
     readonly property int frameDropWindowMs: 60000
 

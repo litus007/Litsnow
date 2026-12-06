@@ -554,9 +554,14 @@ fn dispatch(
             Ok((event.clone(), Some(("settings.changed", event))))
         }
         "settings.get" | "settings.set" | "settings.shortcuts.update" | "settings.reset" => {
+            let reports_available = reporting_enabled(&core);
             settings_rpc::dispatch(&core.settings, method, params, |result| {
                 if !requests::current().cancelled() {
-                    publish_response(output, request_id, result);
+                    publish_response(
+                        output,
+                        request_id,
+                        &with_reports_availability(result, reports_available),
+                    );
                 }
             })
         }
@@ -1363,6 +1368,20 @@ fn reporting_enabled(core: &AppCore) -> bool {
     bug_reports::enabled(&core.settings.lock().expect("settings poisoned").all())
 }
 
+/// Tells the shell whether this build can send reports at all, so it hides the
+/// reporting controls instead of offering a switch that cannot do anything.
+/// Only `settings.get` answers with a settings object; every other method is
+/// passed through unchanged.
+fn with_reports_availability(result: &DispatchResult, available: bool) -> DispatchResult {
+    let mut result = result.clone();
+    if let Ok((value, _)) = &mut result
+        && let Some(settings) = value.get_mut("settings").and_then(Value::as_object_mut)
+    {
+        settings.insert("reportsAvailable".to_owned(), json!(available));
+    }
+    result
+}
+
 fn track(core: &AppCore, event: &str, props: Value) -> Value {
     if !reporting_enabled(core) || !core.analytics.enabled() {
         return json!({"accepted":false,"reason":"disabled"});
@@ -1650,6 +1669,24 @@ fn argument_value(name: &str) -> Option<String> {
 #[cfg(test)]
 mod acceptance_tests {
     use super::*;
+
+    #[test]
+    fn settings_answers_carry_whether_reports_are_available() {
+        let settings = Ok((json!({"settings":{"codec":"auto"}}), None));
+        let disabled = with_reports_availability(&settings, false);
+        assert_eq!(
+            disabled.as_ref().unwrap().0["settings"]["reportsAvailable"],
+            json!(false)
+        );
+        let enabled = with_reports_availability(&settings, true);
+        assert_eq!(
+            enabled.as_ref().unwrap().0["settings"]["reportsAvailable"],
+            json!(true)
+        );
+        assert_eq!(enabled.unwrap().0["settings"]["codec"], json!("auto"));
+        let unrelated = Ok((json!({"keyboardLayouts":[]}), None));
+        assert_eq!(with_reports_availability(&unrelated, true), unrelated);
+    }
 
     fn allocation_settlement(output: &mpsc::Receiver<Value>, outcome: &str) {
         assert_eq!(

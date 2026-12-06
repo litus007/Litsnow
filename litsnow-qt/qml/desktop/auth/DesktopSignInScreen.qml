@@ -486,6 +486,7 @@ FocusScope {
                         }
                         Rectangle {
                             objectName: "signInBugReportNotice"
+                            visible: ShellStore.bugReports.available
                             width: parent.width
                             height: bugReportNotice.implicitHeight + DesktopTokens.px(24)
                             radius: DesktopTokens.px(12)
