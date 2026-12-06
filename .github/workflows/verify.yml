@@ -42,12 +42,8 @@ jobs:
           status=$?
           set -e
           if [ "$status" -ne 0 ]; then
-            {
-              echo '### Packaging contract failures'
-              echo '```'
-              tail -n 150 "$RUNNER_TEMP/contracts.log"
-              echo '```'
-            } >> "$GITHUB_STEP_SUMMARY"
+            tail -n 150 "$RUNNER_TEMP/contracts.log" >&2
+            echo "::error title=Packaging contracts::$(tail -n 40 "$RUNNER_TEMP/contracts.log" | tr '\n' '|' | tail -c 3000)"
           fi
           exit "$status"
       - uses: dtolnay/rust-toolchain@stable
