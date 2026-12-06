@@ -37,34 +37,6 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - name: Diagnose the cargo fixture
-        shell: bash
-        run: |
-          python - > "$RUNNER_TEMP/diag.txt" 2>&1 <<'PY'
-          import os, subprocess, tempfile
-          from pathlib import Path
-          with tempfile.TemporaryDirectory() as directory:
-              root = Path(directory).resolve()
-              workspace = root / "native/litsnow-core"
-              (workspace / "src").mkdir(parents=True)
-              (workspace / "Cargo.toml").write_text('[package]\nname="cache-proof"\nversion="0.1.0"\nedition="2024"\n')
-              (workspace / "src/lib.rs").write_text("pub fn answer() -> u32 { 42 }\n")
-              (workspace / "build.rs").write_text('fn main() { std::fs::write(std::path::PathBuf::from(std::env::var_os("OUT_DIR").unwrap()).join("build-count"), "1").unwrap(); }')
-              subprocess.run(["cargo", "generate-lockfile", "--manifest-path", str(workspace / "Cargo.toml")], cwd=root, check=True, capture_output=True)
-              done = subprocess.run(["cargo", "build", "--manifest-path", str(workspace / "Cargo.toml")], cwd=root, capture_output=True, text=True)
-              print("rc", done.returncode)
-              print("stdout", done.stdout[-800:])
-              print("stderr", done.stderr[-1500:])
-              print("target exists", (workspace / "target").exists())
-              for path in sorted((workspace / "target").rglob("build-count")) if (workspace / "target").exists() else []:
-                  print("found", path)
-              for path in sorted((workspace / "target").glob("debug/build/*")) if (workspace / "target").exists() else []:
-                  print("build dir", path.name)
-          print("CARGO_TARGET_DIR", os.environ.get("CARGO_TARGET_DIR"))
-          print("cargo", subprocess.run(["which", "cargo"], capture_output=True, text=True).stdout)
-          PY
-          sed -n '1,40p' "$RUNNER_TEMP/diag.txt"
-          echo "::warning title=Diagnose::$(tr '\n' '|' < "$RUNNER_TEMP/diag.txt" | tail -c 3000)"
       - name: Test build and packaging contracts
         shell: bash
         run: |

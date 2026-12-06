@@ -41,7 +41,9 @@ class RustBuildCacheTest(unittest.TestCase):
             command = ["cargo", "build", "--manifest-path", str(workspace / "Cargo.toml"), "--verbose"]
             CACHE.restore_source_mtimes(root, manifest, [target])
             subprocess.run(command, cwd=root, check=True, capture_output=True, timeout=60)
-            count = next(target.glob("debug/build/cache-proof-*/out/build-count"))
+            # Cargo puts the script output either beside the package hash or in a
+            # hashed directory below the package name, depending on its version.
+            count = next(target.glob("debug/build/cache-proof*/**/out/build-count"))
             self.assertEqual(count.read_text(), "1")
             for relative, previous in json.loads(manifest.read_text()).items():
                 os.utime(root / relative, ns=(previous["mtime_ns"] + 1_000_000, previous["mtime_ns"] + 1_000_000))
