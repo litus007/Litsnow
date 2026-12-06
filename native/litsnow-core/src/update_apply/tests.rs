@@ -149,11 +149,7 @@ fn flatpak_detection_accepts_environment_or_sandbox_marker() {
         Some(OsStr::new("io.github.litus007.Litsnow")),
         &info
     ));
-    fs::write(
-        &info,
-        b"[Application]\nname=io.github.litus007.Litsnow\n",
-    )
-    .unwrap();
+    fs::write(&info, b"[Application]\nname=io.github.litus007.Litsnow\n").unwrap();
     assert!(is_flatpak_installation(None, &info));
     assert!(is_flatpak_installation(Some(OsStr::new("")), &info));
 }

@@ -305,6 +305,12 @@ class CIWorkflowTest(unittest.TestCase):
             runners = re.findall(r"^\s+(?:runs-on|os|runner): (.+)$", workflow.read_text(), re.MULTILINE)
             for runner in runners:
                 with self.subTest(workflow=workflow.name, runner=runner):
+                    # The fork cannot reach Blacksmith runners at all, so the
+                    # lightweight verification workflow deliberately runs on a
+                    # standard GitHub-hosted image instead of staying queued.
+                    if workflow.name == "verify.yml":
+                        self.assertEqual(runner, "ubuntu-latest")
+                        continue
                     if runner == "macos-15-intel":
                         self.assertIn(workflow.name, ("qt-build.yml", "qt-release-candidate.yml"))
                         self.assertIn("            macos-arch: x86_64\n", workflow.read_text())

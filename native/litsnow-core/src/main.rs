@@ -1204,7 +1204,10 @@ fn dispatch(
             .map_err(|message| ("discord_rpc_failed".to_owned(), message)),
         "feedback.submit" => {
             if !core.reports.enabled() {
-                return Err(("reporting_disabled".to_owned(), REPORTING_DISABLED.to_owned()));
+                return Err((
+                    "reporting_disabled".to_owned(),
+                    REPORTING_DISABLED.to_owned(),
+                ));
             }
             let install_id = ensure_install_id(core)?;
             let category = params["category"].as_str().unwrap_or("other");
@@ -1244,7 +1247,10 @@ fn dispatch(
         }
         "bug_report.submit" => {
             if !core.reports.enabled() {
-                return Err(("reporting_disabled".to_owned(), REPORTING_DISABLED.to_owned()));
+                return Err((
+                    "reporting_disabled".to_owned(),
+                    REPORTING_DISABLED.to_owned(),
+                ));
             }
             let install_id = ensure_install_id(core)?;
             let title = reports::required_text(&params["title"], 8, 120, "Bug report title")
@@ -1678,8 +1684,14 @@ mod acceptance_tests {
     fn settings_answers_carry_whether_reports_are_available_beside_the_map() {
         let settings = Ok((json!({"settings":{"codec":"auto"}}), None));
         let disabled = with_reports_availability("settings.get", &settings, false);
-        assert_eq!(disabled.as_ref().unwrap().0["reportsAvailable"], json!(false));
-        assert_eq!(disabled.as_ref().unwrap().0["settings"], json!({"codec":"auto"}));
+        assert_eq!(
+            disabled.as_ref().unwrap().0["reportsAvailable"],
+            json!(false)
+        );
+        assert_eq!(
+            disabled.as_ref().unwrap().0["settings"],
+            json!({"codec":"auto"})
+        );
         let enabled = with_reports_availability("settings.get", &settings, true);
         assert_eq!(enabled.unwrap().0["reportsAvailable"], json!(true));
         let write = with_reports_availability("settings.set", &settings, true);

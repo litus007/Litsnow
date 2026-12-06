@@ -31,6 +31,10 @@ pub use graphics::{
     GraphicsPublishOutcome, GraphicsRecordCommand, GraphicsRecordedFrame, GraphicsRenderResources,
     GraphicsRuntimeError, GraphicsTextureFormat, RenderThreadGraphics,
 };
+#[cfg(target_os = "linux")]
+pub use litsnow_streamer_platform_linux::{
+    LinuxGpuFrame, LinuxGpuFrameProducer, SharedVulkanDevice,
+};
 pub use media::{
     CapturedInput, CapturedInputQueue, CapturedInputSample, DecodeStageTimings,
     DecodeTimingsReport, EncodedFrame, EncodedRecordingReceiver, MediaCodec, MediaColorQuality,
@@ -40,10 +44,6 @@ pub use media::{
 pub use microphone::{
     EncodedMicrophoneFrame, MICROPHONE_FRAME_SAMPLES, MICROPHONE_SAMPLE_RATE,
     MicrophoneDiagnostics, MicrophoneReceiver, MicrophoneSession, MicrophoneStatus,
-};
-#[cfg(target_os = "linux")]
-pub use litsnow_streamer_platform_linux::{
-    LinuxGpuFrame, LinuxGpuFrameProducer, SharedVulkanDevice,
 };
 #[cfg(not(target_os = "linux"))]
 pub enum SharedVulkanDevice {}
