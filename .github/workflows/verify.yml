@@ -27,6 +27,13 @@ jobs:
         run: npm run locales:check
       - name: Test the localization checks
         run: node --test scripts/check-translations.test.mjs scripts/check-keyboard-layouts.test.mjs
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt
+      - name: Check Rust formatting
+        run: |
+          cargo fmt --manifest-path native/litsnow-core/Cargo.toml -- --check
+          cargo fmt --manifest-path native/litsnow-streamer/Cargo.toml --all -- --check
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
@@ -46,10 +53,3 @@ jobs:
             echo "::error title=Packaging contracts::$(tail -n 40 "$RUNNER_TEMP/contracts.log" | tr '\n' '|' | tail -c 3000)"
           fi
           exit "$status"
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          components: rustfmt
-      - name: Check Rust formatting
-        run: |
-          cargo fmt --manifest-path native/litsnow-core/Cargo.toml -- --check
-          cargo fmt --manifest-path native/litsnow-streamer/Cargo.toml --all -- --check
