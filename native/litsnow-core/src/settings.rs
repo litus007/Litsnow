@@ -8,6 +8,7 @@ use std::path::{Path, PathBuf};
 
 const NATIVE_TRANSPORT: &str = "nvst";
 const CONSOLE_POLICY_VERSION: &str = "qtConsoleModePolicyVersion";
+const LANGUAGE_POLICY_VERSION: &str = "qtInterfaceLanguagePolicyVersion";
 const STEAM_DECK_IDENTITY_POLICY: &str = "steamDeckIdentityDefaultApplied";
 const DMI_DIRECTORY: &str = "/sys/devices/virtual/dmi/id";
 const WINDOWS_GPU_DEVICE_ID: &str = "windowsGpuDeviceId";
@@ -157,6 +158,19 @@ impl SettingsStore {
         if policy == LoadPolicy::ReadWrite {
             store.migrate_native_fullscreen_shortcut();
         }
+        // This fork opens in Catalan. Profiles written by older builds carry the
+        // "system" default rather than a deliberate choice, so adopt the fork
+        // default once; an explicit "System" picked afterwards survives.
+        let migrate_language_default = policy == LoadPolicy::ReadWrite
+            && store.passthrough.get(LANGUAGE_POLICY_VERSION) != Some(&json!(1));
+        if migrate_language_default {
+            if store.values["appLanguage"] == json!("system") {
+                store.values.insert("appLanguage".to_owned(), json!("ca"));
+            }
+            store
+                .passthrough
+                .insert(LANGUAGE_POLICY_VERSION.to_owned(), json!(1));
+        }
         // Old builds enabled automatic switching by default, so an existing
         // true value is not reliable evidence of opt-in. Reset that policy once;
         // subsequent explicit opt-ins survive every restart.
@@ -184,6 +198,7 @@ impl SettingsStore {
         if policy == LoadPolicy::ReadWrite
             && (recovered_backup
                 || ((migrate_console_policy
+                    || migrate_language_default
                     || migrate_onboarding
                     || codec_color_healed
                     || steam_deck_identity_applied)
@@ -2519,6 +2534,28 @@ mod tests {
             store.set("automaticBugReports", json!("always")).unwrap(),
             json!("unset")
         );
+        fs::remove_dir_all(directory).unwrap();
+    }
+
+    #[test]
+    fn existing_system_language_migrates_to_catalan_once() {
+        let unique = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap()
+            .as_nanos();
+        let directory = env::temp_dir().join(format!("litsnow-language-migration-{unique}"));
+        fs::create_dir_all(&directory).unwrap();
+        fs::write(
+            directory.join("settings.json"),
+            json!({"appLanguage":"system"}).to_string(),
+        )
+        .unwrap();
+        let mut store = SettingsStore::load(Some(directory.clone())).unwrap();
+        assert_eq!(store.all()["appLanguage"], json!("ca"));
+        store.set("appLanguage", json!("system")).unwrap();
+        drop(store);
+        let reloaded = SettingsStore::load(Some(directory.clone())).unwrap();
+        assert_eq!(reloaded.all()["appLanguage"], json!("system"));
         fs::remove_dir_all(directory).unwrap();
     }
 
