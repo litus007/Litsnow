@@ -33,16 +33,19 @@ jobs:
       - name: Test build and packaging contracts
         shell: bash
         run: |
-          python -m pip install --quiet --requirement litsnow-qt/packaging/icon-requirements.txt
           set +e
-          python -m unittest discover -s litsnow-qt/tests -p 'test_*.py' 2>&1 | tee "$RUNNER_TEMP/contracts.log"
-          status=${PIPESTATUS[0]}
+          {
+            python -V
+            python -m pip install --requirement litsnow-qt/packaging/icon-requirements.txt
+            python -m unittest discover -s litsnow-qt/tests -p 'test_*.py'
+          } > "$RUNNER_TEMP/contracts.log" 2>&1
+          status=$?
           set -e
           if [ "$status" -ne 0 ]; then
             {
               echo '### Packaging contract failures'
               echo '```'
-              tail -n 120 "$RUNNER_TEMP/contracts.log"
+              tail -n 150 "$RUNNER_TEMP/contracts.log"
               echo '```'
             } >> "$GITHUB_STEP_SUMMARY"
           fi
