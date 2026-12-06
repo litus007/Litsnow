@@ -49,6 +49,7 @@ QtObject {
     property string previewThemePack: ""
     property string settingsRequestId: ""
     property var settingsReadProtected: ({})
+    property bool reportsAvailable: false
     property bool resetting: false
     property string resetRequestId: ""
     property var deferredSettingWrites: ({})
@@ -199,6 +200,7 @@ QtObject {
             resetRequestId = ""
             settingsRequestId = ""
             settingsReadProtected = ({})
+            reportsAvailable = false
             shortcutUpdateRequestId = ""
             const consoleWrite = settingWrites.launchInConsoleMode
             const consolePending = consoleSurfaceRequestId !== ""
@@ -1348,6 +1350,7 @@ QtObject {
         }
         root.confirmedSettings = confirmed
         root.settings = displayed
+        root.reportsAvailable = result.reportsAvailable === true
         if (Object.keys(displayed.frameGenerationProfiles || {}).length > 0)
             root.ensureFrameGenerationGpu()
         root.keyboardLayouts = result.keyboardLayouts || []

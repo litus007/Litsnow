@@ -594,9 +594,10 @@ impl SettingsStore {
             &mut self.values,
             "appLanguage",
             &[
-                "system", "de", "en", "es", "fr", "ja", "ko", "nl", "pl", "ro", "ru", "tr", "zh",
+                "system", "ca", "de", "en", "es", "fr", "ja", "ko", "nl", "pl", "ro", "ru", "tr",
+                "zh",
             ],
-            "system",
+            "ca",
         );
         normalize_choice(
             &mut self.values,
@@ -1443,7 +1444,7 @@ fn defaults() -> Map<String, Value> {
         "statsShowBitrate":true, "statsShowJitter":true, "statsShowDrops":true,
         "statsShowPacketLoss":true, "statsShowDecode":true, "statsShowLatency":true,
         "statsShowVideo":true, "statsShowClock":true, "statsShowGraphs":true,
-        "appAccentColor":"green", "appTheme":"auto", "appLanguage":"system", "themePack":"nocturne", "translucentUI":false,
+        "appAccentColor":"green", "appTheme":"auto", "appLanguage":"ca", "themePack":"nocturne", "translucentUI":false,
         "showTileLabels":true,
         "controllerMode":true, "controllerModePromptDismissed":false, "forwardFlightControls":true,
         "swapControllerAB":false,
@@ -3483,9 +3484,10 @@ mod tests {
             json!("nocturne")
         );
         assert_eq!(store.set("appLanguage", json!("de")).unwrap(), json!("de"));
+        assert_eq!(store.set("appLanguage", json!("ca")).unwrap(), json!("ca"));
         assert_eq!(
             store.set("appLanguage", json!("unsupported")).unwrap(),
-            json!("system")
+            json!("ca")
         );
         assert!(store.set("sessionProxyEnabled", json!(true)).is_err());
         assert_eq!(

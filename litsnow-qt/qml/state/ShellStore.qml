@@ -97,6 +97,7 @@ QtObject {
         ready: root.ready
         signedIn: root.signedIn
         settings: root.settings
+        available: root.reportingAvailable
         sessionId: String(root.activeSession && root.activeSession.sessionId || "")
         streaming: root.activeSession !== null && root.streamerStatus === "streaming"
             && !root.streamerStopExpected
@@ -106,6 +107,7 @@ QtObject {
     }
 
     property alias settings: settingsOwner.settings
+    readonly property bool reportingAvailable: settingsOwnerState.reportsAvailable
     readonly property string selectedRegion: settingsOwner.selectedRegion
     readonly property string selectedRegionName: {
         if (!selectedRegion)
