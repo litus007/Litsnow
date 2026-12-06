@@ -80,6 +80,11 @@ QString AcceptanceSession::coreProgram(const QStringList &arguments)
 void AcceptanceSession::configureContext()
 {
     m_engine.rootContext()->setContextProperty(u"SmokeTestMode"_s, m_smokeTest);
+    if (const auto forcedLocale = qEnvironmentVariable("LITSNOW_ACCEPTANCE_LOCALE");
+            m_smokeTest && !forcedLocale.isEmpty()) {
+        if (auto *i18n = m_engine.rootContext()->contextProperty(u"I18n"_s).value<QObject *>())
+            i18n->setProperty("locale", forcedLocale);
+    }
     const auto gpuCountIndex = m_arguments.indexOf(u"--smoke-gpu-count"_s);
     if (m_smokeTest && gpuCountIndex >= 0 && gpuCountIndex + 1 < m_arguments.size()) {
         const auto count = qBound(0, m_arguments.at(gpuCountIndex + 1).toInt(), 4);
