@@ -2,6 +2,7 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import tempfile
@@ -49,7 +50,7 @@ class RustBuildCacheTest(unittest.TestCase):
                 os.utime(root / relative, ns=(previous["mtime_ns"] + 1_000_000, previous["mtime_ns"] + 1_000_000))
             CACHE.restore_source_mtimes(root, manifest, [target])
             warm = subprocess.run(command, cwd=root, check=True, capture_output=True, text=True, timeout=60)
-            self.assertIn("Fresh cache-proof", warm.stderr)
+            self.assertIn("Fresh cache-proof", re.sub(r"\x1b\[[0-9;]*m", "", warm.stderr))
             self.assertEqual(count.read_text(), "1")
             source.write_text("pub fn answer() -> u32 { 43 }\n")
             CACHE.restore_source_mtimes(root, manifest, [target])
