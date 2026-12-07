@@ -110,25 +110,29 @@ jobs:
     needs: contracts
     if: ${{ !cancelled() && needs.contracts.result != 'cancelled' }}
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 30
+    # Automatic validation runs on standard GitHub-hosted images, which are free
+    # for public repositories. They are smaller than the Blacksmith machines the
+    # manual package jobs keep using, so the timeouts are wider and the parallel
+    # job counts follow the runner cores instead of the eight-CPU budget.
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
         include:
           - label: linux-x64
-            os: blacksmith-16vcpu-ubuntu-2404
+            os: ubuntu-latest
             qt-host: linux
             qt-arch: linux_gcc_64
             target-arch: x64
-            parallel: "8"
+            parallel: "4"
           - label: windows-x64
-            os: blacksmith-16vcpu-windows-2025
+            os: windows-latest
             qt-host: windows
             qt-arch: win64_msvc2022_64
             target-arch: x64
-            parallel: "8"
+            parallel: "4"
           - label: macos-arm64
-            os: blacksmith-6vcpu-macos-15
+            os: macos-15
             qt-host: mac
             qt-arch: clang_64
             target-arch: arm64
@@ -151,6 +155,7 @@ jobs:
           qt-arch: ${{ matrix.qt-arch }}
           target-arch: ${{ matrix.target-arch }}
           parallel: ${{ matrix.parallel }}
+          linux-sticky-disk: "false"
 
   build:
     name: Manual packages

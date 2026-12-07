@@ -8,13 +8,19 @@ independent.
 
 ## Build runners
 
-`qt-ci` validation uses `blacksmith-16vcpu-ubuntu-2404` for Linux x64 and
-`blacksmith-16vcpu-windows-2025` for Windows x64. CMake and Cargo on those jobs
-are limited to eight jobs. macOS ARM64 validation uses `blacksmith-6vcpu-macos-15`
-and three jobs. Linux ARM64 and Windows ARM64 are not in that matrix.
+Everything that runs automatically uses a standard GitHub-hosted image:
+`ubuntu-latest` and `windows-latest` for the `qt-ci` checks, `macos-15` for the
+macOS ARM64 checks, and the same images for workflow linting, the packaging
+contracts, `decky`, `CodeQL` and `Verify`. GitHub does not bill a public
+repository for those runners, so the only cost of running off Blacksmith is
+wall-clock time on smaller machines. CMake and Cargo are therefore limited to
+four parallel jobs on Linux and Windows and three on macOS, and the check jobs
+allow 90 minutes. Linux ARM64 and Windows ARM64 are not in that matrix.
 
-Package builds and release candidates use 8-vCPU runners for Linux x64, Linux
-ARM64 (`blacksmith-8vcpu-ubuntu-2404-arm`), and both Windows architectures.
+Manual package builds and release candidates still use 8-vCPU Blacksmith runners
+for Linux x64, Linux ARM64 (`blacksmith-8vcpu-ubuntu-2404-arm`), and both Windows
+architectures, because they need cores and disk that the hosted images do not
+provide, and they only run when dispatched.
 Windows package and candidate jobs use Ninja Multi-Config and limit each Cargo
 invocation to four jobs. macOS package and candidate builds use
 `blacksmith-6vcpu-macos-15`.
@@ -47,10 +53,11 @@ dispatch input cannot select code that writes into the caller's cache scope.
 - Rust dependency/build caching and Qt SDK caching remain enabled.
 
 [Blacksmith's standard cache](https://docs.blacksmith.sh/blacksmith-caching/dependencies-actions)
-automatically accelerates upstream cache actions. There are no paid sticky
-disks or archived Blacksmith-specific action forks in this setup. Keep
-Blacksmith's branch-protected cache setting enabled, especially for release
-builds; this workflow does not change account settings.
+automatically accelerates upstream cache actions. The complete Rust build state
+is kept on a Blacksmith Sticky Disk only on Blacksmith runners; the automatic
+check jobs pass `linux-sticky-disk: "false"` and use `actions/cache` for the same
+directories instead. Keep Blacksmith's branch-protected cache setting enabled for
+the manual release builds; this workflow does not change account settings.
 
 ## Measuring the change
 

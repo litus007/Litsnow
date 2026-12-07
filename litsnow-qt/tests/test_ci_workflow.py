@@ -94,18 +94,18 @@ class CIWorkflowTest(unittest.TestCase):
         self.assertIn("    runs-on: ${{ matrix.os }}\n", checks)
         self.assertIn("      fail-fast: false\n", checks)
         self.assertIn("uses: ./.github/actions/qt-unit-tests", checks)
-        self.assertIn("os: blacksmith-16vcpu-windows-2025", checks)
-        self.assertIn("os: blacksmith-6vcpu-macos-15", checks)
+        self.assertIn("os: windows-latest", checks)
+        self.assertIn("os: macos-15", checks)
         self.assertNotIn("continue-on-error", checks)
 
-    def test_linux_and_windows_checks_use_sixteen_core_runners(self):
+    def test_linux_and_windows_checks_match_the_hosted_runner_cores(self):
         checks = jobs((WORKFLOWS / "qt-ci.yml").read_text())["checks"]
-        for label, runner in (("linux-x64", "blacksmith-16vcpu-ubuntu-2404"),
-                              ("windows-x64", "blacksmith-16vcpu-windows-2025")):
+        for label, runner in (("linux-x64", "ubuntu-latest"),
+                              ("windows-x64", "windows-latest")):
             with self.subTest(label=label):
                 entry = checks.split(f"          - label: {label}\n", 1)[1].split("          - label:", 1)[0]
                 self.assertIn(f"            os: {runner}\n", entry)
-                self.assertIn('            parallel: "8"\n', entry)
+                self.assertIn('            parallel: "4"\n', entry)
         self.assertNotIn("CARGO_BUILD_JOBS:", checks)
         action = (ROOT / ".github/actions/qt-unit-tests/action.yml").read_text()
         self.assertNotIn("CARGO_BUILD_JOBS:", action.split("    - name: Lint Rust", 1)[0])
@@ -148,7 +148,7 @@ class CIWorkflowTest(unittest.TestCase):
         checks = (ROOT / ".github/actions/qt-unit-tests/action.yml").read_text()
         entries = jobs(contracts)
         self.assertEqual(set(entries), {"contracts"})
-        self.assertIn("runs-on: blacksmith-2vcpu-ubuntu-2404", entries["contracts"])
+        self.assertIn("runs-on: ubuntu-latest", entries["contracts"])
         runner = (ROOT / ".github/scripts/run-native-checks.py").read_text()
         for forbidden in ("matrix:", "cpack ", "linuxdeploy", "--release",
                           "uses: ./.github/workflows/qt-build.yml"):
@@ -300,16 +300,23 @@ class CIWorkflowTest(unittest.TestCase):
         packages = (WORKFLOWS / "qt-build.yml").read_text()
         self.assertEqual(packages.count("--no-tests=error -LE interactive-desktop"), 2)
 
-    def test_general_purpose_runners_are_blacksmith(self):
+    def test_blacksmith_runners_are_confined_to_manual_workflows_and_jobs(self):
+        # The fork has no Blacksmith account, so everything that runs
+        # automatically uses a standard GitHub-hosted image, which is free for
+        # this public repository. Manual package, release and signing work keeps
+        # the larger Blacksmith machines; it only runs when it is dispatched.
+        hosted = {"ubuntu-latest", "windows-latest", "macos-15", "macos-15-intel"}
+        hosted_workflows = ("verify.yml", "qt-checks.yml", "decky.yml", "codeql.yml")
         for workflow in WORKFLOWS.glob("*.yml"):
             runners = re.findall(r"^\s+(?:runs-on|os|runner): (.+)$", workflow.read_text(), re.MULTILINE)
             for runner in runners:
                 with self.subTest(workflow=workflow.name, runner=runner):
-                    # The fork cannot reach Blacksmith runners at all, so the
-                    # lightweight verification workflow deliberately runs on a
-                    # standard GitHub-hosted image instead of staying queued.
-                    if workflow.name == "verify.yml":
-                        self.assertEqual(runner, "ubuntu-latest")
+                    if workflow.name in hosted_workflows:
+                        self.assertIn(runner.strip('"\''), hosted)
+                        continue
+                    # qt-ci mixes both: its check matrix is hosted and only the
+                    # dispatch-gated jobs below keep a Blacksmith machine.
+                    if runner.strip('"\'') in hosted:
                         continue
                     if runner == "macos-15-intel":
                         self.assertIn(workflow.name, ("qt-build.yml", "qt-release-candidate.yml"))
@@ -318,6 +325,15 @@ class CIWorkflowTest(unittest.TestCase):
                     self.assertTrue(
                         runner.startswith(("blacksmith-", "${{")),
                     )
+
+    def test_qt_ci_only_keeps_blacksmith_for_dispatch_gated_jobs(self):
+        entries = jobs((WORKFLOWS / "qt-ci.yml").read_text())
+        self.assertIn("    runs-on: ${{ matrix.os }}\n", entries["checks"])
+        for image in ("os: ubuntu-latest", "os: windows-latest", "os: macos-15"):
+            self.assertIn(image, entries["checks"])
+        for name in ("preflight", "sign-nightly", "publish-nightly"):
+            with self.subTest(job=name):
+                self.assertIn("    if: github.event_name == 'workflow_dispatch'", entries[name])
 
     def test_rust_caches_survive_job_renames_and_later_test_failures(self):
         for path in (ROOT / ".github/actions/qt-unit-tests/action.yml", WORKFLOWS / "qt-build.yml"):
@@ -329,6 +345,12 @@ class CIWorkflowTest(unittest.TestCase):
         action = (ROOT / ".github/actions/rust-build-cache/action.yml").read_text()
         self.assertIn("uses: useblacksmith/stickydisk@", action)
         self.assertIn("commit: ${{ steps.identity.outputs.save }}", action)
+        self.assertIn("if: runner.os == 'Linux' && inputs.linux-sticky-disk == 'true'", action)
+        self.assertIn("if: runner.os == 'Linux' && inputs.linux-sticky-disk != 'true'", action)
+        self.assertIn("key: ${{ steps.identity.outputs.disk-key }}-${{ github.sha }}", action)
+        self.assertIn("\n  linux-sticky-disk:\n", action)
+        self.assertIn("linux-sticky-disk: ${{ inputs.linux-sticky-disk }}",
+                      (ROOT / ".github/actions/qt-unit-tests/action.yml").read_text())
         self.assertIn("uses: actions/cache/restore@", action)
         self.assertIn("restore-keys: ${{ steps.identity.outputs.restore-keys }}", action)
         self.assertNotIn("Swatinem/rust-cache", action)

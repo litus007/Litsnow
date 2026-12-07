@@ -62,8 +62,11 @@ syntax checks, and the headless-compatible `ci-unit` Qt tests. The Qt check comp
 `litsnow-ci-unit-tests` target, not the application or the release streamer with
 bundled FFmpeg. Rust test binaries and the SDL3 test dependency still need compiling;
 Rust, Qt, and SDL caches reduce repeated work.
-General-purpose check and package jobs use Blacksmith runners. The isolated
-release-signing jobs run on `blacksmith-2vcpu-ubuntu-2404`.
+The automatic check jobs run on standard GitHub-hosted images
+(`ubuntu-latest`, `windows-latest`, `macos-15`), which are free for this public
+repository. Manual package and release jobs still use the larger Blacksmith
+runners, and the isolated release-signing jobs run on
+`blacksmith-2vcpu-ubuntu-2404`.
 
 The upstream Rust cache action automatically uses Blacksmith's colocated cache.
 Platform-specific shared keys survive job renames, and dependency caches are saved

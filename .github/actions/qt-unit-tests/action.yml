@@ -16,6 +16,10 @@ inputs:
   parallel:
     description: Maximum concurrent build jobs
     required: true
+  linux-sticky-disk:
+    description: Use a Blacksmith Sticky Disk for the Linux Rust cache; false on standard runners
+    required: false
+    default: "true"
 runs:
   using: composite
   steps:
@@ -118,6 +122,7 @@ runs:
       uses: ./.github/actions/rust-build-cache
       with:
         shared-key: qt-checks-${{ inputs.label }}
+        linux-sticky-disk: ${{ inputs.linux-sticky-disk }}
         workspaces: |
           native/litsnow-core -> target
           native/litsnow-streamer -> target

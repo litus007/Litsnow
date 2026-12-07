@@ -11,6 +11,10 @@ inputs:
     description: Allow saving on push or workflow_dispatch from dev/main only; false disables saving
     required: false
     default: ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/main') }}
+  linux-sticky-disk:
+    description: Mount the Linux cache on a Blacksmith Sticky Disk; false uses actions/cache on a standard runner
+    required: false
+    default: "true"
 runs:
   using: composite
   steps:
@@ -27,12 +31,19 @@ runs:
         sys.argv = ["rust-build-cache.py", "prepare"]
         runpy.run_path(".github/scripts/rust-build-cache.py", run_name="__main__")
     - name: Mount Linux Rust Sticky Disk
-      if: runner.os == 'Linux'
+      if: runner.os == 'Linux' && inputs.linux-sticky-disk == 'true'
       uses: useblacksmith/stickydisk@3f6be1451e3cad893b778bc93495c80452a5da26
       with:
         key: ${{ steps.identity.outputs.disk-key }}
         path: ${{ runner.temp }}/litsnow-rust-cache
         commit: ${{ steps.identity.outputs.save }}
+    - name: Mount Linux Rust cache
+      if: runner.os == 'Linux' && inputs.linux-sticky-disk != 'true'
+      uses: actions/cache@v4
+      with:
+        path: ${{ runner.temp }}/litsnow-rust-cache
+        key: ${{ steps.identity.outputs.disk-key }}-${{ github.sha }}
+        restore-keys: ${{ steps.identity.outputs.disk-key }}-
     - name: Hydrate Rust targets and verified source timestamps
       if: runner.os == 'Linux'
       shell: python
