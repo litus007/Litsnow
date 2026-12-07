@@ -1,6 +1,6 @@
 # macOS AWDL helper
 
-Lits now can keep `awdl0` down during streaming through an optional root LaunchDaemon.
+Litsnow can keep `awdl0` down during streaming through an optional root LaunchDaemon.
 The setting is off by default. Installing the helper requires administrator approval,
 and installing it does not itself start suppression. Setup and streaming remain
 available when the helper is absent or fails.
@@ -40,7 +40,7 @@ The service remains idle without an authorized lease.
 The app can be user-owned, including a Finder drag-and-drop installation.
 Hash verification prevents a changed snapshot from being installed after approval.
 It does not authenticate the app's publisher. The administrator approves the helper
-bytes selected by the running app, so install only from a copy of Lits now you trust.
+bytes selected by the running app, so install only from a copy of Litsnow you trust.
 The installed paths and their parent directories must remain root-owned, non-symlink,
 and non-group-writable and non-world-writable. The installer rejects unsafe destinations.
 It uses fixed system command paths and starts its installer shell with an empty
@@ -129,11 +129,11 @@ Peer-user authentication is not application authentication. Another process runn
 as the current console user can request suppression. This can disrupt Continuity,
 but does not provide an arbitrary root command. Ad-hoc support makes a stable
 Developer ID client requirement unavailable. Treat the installed helper as a
-user-approved system-wide capability, not as a private channel available only to Lits now.
+user-approved system-wide capability, not as a private channel available only to Litsnow.
 
 ## Diagnose recovery
 
-End every Lits now session before troubleshooting. Inspect the daemon and interface:
+End every Litsnow session before troubleshooting. Inspect the daemon and interface:
 
 ```sh
 	sudo /bin/launchctl print system/io.github.litus007.Litsnow.awdl
@@ -152,7 +152,7 @@ restart the installed service so it can retry recovery before taking new leases:
 If recovery still fails, keep the journal and the installed service. Do not run a
 blanket `ifconfig awdl0 up` command on a Mac where the interface was already down.
 Manual restoration needs an administrator to confirm the saved state and the cause
-of failure. After restoration succeeds, retry uninstall through Lits now.
+of failure. After restoration succeeds, retry uninstall through Litsnow.
 
 See [macOS AWDL acceptance](qt-acceptance.md#macos-awdl-helper) for the real-device
 checks required before shipping this helper.

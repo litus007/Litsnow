@@ -1,4 +1,4 @@
-# Lits now H.264 DPB patch
+# Litsnow H.264 DPB patch
 
 This directory vendors `cros-codecs-extended` 0.0.5-extended.2 from crates.io,
 with its BSD-3-Clause license and copyright headers retained. The release archive
@@ -9,7 +9,7 @@ Its source revision is `ca09c57e3c909f4c9a7b5bbd4879452a45053050` in
 The copied `Cargo.toml`, `LICENSE`, `README.md`, `rustfmt.toml`, `examples/`, and
 `src/` match the release, except for `src/codec/h264/dpb.rs` and
 `src/decoder/stateless/h264.rs`. Cargo registry bookkeeping and unrelated build
-metadata are not vendored. Lits now adds this note and a build-artifact ignore file.
+metadata are not vendored. Litsnow adds this note and a build-artifact ignore file.
 
 ## Local changes
 
@@ -37,14 +37,14 @@ Three safety changes accompany the upstream logic:
   bumpable picture after early output, causing the next storage operation to fail.
 
 The existing one-picture lookahead for identifying slice boundaries is unchanged.
-No Lits now VA-API submission, Annex-B parsing, surface ownership, or device code
+No Litsnow VA-API submission, Annex-B parsing, surface ownership, or device code
 is changed.
 
 ## Verification
 
 Run the dependency's parser and DPB unit tests without backend features. Its
 upstream backend unit-test helpers do not implement the current backend traits;
-Lits now does not repair those unrelated helpers in this patch.
+Litsnow does not repair those unrelated helpers in this patch.
 
 ```sh
 CARGO_TARGET_DIR="$HOME/.capy/work/litsnow-cros-tests" \
@@ -71,6 +71,6 @@ references, gap pictures, non-reference cleanup, and incomplete field pairs.
 `VaapiBackend::new` created its placeholder VAContext at 16x16. Mesa radeonsi
 (AMD VCN, e.g. Renoir/Cezanne) rejects H.264 decode contexts below 64x64 with
 `VA_STATUS_ERROR_RESOLUTION_NOT_SUPPORTED`, so the constructor panicked and
-Lits now's capability probe reported VA-API as unavailable on those GPUs. The
+Litsnow's capability probe reported VA-API as unavailable on those GPUs. The
 placeholder is replaced by `new_sequence` once the SPS arrives, so its size is
-arbitrary; it is now `INITIAL_CONTEXT_SIZE` (64), which Lits now's probe shares.
+arbitrary; it is now `INITIAL_CONTEXT_SIZE` (64), which Litsnow's probe shares.

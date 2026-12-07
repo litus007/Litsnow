@@ -1,15 +1,15 @@
-# El mòbil com a mando virtual per a Lits now
+# El mòbil com a mando virtual per a Litsnow
 
 Pregunta: pot l'aplicació (Android) fer de mando virtual per a l'aplicació d'escriptori,
 per tenir mandos virtuals amb què jugar als jocs de GeForce NOW?
 
 **Resposta curta: sí, és viable i encaixa bé a l'arquitectura actual, però no és un
-«mando Bluetooth»: és un dispositiu d'entrada propi d'Lits now.** A sota hi ha el perquè
+«mando Bluetooth»: és un dispositiu d'entrada propi de Litsnow.** A sota hi ha el perquè
 tècnic, les tres maneres de fer-ho i el que recomano.
 
 ## 1. Per què és viable
 
-Lits now ja té exactament la peça que cal: `ControllerInput` descobreix mandos amb **SDL3**,
+Litsnow ja té exactament la peça que cal: `ControllerInput` descobreix mandos amb **SDL3**,
 en llegeix l'estat i l'envia al reproductor natiu, que serialitza un **esdeveniment de
 mando de 38 bytes** i el transporta pel canal d'entrada parcialment fiable de NVST
 (vegeu `docs/native-gamepad-input.md`). El protocol admet **quatre caselles de mando**
@@ -31,7 +31,7 @@ L'app d'escriptori crea un mando Xbox 360 virtual amb ViGEmBus i el telèfon env
 per la xarxa local.
 
 - **Avantatges:** el mando virtual és visible per a *qualsevol* joc del PC, no només per a
-  Lits now; ecosistema madur.
+  Litsnow; ecosistema madur.
 - **Inconvenients:** controlador de kernel de tercers (instal·lació, signatura, permisos
   d'administrador), només Windows, i un mando global pot interferir amb altres
   aplicacions. Afegeix una dependència pesada a un client que avui no en té cap.
@@ -39,15 +39,15 @@ per la xarxa local.
 ### Opció B — Mando virtual SDL dins del procés (recomanada)
 
 SDL 3 permet crear un mando virtual dins del mateix procés
-(`SDL_AttachVirtualJoystick`). Lits now ja enllaça SDL3 per als mandos físics, així que el
+(`SDL_AttachVirtualJoystick`). Litsnow ja enllaça SDL3 per als mandos físics, així que el
 mando del telèfon apareixeria a `ControllerInput` com un mando més, amb el seu nom
 («Telèfon de la Marta»), la seva bateria i la seva casella.
 
 - **Avantatges:** cap controlador de tercers, cap permís d'administrador, multiplataforma
-  (Windows, Linux, macOS amb el mateix codi), aïllat dins d'Lits now, i reutilitza
+  (Windows, Linux, macOS amb el mateix codi), aïllat dins de Litsnow, i reutilitza
   íntegrament el camí d'entrada existent. El mando és invisible per a la resta del sistema,
   que és exactament el que volem.
-- **Inconvenients:** només serveix per a Lits now. Si algun dia es vol un mando virtual
+- **Inconvenients:** només serveix per a Litsnow. Si algun dia es vol un mando virtual
   global, caldrà l'opció A a Windows i una altra solució a Linux (uinput).
 
 ### Opció C — Enviar l'estat directament al streamer
@@ -62,7 +62,7 @@ Saltar-se SDL i construir l'esdeveniment de 38 bytes al costat del telèfon o al
 ## 3. Disseny recomanat (opció B)
 
 ```
-[App Android]  --UDP (estat 60-125 Hz)-->  [Lits now Qt: servidor local]
+[App Android]  --UDP (estat 60-125 Hz)-->  [Litsnow Qt: servidor local]
    ^   |                                          |
    |   +-- haptics (rumble) <---------------------+
    |                                              v
@@ -109,7 +109,7 @@ Detalls que decideixen si això es nota o no:
 | Sensació «sense mando» | Mitjà | Haptics, botons grans, zona morta configurable, vibració en prémer |
 | Bateria del telèfon | Mitjà | Enviar només canvis d'estat i aturar la pantalla quan no es toca |
 | Duplicació de codi d'entrada | Mitjà | No tocar NVST: injectar a SDL i deixar que el camí existent faci la feina |
-| Només funciona amb Lits now | Baix | És l'objectiu; si cal mando global, opció A a Windows |
+| Només funciona amb Litsnow | Baix | És l'objectiu; si cal mando global, opció A a Windows |
 
 ## 5. Esforç estimat
 
@@ -122,13 +122,13 @@ Detalls que decideixen si això es nota o no:
 
 ## 6. Conclusió
 
-Sí, l'app pot ser un mando virtual per a Lits now, i és una de les extensions amb millor
+Sí, l'app pot ser un mando virtual per a Litsnow, i és una de les extensions amb millor
 relació entre esforç i valor de tot el projecte: no necessita permisos especials, no depèn
 de NVIDIA, funciona igual a Windows, Linux i macOS i reutilitza el camí d'entrada que ja
 existeix.
 
 El que **no** és: no substitueix un client Android de GeForce NOW i no dona un mando a
-jocs fora d'Lits now (tret que s'accepti la dependència de ViGEmBus a Windows).
+jocs fora de Litsnow (tret que s'accepti la dependència de ViGEmBus a Windows).
 
 Següent pas concret, si es vol tirar endavant: una prova de concepte de dues setmanes amb
 un botó, un estic i un pad direccional enviats per UDP des d'un telèfon al PC, injectats

@@ -63,11 +63,11 @@ Each release contains twelve packages with distinct version/platform/architectur
   Extract the entire archive, then launch `bin/Litsnow.exe`. Windows may display SmartScreen or
   unknown-publisher warnings.
 - `Litsnow-Qt-<version>-Windows-x64-setup.exe` and `...-Windows-arm64-setup.exe` install that
-  same portable layout into `%LOCALAPPDATA%\Lits now`. They do not register a Windows Installer
+  same portable layout into `%LOCALAPPDATA%\Litsnow`. They do not register a Windows Installer
   product.
 - Windows `.msi` installers are no longer published. An existing MSI installation cannot update
-  itself. Run setup.exe once: it finds the registered Lits now MSI product and offers to uninstall
-  it before installing into `%LOCALAPPDATA%\Lits now`. Settings in `%APPDATA%\Lits now` are kept.
+  itself. Run setup.exe once: it finds the registered Litsnow MSI product and offers to uninstall
+  it before installing into `%LOCALAPPDATA%\Litsnow`. Settings in `%APPDATA%\Litsnow` are kept.
 - `Litsnow-Qt-<version>-Linux-x64.AppImage` and `...-Linux-arm64.AppImage` are the recommended
   portable Linux downloads. Make the downloaded file executable before starting it.
 - `Litsnow-Qt-<version>-Linux-x64.deb` and `...-Linux-arm64.deb` bundle the AppImage's deployed
@@ -79,7 +79,7 @@ Each release contains twelve packages with distinct version/platform/architectur
   correctly supersedes it.
 - `Litsnow-Qt-<version>-Darwin-arm64.dmg` contains the Apple Silicon application for macOS 13+.
   Intel Macs use `Litsnow-Qt-<version>-Darwin-x64.dmg`. These are separate native packages, not universal binaries.
-  Open the disk image and drag Lits now into Applications.
+  Open the disk image and drag Litsnow into Applications.
   Gatekeeper can block this non-notarized application. After checking the release and download,
   use the explicit **Open Anyway** confirmation in **System Settings → Privacy & Security** if
   macOS offers it. Do not disable Gatekeeper globally. CI also retains a separate macOS ZIP for
@@ -127,9 +127,9 @@ Inventories, Ed25519 manifests, and release checksums include both sidecars. Con
 must keep the `.zsync` and AppImage siblings together on the GitHub release.
 
 AppImageUpdate and compatible external tools can use these sidecars for delta downloads.
-Lits now's built-in updater still downloads the complete AppImage and verifies its pinned
+Litsnow's built-in updater still downloads the complete AppImage and verifies its pinned
 Ed25519 manifest; this change does not add in-app delta downloads. External tools do not
-automatically verify Lits now's Ed25519 manifests. Their transport/integrity checks are a
+automatically verify Litsnow's Ed25519 manifests. Their transport/integrity checks are a
 separate trust boundary and do not replace the built-in updater's authentication policy.
 
 ### Built-in updates

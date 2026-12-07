@@ -1,6 +1,6 @@
-# Lits now Qt shell
+# Litsnow Qt shell
 
-The supported Lits now Qt Quick/QML desktop application. It targets Qt 6.8
+The supported Litsnow Qt Quick/QML desktop application. It targets Qt 6.8
 or newer and uses SDL3 for controller input. A bundled Rust process owns settings
 and is the start of the shell-neutral application core. See
 `docs/qt-migration.md` for the migration history and remaining release checklist.
@@ -15,7 +15,7 @@ On a Windows hybrid laptop, Stream settings → Graphics processor lists each GP
 hardware decode codecs. Automatic uses the first high-performance adapter that
 can decode, so a discrete GPU without a decoder does not hide the integrated GPU.
 
-On Linux Wayland with Vulkan, Lits now owns the title bar and resize edges. Startup
+On Linux Wayland with Vulkan, Litsnow owns the title bar and resize edges. Startup
 sets `Qt::FramelessWindowHint` before creating the native surface, so Qt does not
 negotiate compositor decorations. This avoids duplicate or missing controls when
 the compositor changes its preferred decoration mode. Other graphics backends
@@ -23,7 +23,7 @@ and window systems keep their native decoration behavior.
 
 ## Graceful quit requests
 
-`litsnow-qt --request-quit` contacts the running instance for the same user and application-data scope. It does not start a window or a core process and does not require a display connection. Pass this flag by itself, through the same installed executable or Flatpak launcher used to start Lits now.
+`litsnow-qt --request-quit` contacts the running instance for the same user and application-data scope. It does not start a window or a core process and does not require a display connection. Pass this flag by itself, through the same installed executable or Flatpak launcher used to start Litsnow.
 
 The running Qt window asks for confirmation even when idle quit confirmation is disabled. Confirming ends the cloud session and waits for native recording finalization before closing. Normal window-close behavior remains disconnect-only. The command returns `0` and prints `litsnow-quit-complete` only after the confirmed session shutdown and application teardown complete, `2` when the user cancels, and `1` for an unavailable endpoint, a busy request, disconnect, or the 120-second deadline. Callers must check the completion marker as well as the exit code because older releases ignore the flag. A failed request never authorizes process termination.
 
@@ -333,7 +333,7 @@ service on the build host or the user's Mac.
 
 AWDL suppression during streaming is opt-in and off by default. Installing the
 helper requires a separate administrator approval. The helper keeps `awdl0` down
-while Lits now holds a streaming lease, then restores the state it changed when
+while Litsnow holds a streaming lease, then restores the state it changed when
 the last lease ends. AirDrop, AirPlay, Sidecar, Universal Control, and other
 Continuity features can stop working for all users while suppression is active.
 See [the macOS AWDL helper contract](../docs/macos-awdl-helper.md) for installation
@@ -347,7 +347,7 @@ unlocks the pointer; server cursor notifications do not override that choice unt
 the session resets. Unlocked absolute mode deliberately allows the pointer to leave
 the window. Opening input-blocking overlays, switching applications, hiding the
 window, or ending the session releases native capture and restores the Mac cursor.
-While the seat still composites its cursor at startup, Lits now hides the local
+While the seat still composites its cursor at startup, Litsnow hides the local
 cursor over the active video to avoid displaying both.
 
 Run `ctest --test-dir build/litsnow-qt --output-on-failure -R 'macpointer|streamvideo-tests'`
@@ -376,7 +376,7 @@ not replace the wizard while its settings are being saved. No payment or diagnos
 upload happens during onboarding.
 
 To repeat setup, open **Settings → About → Replay onboarding** at the bottom of
-the page, then confirm **Restart and replay**. Lits now saves only
+the page, then confirm **Restart and replay**. Litsnow saves only
 `onboardingCompleted=false` before restarting; other preferences and saved accounts
 are kept. End an active or starting stream first. A failed save leaves the app open
 and allows retrying. The replacement process starts after the old window, core,
@@ -389,7 +389,7 @@ remain scrollable, including keyboard focus inside the expanded resolution picke
 
 On macOS, the Network check offers the optional AWDL helper described above.
 Leaving suppression off, declining administrator approval, or having no helper
-does not block setup or streaming. Lits now never saves administrator credentials.
+does not block setup or streaming. Litsnow never saves administrator credentials.
 An interface-down reading is not proof of zero AWDL radio traffic or a guaranteed
 fix for streaming stutter.
 
@@ -532,7 +532,7 @@ matching its non-mipmapped textures. This avoids implicit texture derivatives in
 loops, which can make the Windows shader compiler unroll the search and stall. Synthesis
 checks each direction against the full-resolution source pair, so a reliable direction can supply
 a region when the other fails.
-Unreliable regions and detected scene cuts use the actual current image. Lits now's overlays
+Unreliable regions and detected scene cuts use the actual current image. Litsnow's overlays
 are composed afterward on the existing video surface. There is no CPU image readback, separate
 presenter, neural model, or additional runtime dependency in the motion engine. The Off path
 allocates no interpolation resources. Source frame identifiers, protocol feedback, audio, and source-stream recording are
@@ -705,7 +705,7 @@ Settings → Audio contains two independent, default-off background options.
 **Mute when out of focus** silences local playback while another app is active and
 restores it on return. It does not pause video, microphone capture, or recording.
 **Background stream reminder** requests taskbar or dock attention every five minutes
-while a session is streaming in the background. Returning to Lits now, ending the
+while a session is streaming in the background. Returning to Litsnow, ending the
 stream, or disabling the option stops the timer. Desktop support determines how
 the attention request appears; this is not an AFK-timeout warning or anti-AFK control.
 
@@ -767,7 +767,7 @@ The desktop controller rows and source picker use SDL's reported device name and
 for PlayStation (PS3/PS4/PS5) and Xbox (360/One-family) logos. Unknown devices keep
 the generic gamepad icon. This ignores button-layout mapping overrides, but a
 remapper that exposes only a virtual Xbox device can still hide the physical pad's
-identity; Lits now does not guess its brand from the name.
+identity; Litsnow does not guess its brand from the name.
 
 Battery status uses [`SDL_GetGamepadPowerInfo`](https://wiki.libsdl.org/SDL3/SDL_GetGamepadPowerInfo)
 on the existing SDL handle, refreshed every two seconds without a second HID reader.

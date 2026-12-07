@@ -106,7 +106,7 @@ QtObject {
         app.bugReportNoticeAllowed = true
         const notice = namedChild(host, "desktopBugReportNotice")
         check(notice !== null && notice.opened, "the first sign-in notice did not open")
-        check(findText(notice, "Help fix Lits now faster") !== null, "the notice title is missing")
+        check(findText(notice, "Help fix Litsnow faster") !== null, "the notice title is missing")
 
         namedChild(notice, "bugReportNoticeTurnOff").clicked()
         const write = client.requests.filter(item => item.method === "settings.set").pop()

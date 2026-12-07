@@ -15,7 +15,7 @@
   #error Compile with /DDestinationConflictMessage from locales/en.json
 #endif
 
-#define AppName "Lits now"
+#define AppName "Litsnow"
 #define AppExeName "Litsnow.exe"
 #define AppPublisher "litus007"
 #define StableUpgradeCode "{6E81F7AE-B19D-4E87-A94A-2B2F01EBF762}"

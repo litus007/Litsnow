@@ -1,4 +1,4 @@
-# Compilar Lits now per a Windows i Android
+# Compilar Litsnow per a Windows i Android
 
 ## 1. Per a Windows (aplicació d'escriptori Qt)
 

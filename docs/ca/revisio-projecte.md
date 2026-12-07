@@ -1,11 +1,11 @@
-# Revisió del projecte Lits now
+# Revisió del projecte Litsnow
 
 Aquest document recull la revisió feta sobre la branca `main` (commit `f9f59c8`) i els
 canvis aplicats en aquesta còpia de treball.
 
 ## 1. Què és i com està organitzat
 
-Lits now és un client de GeForce NOW dividit en tres peces:
+Litsnow és un client de GeForce NOW dividit en tres peces:
 
 | Peça | Tecnologia | Responsabilitat |
 | --- | --- | --- |

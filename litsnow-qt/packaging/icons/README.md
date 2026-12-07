@@ -20,7 +20,7 @@ the macOS 13 deployment toolchain.
 ```sh
 mkdir -p build/macos-icon
 xcrun actool --compile build/macos-icon --platform macosx --target-device mac \
-  --minimum-deployment-target 13.0 --app-icon Lits now \
+  --minimum-deployment-target 13.0 --app-icon Litsnow \
   --output-partial-info-plist build/macos-icon/IconInfo.plist \
   litsnow-qt/packaging/icons/Litsnow.icon
 cp build/macos-icon/Assets.car litsnow-qt/packaging/icons/Assets.car

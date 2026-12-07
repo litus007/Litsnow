@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
-Name=Lits now
+Name=Litsnow
 Comment=Controller-first GeForce NOW client
 Exec=litsnow-qt %U
 Icon=io.github.litus007.Litsnow

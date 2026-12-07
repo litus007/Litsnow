@@ -1,4 +1,4 @@
-# Copilot instructions for Lits now
+# Copilot instructions for Litsnow
 
 Follow the repository's `AGENTS.md` for architecture, ownership, testing and localization rules.
 

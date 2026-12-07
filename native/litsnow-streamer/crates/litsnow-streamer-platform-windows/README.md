@@ -1,4 +1,4 @@
-# Lits now Windows media backend
+# Litsnow Windows media backend
 
 This isolated crate provides the Windows media end of the native streamer. It accepts complete
 H.264, HEVC/H.265, or AV1 access units and interleaved `f32` PCM that has already been decoded from
@@ -129,7 +129,7 @@ MFT, actual decoded texture, and converter is authoritative; neither old documen
 a GPU model name alone establishes support. Unsupported combinations report their failure stage.
 AV1 4:4:4 and HDR 4:4:4 are not advertised. No alternative FFmpeg or NVDEC decoder is bundled.
 
-When Qt disables H.265, `%APPDATA%\Lits now\diagnostics\native-streamer.log` records
+When Qt disables H.265, `%APPDATA%\Litsnow\diagnostics\native-streamer.log` records
 `Windows hardware decoder probe failed` with `codec=H.265` and the decoder error, even if H.264
 remains available. `LITSNOW_DATA_DIR` overrides the data directory. Configuration failures include
 the MFT name and activation, D3D manager, or input-type stage where applicable.

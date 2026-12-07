@@ -2,19 +2,19 @@
 
 ## Overview
 
-Both clients decode HEVC or H.264 on Windows with D3D11 and present with a tearing-allowed flip swapchain. Official GFN on this machine ran 10-bit HEVC at 2560×1440@120 for about 76 minutes. Lits now's native CloudMatch path requests the saved color depth/chroma and validates it against local decode before the seat is created.
+Both clients decode HEVC or H.264 on Windows with D3D11 and present with a tearing-allowed flip swapchain. Official GFN on this machine ran 10-bit HEVC at 2560×1440@120 for about 76 minutes. Litsnow's native CloudMatch path requests the saved color depth/chroma and validates it against local decode before the seat is created.
 
-Recovery uses bounded NACK retries, reference-picture invalidation, and IDR requests in both clients. Lits now sends `0x301` for lost sender frame ranges and withholds dependent pictures until a recovery frame arrives. Its 250 ms IDR backstop is a local policy, not a verified GFN timeout.
+Recovery uses bounded NACK retries, reference-picture invalidation, and IDR requests in both clients. Litsnow sends `0x301` for lost sender frame ranges and withholds dependent pictures until a recovery frame arrives. Its 250 ms IDR backstop is a local policy, not a verified GFN timeout.
 
-If you stream on Lits now today, you get the official two-socket video path with a narrower color SKU and a simpler recovery ladder.
+If you stream on Litsnow today, you get the official two-socket video path with a narrower color SKU and a simpler recovery ladder.
 
 ## Key concepts
 
-**Mjolnir.** The dedicated UDP socket that carries video SRTP. Official and Lits now both prefer client port 49005. Video does not ride the ICE bundle. ANNOUNCE sets `rtcVideoOnNativeBundle:0`.
+**Mjolnir.** The dedicated UDP socket that carries video SRTP. Official and Litsnow both prefer client port 49005. Video does not ride the ICE bundle. ANNOUNCE sets `rtcVideoOnNativeBundle:0`.
 
-**GS extension `0x4753`.** Each video RTP packet carries a 16-byte GameStream header with SOF, EOF, frame index, and FEC coordinates. Lits now parses this in `NvstVideoReceiver` (`nvst.rs`).
+**GS extension `0x4753`.** Each video RTP packet carries a 16-byte GameStream header with SOF, EOF, frame index, and FEC coordinates. Litsnow parses this in `NvstVideoReceiver` (`nvst.rs`).
 
-**ANNOUNCE vs `MediaStreamConfig`.** CloudMatch and RTSP tell the server what to encode. `media_stream_config` tells the local decoder what to expect. Those two defaults disagree in Lits now. ANNOUNCE uses 75 Mbps when `maxBitrateMbps` is missing. Decode config uses 10 Mbps.
+**ANNOUNCE vs `MediaStreamConfig`.** CloudMatch and RTSP tell the server what to encode. `media_stream_config` tells the local decoder what to expect. Those two defaults disagree in Litsnow. ANNOUNCE uses 75 Mbps when `maxBitrateMbps` is missing. Decode config uses 10 Mbps.
 
 **Class-preserving fallback.** After a fatal D3D device loss, H.264 can leave Media Foundation for bundled OpenH264 plus SDL. HEVC and AV1 stay on Media Foundation and switch to a software MFT.
 
@@ -38,11 +38,11 @@ Desktop AUTO FPS writes `0`. Core resolves the request through `frame_rate::requ
 
 `LITSNOW_NATIVE_VIDEO_BACKEND` comes from `nativeVideoBackend` and `decoderPreference`. Auto prefers D3D12 for H.264 and H.265 when the probe succeeds. AV1 auto stays on D3D11 because D3D11-on-12 would flush every frame.
 
-`saveBandwidth` selects the NVIDIA `dynamicStreamingMode` policy announced at RTSP ANNOUNCE time. The official shared settings schema defines `0` off/do-not-adjust, `1` prefer-FPS, `2` prefer-resolution, and `3` on. The official client never sends this policy to CloudMatch — it exists only as the `x-nv-vqos` ANNOUNCE value resolved from live settings — and Lits now matches that: `1` (prefer-FPS) when the toggle is on, matching the official Data Saver, Balanced, and Competitive profiles, else `0`. A server-finalized policy in the negotiated profile, when present, still wins over the live setting.
+`saveBandwidth` selects the NVIDIA `dynamicStreamingMode` policy announced at RTSP ANNOUNCE time. The official shared settings schema defines `0` off/do-not-adjust, `1` prefer-FPS, `2` prefer-resolution, and `3` on. The official client never sends this policy to CloudMatch — it exists only as the `x-nv-vqos` ANNOUNCE value resolved from live settings — and Litsnow matches that: `1` (prefer-FPS) when the toggle is on, matching the official Data Saver, Balanced, and Competitive profiles, else `0`. A server-finalized policy in the negotiated profile, when present, still wins over the live setting.
 
 The negotiated value, when the server reports one, is resolved from the session's own feature bag (finalized overrides the requested echo, out-of-range falls back to unreported). Toggling the setting mid-session cannot change the wire policy of the running session; it applies at the next ANNOUNCE.
 
-At the streamer, ANNOUNCE sends `x-nv-vqos[0].dynamicStreamingMode` with that policy and `x-nv-vqos[0].dfc.adjustResAndFps` as the binary enable that follows it (`1` whenever the policy is non-zero). `x-nv-vqos[0].drc.enable` and the `resControl` attributes keep their existing values: `drc` is the separate bitrate axis, and the `resControl` attributes are not emitted by Lits now at all, so omitting them inherits the streamer default rather than overriding it.
+At the streamer, ANNOUNCE sends `x-nv-vqos[0].dynamicStreamingMode` with that policy and `x-nv-vqos[0].dfc.adjustResAndFps` as the binary enable that follows it (`1` whenever the policy is non-zero). `x-nv-vqos[0].drc.enable` and the `resControl` attributes keep their existing values: `drc` is the separate bitrate axis, and the `resControl` attributes are not emitted by Litsnow at all, so omitting them inherits the streamer default rather than overriding it.
 
 Midstream adaptation is handled locally: the decoder reports a format change, the Linux session adopts the new format and emits `BackendEvent::FormatChanged`, and `LinuxFrameProducer::ensure_slot` reallocates the Vulkan output image and framebuffer for the new dimensions.
 
@@ -56,12 +56,12 @@ Official persist on this machine (`sharedstorage.json` `customProfile`):
 - `vSync: 0`, `reflex: true`, `cloudGsync: false`
 - `dynamicStreamingMode: 0`
 
-Official also has named profiles, AI prefilter, HUD sharpness, and upscaling. Lits now does not send those on native create.
+Official also has named profiles, AI prefilter, HUD sharpness, and upscaling. Litsnow does not send those on native create.
 
-## How Lits now plays video
+## How Litsnow plays video
 
 1. Prefer NVST. Reserve Mjolnir then bundle+1. The child owns RTSPS.
-2. ANNOUNCE viewport, fps, bitrate, NACK, FEC 20–35%, packet size 1280 (Lits now reduces it for the video route's interface MTU only when that route uses a detected VPN).
+2. ANNOUNCE viewport, fps, bitrate, NACK, FEC 20–35%, packet size 1280 (Litsnow reduces it for the video route's interface MTU only when that route uses a detected VPN).
 3. `NvstVideoReceiver` unprotects SRTP, reorders up to 1024 packets, waits up to 52 ms for a gap, NACKs, and assembles access units from the GS header. Socket timer polls drain expired reorder/FEC gaps even when no further packet arrives.
 4. Keyframe rules. H.264 NAL type 5. H.265 IRAP 16–21. AV1 SOF header byte `[3]==2`.
 5. `MediaSink` encoded video queue capacity 2. Overflow marks desync and requests a keyframe. Windows MF overflow uses `push_or_clear_on_overflow`, which dumps the whole reference chain.
@@ -91,7 +91,7 @@ UI window starts with vsync on. Streaming immediately sets vsync 0 and `DXGI_PRE
 
 ### Official GFN, this session
 
-1. NACK first. Same envelope Lits now advertises.
+1. NACK first. Same envelope Litsnow advertises.
 2. Decode queue overflow, cap 30 then 40. Complete flush, skip remaining frames, `Sent IDR request for stream 0`.
 3. QoS drops a P-frame. `Sent invalidation request` for that frame range.
 4. Next I-frame clears invalidations. `Stream[0]: recovered`.
@@ -100,7 +100,7 @@ UI window starts with vsync on. Streaming immediately sets vsync 0 and `DXGI_PRE
 
 Intra-refresh is advertised supported and then `enableIntraRefresh: 0`. Recovery is IDR plus invalidation.
 
-### Lits now
+### Litsnow
 
 | Trigger | What happens |
 |---|---|

@@ -1,7 +1,7 @@
 {
   "name": "litsnow-workspace",
   "private": true,
-  "description": "Lits now Qt/native desktop workspace and repository tooling",
+  "description": "Litsnow Qt/native desktop workspace and repository tooling",
   "engines": {
     "node": ">=22.22.0"
   },

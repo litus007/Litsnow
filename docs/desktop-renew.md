@@ -1,6 +1,6 @@
 # Desktop Renew implementation
 
-Reference: Paper **Lits now Socket → Desktop Renew**. Settings layout and SVG
+Reference: Paper **Litsnow Socket → Desktop Renew**. Settings layout and SVG
 paths were transcribed from the inline-style export; `desktop-renew.jpg` is the
 background artwork exported from that file. Store logos keep their existing
 brand artwork (see `litsnow-qt/res/icons/STORE-ICON-SOURCES.md`).
@@ -164,7 +164,7 @@ pagination resume, stale replies and account invalidation. The live desktop
 loaded all 5,967 games, navigated to Library and back, and issued zero additional
 catalog requests. All 115 Qt tests, 93 Rust core/workspace tests and the
 891-key localization check passed. Compact appearance fixtures should include
-`--allow-multiple-instances` when another Lits now window is running.
+`--allow-multiple-instances` when another Litsnow window is running.
 
 At narrow widths, footer shortcuts use their compact style and secondary status
 text hides when it would collide with them.

@@ -1,4 +1,4 @@
-# Lits now shell/core protocol
+# Litsnow shell/core protocol
 
 The Qt shell and Rust application core communicate over newline-delimited UTF-8
 JSON on inherited standard input/output. Standard error is reserved for redacted
@@ -608,7 +608,7 @@ and artwork only near the viewport, using the section's local category ID
 
 `communityProxy.provision` provisions the optional session proxy through the
 `http(s)` origin in the `LITSNOW_PROXY_PROVISION_URL` environment variable read
-when the core starts. Lits now ships no provisioner, so with that variable unset
+when the core starts. Litsnow ships no provisioner, so with that variable unset
 or not an `http(s)` origin the method fails with `community_proxy_disabled` and
 makes no request. A configured provisioner answers with `proxyUrl`, an `http`
 URL that carries credentials and has no path, query or fragment.
@@ -636,7 +636,7 @@ existing scope and termination semantics.
 `telemetry.sync` and the `optInTelemetry` capability. The core owns every
 network call: reports go to `POST {base}/v1/reports` and usage events to
 `POST {base}/v1/events`, where `base` is the `http(s)` origin in the
-`LITSNOW_REPORTS_API` environment variable read when the core starts. Lits now
+`LITSNOW_REPORTS_API` environment variable read when the core starts. Litsnow
 ships no collector, so with that variable unset reporting is disabled: the core
 sends no report or usage event, keeps no spool, and `feedback.submit` and
 `bug_report.submit` fail with `reporting_disabled`. Set `LITSNOW_REPORTS_API` to
@@ -644,7 +644,7 @@ a collector you operate to turn reporting on.
 
 One setting, `automaticBugReports` (`unset`, `enabled`, `disabled`), labelled
 "Usage & bug reports", gates automatic reports and usage events. `unset` means
-the notice has not been answered and is treated as enabled while Lits now is
+the notice has not been answered and is treated as enabled while Litsnow is
 experimental. Loading settings migrates the legacy `errorReportingConsent`:
 `denied` together with `unset` becomes `disabled`; the legacy key is otherwise
 inert. `settings.set` for `automaticBugReports` accepts an optional `source`

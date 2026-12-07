@@ -2,7 +2,7 @@
 
 The DMG uses the approved [Paper design A](https://app.paper.design/file/01M5SKRE8ET2F3B1KZCSS4YCZ2).
 The background contains instructional text, the mint arrow, and filename backings. Finder supplies the real
-Lits now app icon, Applications alias, labels, and window chrome.
+Litsnow app icon, Applications alias, labels, and window chrome.
 Rounded neutral backings, centered on the label text, keep Finder's filenames readable with either black or white
 native label text; the app and folder remain normal draggable Finder items.
 

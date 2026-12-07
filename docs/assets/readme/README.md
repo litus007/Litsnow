@@ -1,6 +1,6 @@
 # README design images
 
-These images are exports of editable artboards in the **Lits now Socket** Paper file,
+These images are exports of editable artboards in the **Litsnow Socket** Paper file,
 not screenshots of the running application. The three source artboards were updated
 to follow the current Qt desktop and console layouts, retaining illustrative catalog data.
 

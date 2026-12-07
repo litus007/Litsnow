@@ -1,4 +1,4 @@
-# Lits now Qt acceptance runbook
+# Litsnow Qt acceptance runbook
 
 This runbook turns the remaining migration gates into reproducible evidence. A development-host
 smoke test is not release acceptance. The legacy Electron source has been removed, but release
@@ -132,14 +132,14 @@ bash scripts/capture-qt-stream-stats.sh build/litsnow-qt/litsnow-qt build/stats-
 
 The capture script renders compact, expanded, degraded, 1.5× scale, and controller/packet-loss
 toast states using synthetic telemetry, without an account or a live session. Compare them with
-Lits now Socket → Desktop Renew → Renew 08 and Renew 09a–c in Paper. These images verify layout,
+Litsnow Socket → Desktop Renew → Renew 08 and Renew 09a–c in Paper. These images verify layout,
 not network quality or hardware decode. Unsupported FEC recovery and decoder queue values are
 not populated from the design's example numbers. The bitrate bar divides measured Mbps by the
 prepared session's allocation and clamps its fill to 0–100%.
 
 ## Steam Deck mouse latency measurements
 
-Compare Lits now and the official client on the same display output, codec, resolution,
+Compare Litsnow and the official client on the same display output, codec, resolution,
 stream FPS and game settings. Record the requested FPS separately from measured stream
 FPS and display refresh. A requested 90 FPS stream on a 60 Hz output does not establish
 that either client receives 90 FPS or that a presentation queue is growing.
@@ -215,7 +215,7 @@ normal session end. Capture terminal cases at 960×640 and 1600×900 with the sa
 `--smoke-width`, `--smoke-height`, and `--screenshot` options.
 
 With an authorized account, disconnect from a game without ending its cloud session,
-restart Lits now, and select Play for the same game. Check that Lits now reconnects
+restart Litsnow, and select Play for the same game. Check that Litsnow reconnects
 without asking to create another session. Select a different game and verify that
 Cancel preserves the running game, Return to game reconnects to it, and End game and
 start new closes it only after you choose that action. Repeat with the session in a
@@ -316,7 +316,7 @@ Repeat the live check with NVIDIA and alliance accounts:
    modes. Confirm that the same video surface continues and remote controls do not remain pressed.
 6. Disconnect and reconnect the network. Confirm bounded recovery of the same seat, or an
    actionable terminal error that leaves the remote game available to resume.
-7. Restart Lits now and resume the same seat. Confirm that its transport remains WebRTC.
+7. Restart Litsnow and resume the same seat. Confirm that its transport remains WebRTC.
 8. End the game, disable compatibility, and launch another game. Confirm that NVST is restored.
 
 Record the build commit, provider, region, negotiated profile, first-frame result,
@@ -649,7 +649,7 @@ launchd, privilege prompts, or network-interface changes. Use a real Mac for the
    `awdl0` as administrator while streaming and confirm the helper suppresses it again.
    Toggle local overlays, focus, fullscreen, and pointer lock. They must not release
    the lease, restart media, or restore the interface.
-6. End the session, turn the preference off, and terminate Lits now unexpectedly in
+6. End the session, turn the preference off, and terminate Litsnow unexpectedly in
    separate runs. Confirm the interface returns to up only when the helper found it
    up before acquisition. Repeat with the interface initially down and confirm it
    remains down. Check that the journal clears after successful restoration.

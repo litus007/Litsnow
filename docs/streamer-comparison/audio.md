@@ -15,7 +15,7 @@ a 200 ms ceiling, and `underFlowIncreaseVal:20`. They also show a dynamic minimu
 lowered from 60 to 45 ms and pruning from 80 to 50 ms. The predicate for reducing
 the target is not established by the supplied evidence.
 
-Lits now reorders authenticated NVST audio RTP by sender timestamp and sequence
+Litsnow reorders authenticated NVST audio RTP by sender timestamp and sequence
 before RED loss recovery and decode. The network target starts at 45 ms and grows
 by 20 ms for a new late-arrival burst after playout starts, up to 200 ms. Downward
 adaptation is deferred rather than inferred from isolated log values. Starting
@@ -44,7 +44,7 @@ resets it to 45 ms; clean traffic alone does not decrease a raised target.
 ## Playback and loss recovery
 
 Game audio is Opus RTP on the native ICE/DTLS bundle. The common GFN profile uses
-Opus PT 111, RED PT 63, and a 48 kHz RTP clock. Lits now's receive path already
+Opus PT 111, RED PT 63, and a 48 kHz RTP clock. Litsnow's receive path already
 recovers missing frames from RFC 2198 redundant blocks; it does not merely strip
 RED down to the primary. Recovery happens after reordering so a late original
 within the jitter window is not prematurely counted as a loss.
@@ -60,20 +60,20 @@ an A/V synchronization controller.
 
 ## Microphone
 
-Lits now has a default-device SDL capture owner, a separate libopus encoder worker,
+Litsnow has a default-device SDL capture owner, a separate libopus encoder worker,
 and an upstream native-bundle RTP path. Capture remains mono at 48 kHz with 10 ms
 frames. The encoder uses 16 kbps, matching the observed Windows voice bitrate.
 The Windows session's actual stereo encoder/capture conflicts with its merged
 `mic.numChannels:1` config; this is not enough evidence for a universal stereo
-policy, so Lits now keeps mono.
+policy, so Litsnow keeps mono.
 
 The uplink sends plain Opus on the bundle's fixed RTC payload type 111 and SSRC 1.
 It does not take payload types from the DESCRIBE `m=mic` section: those describe
 the legacy RTSP media plane, while Bifrost's RTC SDP hardcodes `a=rtpmap:111` and
 `a=rtpmap:63 red/48000/2`, and downlink audio already arrives on that fixed
 mapping. Upstream RFC 2198 RED is not sent. Windows logs show the official client
-enabling mic RED level 3, but no live Lits now session has shown the seat decoding
-Lits now's RED, and plain PT 111 is the format verified live by #1014 and
+enabling mic RED level 3, but no live Litsnow session has shown the seat decoding
+Litsnow's RED, and plain PT 111 is the format verified live by #1014 and
 Litsnow-Mac. Re-enable RED only after a live seat confirms it.
 
 PCM, encoded, and transport queues each hold at most five frames with a 100 ms
@@ -112,7 +112,7 @@ render frames into 10 ms reference frames and accepts 2/6/8 render channels. The
 observed configuration enables AEC and the residual echo detector; NS and AGC are
 off. macOS also has hardware-AEC and software reverse-stream branches.
 
-Lits now still sends microphone PCM to libopus without AEC. A production AEC needs
+Litsnow still sends microphone PCM to libopus without AEC. A production AEC needs
 a bounded reference queue, actual output/capture delay accounting, and reset
 rules for mute, device changes, queue discontinuity, and session restart. No
 partially validated processing stage is enabled by this change.

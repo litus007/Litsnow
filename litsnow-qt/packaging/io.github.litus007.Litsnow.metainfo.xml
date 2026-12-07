@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
   <id>io.github.litus007.Litsnow</id>
-  <name>Lits now</name>
+  <name>Litsnow</name>
   <summary>A controller-first GeForce NOW client</summary>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>MIT</project_license>
   <description>
-    <p>Lits now is a lightweight, controller-first desktop client for GeForce NOW.</p>
+    <p>Litsnow is a lightweight, controller-first desktop client for GeForce NOW.</p>
   </description>
   <launchable type="desktop-id">io.github.litus007.Litsnow.desktop</launchable>
   <url type="homepage">https://github.com/litus007/Litsnow</url>

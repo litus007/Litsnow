@@ -1,11 +1,11 @@
 {
-  "name": "Lits now",
+  "name": "Litsnow",
   "author": "litus007",
   "flags": [],
   "api_version": 1,
   "publish": {
     "tags": ["cloud gaming", "geforce now", "streaming"],
-    "description": "Launch Lits now, add GeForce NOW games to your Steam library and tune stream settings from Game Mode.",
+    "description": "Launch Litsnow, add GeForce NOW games to your Steam library and tune stream settings from Game Mode.",
     "image": "https://raw.githubusercontent.com/litus007/Litsnow/main/logo.png"
   }
 }

@@ -12,7 +12,7 @@ the separate `Litsnow-Mac` Swift app. Configure the release credentials before r
 
 ## Choose the signing identities
 
-1. Keep one Ed25519 update-signing key for all supported platforms. Lits now pins its
+1. Keep one Ed25519 update-signing key for all supported platforms. Litsnow pins its
    public key in each build and rejects packages without a valid sibling manifest.
 2. For macOS, use an Apple Developer Program membership and a Developer ID Application
    certificate. Use the same Apple team for later releases. Do not change the Qt bundle
@@ -24,7 +24,7 @@ the separate `Litsnow-Mac` Swift app. Configure the release credentials before r
    Newly issued public code-signing certificates normally require non-exportable keys
    in a hardware token, HSM, or cloud signing service. Those services need a provider
    integration in the workflow; do not try to export a protected private key into a PFX.
-4. For Linux, use the Ed25519 manifests for Lits now's built-in updater. No paid platform
+4. For Linux, use the Ed25519 manifests for Litsnow's built-in updater. No paid platform
    certificate is required. This does not create an APT repository or sign its metadata.
 
 If you later add Windows Authenticode signing, consider [Azure Artifact Signing][windows-signing] if your
@@ -151,7 +151,7 @@ provide a publicly trusted Windows publisher identity.
 
 The updater reads GitHub Releases from `litus007/Litsnow`. Stable users receive
 stable releases. Linux DEB installation can require administrator approval.
-Lits now checks automatically when enabled, can download automatically when opted in, and
+Litsnow checks automatically when enabled, can download automatically when opted in, and
 requires confirmation before applying an update and restarting. It does not silently quit
 an active stream to install an update.
 

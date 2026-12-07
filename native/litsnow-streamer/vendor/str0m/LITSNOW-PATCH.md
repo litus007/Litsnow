@@ -1,4 +1,4 @@
-# Lits now str0m patch
+# Litsnow str0m patch
 
 This directory is the published `str0m` 0.23.0 crate with one upstream fix backported.
 It replaces the crates.io package through `[patch.crates-io]` in

@@ -44,7 +44,7 @@ found a separate negotiation gap: the native client
 discarded the upper bound of SETUP's `X-GS-ServerPort` range. It sent NATT probes
 only to the first port and rejected media from any other port. An endpoint-dependent
 NAT can consequently filter a reply from the second advertised port before it
-reaches the receiver. Lits now now preserves the advertised range, sends the existing
+reaches the receiver. Litsnow now preserves the advertised range, sends the existing
 authenticated probes to each port, and admits STUN/SRTP from that range on the
 negotiated host. Authentication and replay checks still apply. Bundle routing,
 packet sizing, socket ownership, and recovery limits are unchanged.
@@ -76,7 +76,7 @@ before attempting transport recovery. The regular eight-second idle timeout
 applies as soon as authenticated video arrives, and after recovery or resume.
 The startup allowance is not renewed by invalid packets or recovery, and audio
 on the separate bundle socket does not end it. Permission is still controlled
-by Windows; Lits now does not add firewall rules or bypass a denied permission.
+by Windows; Litsnow does not add firewall rules or bypass a denied permission.
 
 The internal `nvstVideo` handoff carries optional `startupTimeoutMs`, defaulting
 to `timeoutMs`. It must be at least the idle timeout and no more than 90 seconds.

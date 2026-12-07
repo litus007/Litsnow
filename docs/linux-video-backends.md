@@ -19,8 +19,8 @@ than silently changing color depth.
 
 ## Check the host driver first
 
-Record the Lits now version, package format, distribution, GPU, and whether you use X11
-or Wayland. Export Lits now diagnostics after a failed launch. The backend and codec
+Record the Litsnow version, package format, distribution, GPU, and whether you use X11
+or Wayland. Export Litsnow diagnostics after a failed launch. The backend and codec
 failure reasons distinguish missing drivers from unsupported profiles.
 
 With `vainfo` installed, check the render node belonging to your GPU:
@@ -32,13 +32,13 @@ vainfo --display drm --device /dev/dri/renderD128
 
 Use the actual render-node path if it differs. For H.264, look for
 `VAProfileH264Main` with `VAEntrypointVLD`. If this fails, fix the host's VA-API driver
-installation or render-node access first. Do not run Lits now as root or make device
+installation or render-node access first. Do not run Litsnow as root or make device
 nodes world-writable. Intel's [media driver](https://github.com/intel/media-driver)
 lists Gemini Lake, the platform used by the Celeron N4020 and UHD 600, as supported.
 
 ## Check AppImage driver discovery on Arch and CachyOS
 
-The Lits now 1.0.1 AppImage bundles Ubuntu's libva, whose default driver directory is
+The Litsnow 1.0.1 AppImage bundles Ubuntu's libva, whose default driver directory is
 `/usr/lib/x86_64-linux-gnu/dri`. Arch and CachyOS install VA-API drivers in
 `/usr/lib/dri`. A successful host `vainfo` check does not prove that this AppImage can
 find the same driver.
@@ -61,13 +61,13 @@ A VA-API driver exports an entry point for the libva release it was built agains
 older libva cannot load a driver built for a newer one. Up to 1.0.2 the AppImage put
 Ubuntu 24.04's libva 2.20 in `usr/lib`, where it shadowed the host copy. On Fedora-based
 systems such as Bazzite, Mesa's `radeonsi_drv_video.so` is built against a newer libva, so
-VAAPI failed to initialize inside Lits now even though host `vainfo` worked.
+VAAPI failed to initialize inside Litsnow even though host `vainfo` worked.
 
 The AppImage now keeps its libva and libva-drm in `usr/lib/libva-fallback`, outside the
 library search path. Its AppRun hook checks the host loader cache (`ldconfig -p`) for
 `libva.so.2` and `libva-drm.so.2` of the AppImage's architecture:
 
-- When both are present, Lits now loads the host libva, which uses its own driver
+- When both are present, Litsnow loads the host libva, which uses its own driver
   directories. The hook leaves `LIBVA_DRIVERS_PATH` untouched.
 - Otherwise, the hook prepends the fallback directory to `LD_LIBRARY_PATH`. When
   `LIBVA_DRIVERS_PATH` is unset, it also searches `/usr/lib/dri`, `/usr/lib64/dri`, and

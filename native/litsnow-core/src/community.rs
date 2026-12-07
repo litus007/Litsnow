@@ -9,7 +9,7 @@ const QUEUE_URL: &str = "https://api.printedwaste.com/gfn/queue/";
 const SERVER_MAPPING_URL: &str =
     "https://remote.printedwaste.com/config/GFN_SERVERID_TO_REGION_MAPPING";
 /// Community proxy provisioner configured through `LITSNOW_PROXY_PROVISION_URL`.
-/// No provisioner ships with Lits now, so the community proxy stays off, with no
+/// No provisioner ships with Litsnow, so the community proxy stays off, with no
 /// network traffic, until an operator points that variable at their own service.
 fn provision_url_from_env() -> Option<String> {
     std::env::var("LITSNOW_PROXY_PROVISION_URL")

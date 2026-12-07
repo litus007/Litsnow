@@ -42,7 +42,7 @@
     <key>NSHighResolutionCapable</key>
     <true/>
     <key>NSMicrophoneUsageDescription</key>
-    <string>Lits now uses your microphone for in-game voice chat only when you enable Open microphone in audio settings.</string>
+    <string>Litsnow uses your microphone for in-game voice chat only when you enable Open microphone in audio settings.</string>
     <key>NSSupportsAutomaticGraphicsSwitching</key>
     <true/>
 </dict>

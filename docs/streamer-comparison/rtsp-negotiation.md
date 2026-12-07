@@ -87,7 +87,7 @@ describes the legacy RTSP media plane; the native bundle uses the fixed RTC
 mapping (Opus 111, RED 63) that Bifrost hardcodes, so the transport sends the mic
 as plain Opus on PT 111. `aqos.enableRedundancyForMic` and
 `aqos.redundancyLevelForMic` are not applied to the uplink until a live seat
-confirms it decodes Lits now's RED. Microphone negotiation
+confirms it decodes Litsnow's RED. Microphone negotiation
 depends on the server's bundle offer, not whether local capture starts muted.
 Negotiation does not enable capture. Windows `audio.md`, `sdp-attributes.md`,
 and the mic-stream strings establish separate mic handling and RED depth 3;

@@ -21,7 +21,7 @@ changes; each gameplay event uses a bounded array lookup without allocation.
 
 Selecting a secondary keyboard on the host does not renegotiate the session's
 keyboard layout or select an input language in the remote Windows desktop.
-Choose French in Lits now's keyboard layout setting before starting or resuming
+Choose French in Litsnow's keyboard layout setting before starting or resuming
 a French AZERTY session. Local layout changes still affect Qt's logical keys,
 but gameplay input preserves native physical-key identity and releases the key
 saved on press. This path sends keys, not the host's composed text. Dead keys
@@ -92,7 +92,7 @@ Layout aliases resolve to the same Swedish map. Synthetic events without a nativ
 scan code keep their logical-key fallback.
 
 The independent evidence is the official Linux x86_64 payload audited in
-[Lits now #1003](https://github.com/litus007/Litsnow/pull/1003), from
+[Litsnow #1003](https://github.com/litus007/Litsnow/pull/1003), from
 `https://files.zortos.me/x86_64.zip`. The archive SHA-256 is
 `47ddbe0425b9ab560f64fa42a0052794c9de335ded0fd59637f082dd7a161ad4`.
 Geronimo's build ID is `15d0eebc08da503f1f37ea9cae2dbac1d760fea4`, and

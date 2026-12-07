@@ -1,4 +1,4 @@
-# Lits now streamer FFI
+# Litsnow streamer FFI
 
 This crate exposes `litsnow-streamer-core::Engine` as a C-compatible in-process library. It is an integration boundary only: it does not start a child process, read or write standard streams, create an SDL/native window, or depend on Qt.
 

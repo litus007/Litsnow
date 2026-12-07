@@ -1,4 +1,4 @@
-# Lits now Linux platform backend
+# Litsnow Linux platform backend
 
 This crate owns the Linux hardware decode, audio, and Vulkan presentation path used by the native-streamer workspace.
 

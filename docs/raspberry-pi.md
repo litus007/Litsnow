@@ -1,9 +1,9 @@
 # Raspberry Pi: Qt desktop streaming
 
 The Raspberry Pi target is **Raspberry Pi OS Desktop, 64-bit (Trixie)** on Pi 4
-and Pi 5. Use the Linux ARM64 Lits now build. The 32-bit operating system is not
+and Pi 5. Use the Linux ARM64 Litsnow build. The 32-bit operating system is not
 supported by the native streamer. Raspberry Pi OS Lite needs a working graphical
-session; Lits now is a Qt application, not a direct-to-display video player.
+session; Litsnow is a Qt application, not a direct-to-display video player.
 
 ## Decoder paths
 
@@ -41,17 +41,17 @@ Video. Do not force Qt to use OpenGL or software rendering.
 Use Mesa V3DV **25.1.6 or newer**, or a distribution package that backports its
 imported-buffer sizing fix. Mesa 25.0.7 adds read-ahead padding to the requested
 DMA-BUF import size and can reject a valid decoded frame with
-`ERROR_INVALID_EXTERNAL_HANDLE`. Updating Lits now alone does not fix that driver
+`ERROR_INVALID_EXTERNAL_HANDLE`. Updating Litsnow alone does not fix that driver
 regression. Check `vulkaninfo --summary` for the active V3DV version and
 `apt-cache policy mesa-vulkan-drivers` for packages offered by your configured
 Raspberry Pi OS repositories; do not mix graphics packages from another Debian
 release.
 
-The user running Lits now must be able to open the decoder's `/dev/video*` and
+The user running Litsnow must be able to open the decoder's `/dev/video*` and
 `/dev/media*` nodes and the GPU's `/dev/dri/renderD*` node. Device numbers can
 change; do not assume that the decoder is always `/dev/video19`. Fix missing
 device permissions through the operating system's session/group policy rather
-than running Lits now as root.
+than running Litsnow as root.
 
 Useful checks on the Pi:
 
@@ -115,7 +115,7 @@ hardware-validated:
    1080p60 baseline passes, and record the exact resolution, FPS, bitrate, kernel,
    Mesa version, board model, cooling, and power setup.
 
-Use **Settings → About → Copy diagnostics** for the Lits now report. Review it
+Use **Settings → About → Copy diagnostics** for the Litsnow report. Review it
 before sharing; never publish account credentials or session authentication
 material. Include the operating-system and device checks above when reporting a
 missing decoder or failed DMA-BUF import.
@@ -151,7 +151,7 @@ References:
 
 - [Mesa 25.1.6 release notes](https://docs.mesa3d.org/relnotes/25.1.6.html)
   include the V3DV correction, "Do not increase TFU READAHEAD for imported buffers
-  size." Lits now still validates the driver's reported buffer memory requirements
+  size." Litsnow still validates the driver's reported buffer memory requirements
   against the real allocation; decoder allocation padding is not exposed as
   video payload in the Vulkan transfer buffer.
 - [Linux media-device registration](https://github.com/raspberrypi/linux/blob/rpi-6.18.y/drivers/media/mc/mc-devnode.c)

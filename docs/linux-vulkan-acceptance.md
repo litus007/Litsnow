@@ -88,7 +88,7 @@ whether the application recovers or reports a usable failure. Do not equate mini
 with testing device loss.
 
 The shared device is application-owned. A decoder GPU timeout/device-loss failure disables that
-device rather than creating a replacement behind Qt's back; restart Lits now after the driver has
+device rather than creating a replacement behind Qt's back; restart Litsnow after the driver has
 recovered. Ordinary scene-graph recreation reuses the live device and is a separate test.
 
 ## Evidence

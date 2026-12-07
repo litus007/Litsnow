@@ -2,7 +2,7 @@
 
 Build the Qt/native application as a local Flatpak bundle on Linux x86_64 or ARM64.
 Use a native machine for the target architecture. Flatpak names ARM64 `aarch64`.
-This does not publish Lits now to Flathub or change the existing signed release packages.
+This does not publish Litsnow to Flathub or change the existing signed release packages.
 
 ## Install the build tools
 
@@ -66,7 +66,7 @@ flatpak install --user -y ./Litsnow-x86_64.flatpak
 flatpak run io.github.litus007.Litsnow
 ```
 
-The bundle includes Lits now, SDL3, and the native core and streamer with bundled FFmpeg.
+The bundle includes Litsnow, SDL3, and the native core and streamer with bundled FFmpeg.
 Flatpak downloads the shared KDE runtime, including Qt, from Flathub when needed.
 The bundle is not a fully offline installer. Recipients need internet access for the first
 installation and working host graphics drivers. They do not need the SDK or build tools.
@@ -111,5 +111,5 @@ flatpak uninstall io.github.litus007.Litsnow
 ```
 
 Flatpak keeps application data under `~/.var/app/io.github.litus007.Litsnow/`.
-The package does not import settings from a native Lits now installation. Use `--delete-data`
+The package does not import settings from a native Litsnow installation. Use `--delete-data`
 with `flatpak uninstall` only if you also want to remove the sandbox's saved data.

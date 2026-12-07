@@ -1,4 +1,4 @@
-# Lits now native macOS platform backend
+# Litsnow native macOS platform backend
 
 This isolated crate implements the macOS media path without GStreamer or FFmpeg:
 
@@ -37,7 +37,7 @@ The core adapts the SDR Auto codec policy from
 prefer H.264 at 144 FPS or higher; otherwise prefer hardware AV1 for constrained bitrate or 4K,
 and HEVC for 1440p or high bitrate. Selection stays within codecs actually supported by the Mac.
 The decoder's real-time hint follows its `NvstVideoToolboxDecoder.swift`. These settings do not
-import the reference's Swift/WebRTC runtime or change Lits now's NVST transport.
+import the reference's Swift/WebRTC runtime or change Litsnow's NVST transport.
 
 The embedded path preserves ten-bit SDR through RGB10A2 and BT.2020 PQ HDR through RGBA16F.
 HDR requires ten-bit decode and an HDR-capable Qt output; texture precision alone does not
@@ -97,7 +97,7 @@ textures and pipeline across control changes. GPU readback is confined to these 
 ## Standalone integration API
 
 Create `H264ParameterSets` from the current SPS and PPS (or `H265ParameterSets` from VPS, SPS and
-PPS) and start the backend on AppKit's main thread. Lits now's native host creates a standalone SDL/AppKit window and supplies its dedicated
+PPS) and start the backend on AppKit's main thread. Litsnow's native host creates a standalone SDL/AppKit window and supplies its dedicated
 `NSView` through `SurfaceTarget::NsView`, allowing SDL to own window input while Metal replaces
 that view's backing layer. `OwnedOverlay` remains available to other same-process integrations and
 debug tooling:

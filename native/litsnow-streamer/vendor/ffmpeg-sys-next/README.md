@@ -7,7 +7,7 @@ This crate contains low level bindings to FFmpeg. You're probably interested in 
 
 A word on versioning: major and minor versions track major and minor versions of FFmpeg, e.g. 4.2.x of this crate has been updated to support the 4.2.x series of FFmpeg. Patch level is reserved for bug fixes of this crate and does not track FFmpeg patch versions.
 
-## Lits now bundled source selection
+## Litsnow bundled source selection
 
 With the `build` feature, Linux `aarch64` targets build the FFmpeg `n9.0`
 release (or the `LITSNOW_FFMPEG_ARCHIVE` tarball) and apply every
@@ -36,7 +36,7 @@ for the target architecture, and `patch` must be on `PATH`. Linux UAPI headers
 come from the target toolchain and must declare the stateless H.264, HEVC and AV1
 controls (Linux 6.5 or newer). The build rejects configurations missing the
 request hwaccel for any of those codecs. Cross builds must use target pkg-config
-metadata, not host libraries. Lits now's `build-portable` feature remains enabled
+metadata, not host libraries. Litsnow's `build-portable` feature remains enabled
 and no SoC-specific CPU tuning is introduced.
 
 The patches carry FFmpeg's LGPL-2.1-or-later license headers, not the binding

@@ -1,4 +1,4 @@
-# Contributing to Lits now
+# Contributing to Litsnow
 
 Thanks for contributing.
 

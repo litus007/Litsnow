@@ -1,4 +1,4 @@
-# Lits now Qt migration
+# Litsnow Qt migration
 
 This document records the migration from Electron to Qt Quick/QML. The Electron
 application and its build/package tooling have been removed at the maintainer's
@@ -11,7 +11,7 @@ source removal does not establish that they passed.
 ```text
 Qt Quick/QML shell
   -> thin Qt/C++ bridge -> linked Rust NVST runtime
-  -> versioned Lits now core RPC -> Rust application services
+  -> versioned Litsnow core RPC -> Rust application services
 ```
 
 The QML layer owns presentation, motion, spatial focus, responsive layout and
@@ -31,7 +31,7 @@ stream without creating another application window or presenter process.
 
 - [x] Select Qt Quick/QML with a Rust application core.
 - [x] Confirm Qt Quick, Quick Controls and SDL3 are available in development.
-- [x] Inventory the current Paper `Lits now Socket / Lits now V3` page: 24 V3 app-state artboards, three teaser compositions and one site composition (28 total).
+- [x] Inventory the current Paper `Litsnow Socket / Litsnow V3` page: 24 V3 app-state artboards, three teaser compositions and one site composition (28 total).
 - [x] Inventory the Electron renderer, main-process and native-streamer boundaries.
 - [x] Record a local Linux release checkpoint: five first-frame samples of 1,334/1,291/1,315/1,310/1,303 ms (1,310 ms median) and a 26 MiB application payload before Qt runtime deployment and bundled-FFmpeg expansion. The observed GPU-less-container RSS is retained as diagnostic data, not a representative performance result.
 - [ ] Prove a real native stream with a composited QML guide overlay on every OS.

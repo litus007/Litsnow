@@ -13,7 +13,7 @@ If a tradeoff is required, choose correctness and robustness over short-term con
 
 - The supported desktop product is the Qt 6 application in `litsnow-qt/` backed by
   `native/litsnow-core/` and `native/litsnow-streamer/`.
-- Interpret unqualified references to Lits now, the desktop app, the client, the stream view, or
+- Interpret unqualified references to Litsnow, the desktop app, the client, the stream view, or
   the streamer as referring to this Qt/native stack.
 - Electron implementations, Node-based desktop shells, browser renderer processes, preload
   scripts, and Electron IPC are legacy or out of scope. Do not modify, restore, build, test, or
@@ -25,7 +25,7 @@ If a tradeoff is required, choose correctness and robustness over short-term con
 
 ## Repository Layout
 
-- `litsnow-qt/` is the current Lits now desktop application. C++ shell/runtime integration lives
+- `litsnow-qt/` is the current Litsnow desktop application. C++ shell/runtime integration lives
   in `src/`, Qt Quick UI lives in `qml/`, packaging assets live in `packaging/`, and Qt tests live
   in `tests/`.
 - `native/litsnow-core/` is the Rust application core. It owns settings, credentials, NVIDIA/GFN
@@ -35,7 +35,7 @@ If a tradeoff is required, choose correctness and robustness over short-term con
 - `locales/` contains localization sources and generated Crowdin output. See Localization before
   editing.
 - `docs/` contains the protocol, migration, acceptance, and streamer-comparison references.
-- `Litsnow-Site/` is a separate repository when present; do not modify it from Lits now tasks unless
+- `Litsnow-Site/` is a separate repository when present; do not modify it from Litsnow tasks unless
   explicitly requested.
 
 ### Qt C++ Module Map
@@ -136,7 +136,7 @@ CLI switches stable so the acceptance runbook and CI continue exercising the sam
   viewport and native window geometry; never reuse stale pre-fullscreen dimensions.
 - Local shortcuts are handled before gameplay forwarding. A consumed local shortcut must not leak
   to the remote session, while unconsumed gameplay keys such as Escape must reach the stream.
-- Any action that ends a session or quits Lits now must use the Qt confirmation flow unless the
+- Any action that ends a session or quits Litsnow must use the Qt confirmation flow unless the
   shutdown is already unavoidable. Showing or dismissing a confirmation must not disturb media.
 - Test behavior in windowed and fullscreen modes, with overlays both open and closed, whenever a
   change touches focus, pointer mapping, keyboard routing, video composition, or scene-graph state.
@@ -217,7 +217,7 @@ Crowdin and should change only through Crowdin synchronization pull requests.
   required.
 - On Windows the development executable is normally `build/litsnow-qt/Litsnow.exe`; on Linux it is
   normally `build/litsnow-qt/litsnow-qt`.
-- Build before restarting the development application. Stop only Lits now processes from this
+- Build before restarting the development application. Stop only Litsnow processes from this
   workspace, then launch the freshly built Qt executable from `build/litsnow-qt` so bundled runtime
   libraries and the Rust core resolve predictably.
 - Full login and gameplay validation requires a real NVIDIA/GFN account. Without credentials, use

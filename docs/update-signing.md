@@ -44,7 +44,7 @@ Each installable asset must have a sibling named
 The signature covers this exact UTF-8 payload, including the final newline:
 
 ```text
-Lits now update manifest v1
+Litsnow update manifest v1
 version=<version without leading v>
 asset=<exact asset file name>
 size=<decimal byte count>
@@ -158,7 +158,7 @@ migration into a silent update.
 
 ## Windows installation identity
 
-Lits now no longer publishes Windows MSI packages. Earlier MSI releases registered these
+Litsnow no longer publishes Windows MSI packages. Earlier MSI releases registered these
 UpgradeCodes, shared by x64 and ARM64:
 
 - Stable: `6E81F7AE-B19D-4E87-A94A-2B2F01EBF762`
@@ -169,7 +169,7 @@ The core treats an installation as MSI-registered only when a related product's 
 root matches the running installation. It never updates such an installation in place and
 asks the user to replace it once with setup.exe. setup.exe
 (`litsnow-qt/packaging/windows/setup.iss`) checks the same codes and offers to uninstall the
-registered product before it installs into `%LOCALAPPDATA%\Lits now`. Portable ZIPs and
+registered product before it installs into `%LOCALAPPDATA%\Litsnow`. Portable ZIPs and
 setup.exe do not create an MSI product registration. A product registered elsewhere does not
 make a portable copy an MSI installation.
 

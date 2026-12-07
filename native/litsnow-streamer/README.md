@@ -1,4 +1,4 @@
-# Lits now native streamer
+# Litsnow native streamer
 
 This workspace implements the native GeForce NOW NVST runtime. It owns RTSPS negotiation, the dedicated Mjolnir SRTP video socket, the NVST ICE/DTLS/SCTP bundle used for audio, microphone, RTCP and input, bounded media queues, platform decode/audio output, source-stream Matroska recording and GPU frame publication. It does not implement the browser WebRTC offer/answer or trickle-ICE protocol.
 
@@ -189,7 +189,7 @@ resets, and underflow observations once a second without audio contents.
 
 The Windows GFN logs establish an 80 ms initial target, a dynamic 45 ms floor,
 the ceiling, and the growth value, but not the complete target-reduction
-predicate. Lits now deliberately starts at that 45 ms floor rather than imposing
+predicate. Litsnow deliberately starts at that 45 ms floor rather than imposing
 80 ms permanently without a verified downward adaptation path. After N distinct
 underflow bursts, the target is `min(45 + 20*N, 200)` ms until a source reset.
 Downward adaptation remains deferred. This adds 45 ms before decode on a clean
