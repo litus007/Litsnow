@@ -78,7 +78,9 @@ jobs:
   preflight:
     name: Validate nightly update key
     if: github.event_name == 'workflow_dispatch'
-    runs-on: blacksmith-2vcpu-ubuntu-2404
+    # Hosted image so a manual dispatch reaches the key checks instead of
+    # waiting for a Blacksmith machine the fork does not have.
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
