@@ -49,8 +49,10 @@ cd OpenNOW\.work\opennow-web
 sh ..\..\litsnow-web-backup\refresh.sh
 ```
 
-The bundle file still has to be committed in this repository (the hook only writes
-it); `git status` after a working session shows whether it changed.
+The hook also runs `git add` on the bundle in this repository, so after a working
+session `git status` in `OpenNOW` already shows it staged and a plain `git commit`
+picks it up. Nothing is committed automatically: review the diff and commit when
+you want, usually together with the notes about what changed on the web.
 
 ## Not included
 
