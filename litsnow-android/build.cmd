@@ -11,10 +11,15 @@ set "PLATFORM=%ANDROID_SDK_ROOT%\platforms\android-34\android.jar"
 set "PATH=%JAVA_HOME%\bin;%PATH%"
 cd /d "%~dp0"
 
-if not exist "%PLATFORM%" (
-  echo MISSING_SDK: %PLATFORM%
-  exit /b 1
-)
+if not exist "%JAVA_HOME%\bin\javac.exe" goto no_jdk
+if not exist "%JAVA_HOME%\bin\keytool.exe" goto no_jdk
+if not exist "%JAVA_HOME%\bin\jar.exe" goto no_jdk
+if not exist "%ANDROID_SDK_ROOT%" goto no_sdk
+if not exist "%BT%\aapt2.exe" goto no_sdk
+if not exist "%BT%\d8.bat" goto no_sdk
+if not exist "%BT%\zipalign.exe" goto no_sdk
+if not exist "%BT%\apksigner.bat" goto no_sdk
+if not exist "%PLATFORM%" goto no_sdk
 
 if exist build rmdir /s /q build
 mkdir build\res build\classes build\gen build\dex
@@ -44,3 +49,28 @@ if not exist litsnow-debug.keystore (
 "%BT%\apksigner.bat" verify --print-certs Litsnow-web.apk || exit /b 1
 
 echo APK_OK %~dp0Litsnow-web.apk
+exit /b 0
+
+:no_jdk
+echo.
+echo BUILD_FAILED: no JDK 17 found in JAVA_HOME.
+echo   JAVA_HOME = "%JAVA_HOME%"
+echo   Needed: bin\javac.exe, bin\jar.exe and bin\keytool.exe (JDK 17).
+echo   Fix: install a JDK 17 and run  set "JAVA_HOME=C:\path\to\jdk-17"
+echo        before build.cmd, or put the bundled toolchain at
+echo        .work\android-tools\jdk-17.0.21.1+2
+echo.
+exit /b 2
+
+:no_sdk
+echo.
+echo BUILD_FAILED: Android SDK 34 not found.
+echo   ANDROID_SDK_ROOT = "%ANDROID_SDK_ROOT%"
+echo   Needed: build-tools\34.0.0 (aapt2, d8, zipalign, apksigner) and
+echo           platforms\android-34\android.jar
+echo   Fix: install them with
+echo        sdkmanager "build-tools;34.0.0" "platforms;android-34"
+echo        and run  set "ANDROID_SDK_ROOT=C:\path\to\android-sdk"
+echo        before build.cmd, or put the SDK at .work\android-tools\sdk
+echo.
+exit /b 3
