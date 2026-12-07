@@ -86,7 +86,7 @@ FocusScope {
                 id: messageField; y: 180; width: parent.width
                 height: parent.height - y - (root.bugMode ? 188 : 104)
                 padding: 22
-                placeholderText: root.bugMode ? qsTr("What happened, what did you expect, and how can we reproduce it? (40–12,000 characters)") : qsTr("Tell us what would make Lits now better…")
+                placeholderText: root.bugMode ? qsTr("What happened, what did you expect, and how can we reproduce it? (40–12,000 characters)") : qsTr("Tell us what would make Litsnow better…")
                 color: Theme.label; placeholderTextColor: Theme.textMuted; wrapMode: TextEdit.Wrap
                 font.family: Theme.bodyFont; font.pixelSize: 18; selectByMouse: true
                 KeyNavigation.priority: KeyNavigation.AfterItem

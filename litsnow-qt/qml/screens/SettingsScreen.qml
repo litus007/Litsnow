@@ -197,7 +197,7 @@ FocusScope {
         const settings = ShellStore.settings || ({})
         if (root.selectedSection === 0) {
             const user = ShellStore.authSession && ShellStore.authSession.user ? ShellStore.authSession.user : ({})
-            const accountName = String(user.displayName || qsTr("Lits now profile"))
+            const accountName = String(user.displayName || qsTr("Litsnow profile"))
             const membership = ShellStore.subscription && ShellStore.subscription.membershipTier
                 ? String(ShellStore.subscription.membershipTier) : String(user.membershipTier || "—")
             return [
@@ -269,8 +269,8 @@ FocusScope {
             return [
                 ...(GraphicsDevices.selectorVisible ? [choice(qsTr("Graphics processor"),
                     GraphicsDevices.savedDeviceUnavailable
-                        ? qsTr("Saved GPU unavailable; using the first GPU that can hardware-decode. Changes apply after restarting Lits now.")
-                        : qsTr("Automatic uses the first GPU that can hardware-decode and lists each GPU's codecs. The same GPU decodes and displays. Changes apply after restarting Lits now."),
+                        ? qsTr("Saved GPU unavailable; using the first GPU that can hardware-decode. Changes apply after restarting Litsnow.")
+                        : qsTr("Automatic uses the first GPU that can hardware-decode and lists each GPU's codecs. The same GPU decodes and displays. Changes apply after restarting Litsnow."),
                     "windowsGpuDeviceId", GraphicsDevices.choices.map(item => item.value),
                     GraphicsDevices.choices.map(item => item.detail ? item.label + " — " + item.detail : item.label), "dropdown",
                     GraphicsDevices.choices.filter(item => item.disabled).map(item => item.value))] : []),
@@ -398,7 +398,7 @@ FocusScope {
             choice(qsTr("Microphone"), ShellStore.microphoneCaptureSupported ? ShellStore.microphoneDescription : qsTr("Microphone capture is unavailable in this build."),
                 "microphoneMode", ["disabled", "voice-activity"], [qsTr("Disabled"), qsTr("Open microphone")], "segments",
                 ShellStore.microphoneCaptureSupported ? [] : ["voice-activity"]),
-            choice("Updates", qsTr("Lits now %1 · signed update feed").arg(ShellStore.updaterState.currentVersion || ""), "updateChannel", ["stable","nightly"], ["Stable","Nightly"], "segments"),
+            choice("Updates", qsTr("Litsnow %1 · signed update feed").arg(ShellStore.updaterState.currentVersion || ""), "updateChannel", ["stable","nightly"], ["Stable","Nightly"], "segments"),
             toggle(qsTr("Automatically check for updates"), qsTr("Check every six hours while no streaming session is active."), "autoCheckForUpdates"),
             toggle(qsTr("Automatically download updates"), qsTr("Download verified updates while idle. Installation always requires your confirmation."), "autoDownloadUpdates"),
             {t:"Reset all settings", d:"Keeps your account and My games", v:"Reset to defaults", action:"reset", danger:true}
@@ -635,7 +635,7 @@ FocusScope {
 
     FileDialog {
         id: streamerExecutableDialog
-        title: qsTr("Select Lits now native streamer")
+        title: qsTr("Select Litsnow native streamer")
         fileMode: FileDialog.OpenFile
         nameFilters: Qt.platform.os === "windows"
             ? [qsTr("Applications (*.exe)"), qsTr("All files (*)")]
@@ -920,7 +920,7 @@ FocusScope {
         message: root.presentedWarningKind === "ten-bit"
             ? qsTr("10-bit color may cause stuttering on some systems. If you notice stuttering, switch back to 8-bit.")
             : root.presentedWarningKind === "sign-out"
-            ? qsTr("Lits now removes the NVIDIA token from this PC. My games stay.")
+            ? qsTr("Litsnow removes the NVIDIA token from this PC. My games stay.")
             : qsTr("Every setting on this PC returns to its default. Your account and My games stay.")
         detail: root.presentedWarningKind === "ten-bit" ? qsTr("Your choice is already saved. Closing this keeps it.") : ""
         safeText: root.presentedWarningKind === "ten-bit" ? qsTr("Got it")

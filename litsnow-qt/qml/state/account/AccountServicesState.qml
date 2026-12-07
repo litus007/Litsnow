@@ -137,7 +137,7 @@ QtObject {
         if (regionPingBusy)
             return
         if (!ready) {
-            regionPingMessage = qsTr("The Lits now core is not ready. Try again shortly.")
+            regionPingMessage = qsTr("The Litsnow core is not ready. Try again shortly.")
             return
         }
         if (!signedIn) {

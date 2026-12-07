@@ -268,7 +268,7 @@ FocusScope {
         headline: root.failed ? qsTr("That didn't work") : qsTr("Connecting to your game")
         detail: root.failed
             ? I18n.source(root.streamer.message || ShellStore.streamMessage || qsTr("Native media startup failed"), I18n.revision)
-            : qsTr("Your rig is ready. Lits now is opening the media connection, and your game appears here as soon as the first video frame is ready.")
+            : qsTr("Your rig is ready. Litsnow is opening the media connection, and your game appears here as soon as the first video frame is ready.")
         railVisible: !root.failed
         activeStep: 4
         activeStepDetail: qsTr("Leaves this screen on the first decoded frame")

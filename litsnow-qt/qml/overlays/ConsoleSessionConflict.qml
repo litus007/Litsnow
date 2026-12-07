@@ -37,7 +37,7 @@ FocusScope {
         headline: root.runningTitle ? qsTr("Return to %1?").arg(root.runningTitle) : qsTr("Return to your game?")
         detail: ShellStore.lastError !== "" && ShellStore.lastError === ShellStore.streamMessage
             ? ShellStore.streamMessage
-            : qsTr("Lits now found another session on your NVIDIA account. Ending it closes the game, and unsaved progress may be lost.")
+            : qsTr("Litsnow found another session on your NVIDIA account. Ending it closes the game, and unsaved progress may be lost.")
         copyWidth: 860
         detailWidth: 780
 

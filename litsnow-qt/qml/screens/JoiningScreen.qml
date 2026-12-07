@@ -20,8 +20,8 @@ FocusScope {
         eyebrow: qsTr("Local co-op")
         headline: root.playerTwoReady ? qsTr("Player two is ready") : qsTr("Bring player two online")
         detail: root.playerTwoReady
-            ? qsTr("Both controllers will be sent with distinct player slots. The Guide button remains reserved for the Lits now overlay.")
-            : qsTr("Lits now forwards up to four standard controllers directly to the active GeForce NOW session. Connect a second controller, then return to the game.")
+            ? qsTr("Both controllers will be sent with distinct player slots. The Guide button remains reserved for the Litsnow overlay.")
+            : qsTr("Litsnow forwards up to four standard controllers directly to the active GeForce NOW session. Connect a second controller, then return to the game.")
 
         actions: [
             LaunchStage.LaunchAction {

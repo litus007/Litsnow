@@ -329,7 +329,7 @@ QtObject {
             return false
         collectionError = ""
         if (!ready) {
-            collectionError = qsTr("The Lits now core is not ready")
+            collectionError = qsTr("The Litsnow core is not ready")
             return false
         }
         pendingCollectionId = collectionId

@@ -32,7 +32,7 @@ Item {
         anchors.leftMargin: root.spacing
         visible: root.textReveal > 0
         opacity: root.textReveal
-        text: "Lits now"
+        text: "Litsnow"
         color: root.ink
         font.family: DesktopTokens.displayFont
         font.pixelSize: root.fontPixelSize

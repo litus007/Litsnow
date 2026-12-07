@@ -56,7 +56,7 @@ DesktopSettingsPanel {
         if (device.status === "no-hid-path")
             return qsTr("%1 · The system exposes no hidraw device for it, so it can't be forwarded. Check its kernel driver, or turn forwarding off to use it as a controller.").arg(deviceType(device.type));
         if (device.status === "no-access")
-            return qsTr("%1 · Lits now has no permission to open this device. Add a udev rule that grants access to its hidraw node.").arg(deviceType(device.type));
+            return qsTr("%1 · Litsnow has no permission to open this device. Add a udev rule that grants access to its hidraw node.").arg(deviceType(device.type));
         if (device.status === "controller")
             return qsTr("Mapped as an Xbox controller. Some axes and buttons may not reach the game.");
         if (device.status === "ignored")
@@ -166,7 +166,7 @@ DesktopSettingsPanel {
         paperStyle: true
         glyph: "stick"
         title: qsTr("No flight controls connected")
-        description: qsTr("Plug in a supported stick, throttle, pedals or wheel. It appears here as soon as Lits now detects it.")
+        description: qsTr("Plug in a supported stick, throttle, pedals or wheel. It appears here as soon as Litsnow detects it.")
     }
     DesktopSettingsRow {
         width: parent.width

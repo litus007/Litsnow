@@ -70,7 +70,7 @@ Column {
                 DesktopUpdateProgress { width: parent.width }
                 Text {
                     width: parent.width
-                    text: ShellStore.updaterError || page.updater.message || qsTr("Check GitHub Releases for a newer Lits now build.")
+                    text: ShellStore.updaterError || page.updater.message || qsTr("Check GitHub Releases for a newer Litsnow build.")
                     textFormat: Text.PlainText
                     color: Theme.label
                     font.family: Theme.bodyFont
@@ -137,7 +137,7 @@ Column {
         DesktopSettingsSection { text: qsTr("PREFERENCES") }
         DesktopSettingsRow {
             width: parent.width; paperStyle: true; glyph: "arrows"; title: qsTr("Update channel")
-            description: qsTr("Choose which releases Lits now checks")
+            description: qsTr("Choose which releases Litsnow checks")
             DesktopSettingsSegmented {
                 options: [{label:qsTr("Stable"),value:"stable"},{label:qsTr("Nightly"),value:"nightly"}]
                 objectName: "renewUpdateChannel"

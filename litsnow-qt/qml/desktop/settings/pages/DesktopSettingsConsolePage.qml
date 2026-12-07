@@ -23,7 +23,7 @@ Column {
         DesktopSettingsSection { text: qsTr("STARTUP") }
         DesktopSettingsRow {
             width: parent.width; paperStyle: true; glyph: "controller"; title: qsTr("Start in console mode")
-            description: qsTr("Remember this choice for the next time Lits now launches"); showDivider: false
+            description: qsTr("Remember this choice for the next time Litsnow launches"); showDivider: false
             DesktopSettingsToggle { checked: page.settingsScreen.boolSetting("launchInConsoleMode",false); onValueChangedByUser: value => page.settingsScreen.setSetting("launchInConsoleMode",value) }
         }
     }

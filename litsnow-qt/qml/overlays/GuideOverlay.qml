@@ -48,7 +48,7 @@ FocusScope {
     anchors.fill: parent
     focus: visible
     Accessible.role: Accessible.Dialog
-    Accessible.name: qsTr("Lits now session guide")
+    Accessible.name: qsTr("Litsnow session guide")
 
     function shortcutHint(key, fallback) {
         const value = ShellStore.settings[key] ?? fallback
@@ -718,7 +718,7 @@ FocusScope {
                         lineHeightMode: Text.FixedHeight
                         lineHeight: 25
                         text: root.panelPage === "guide-controls"
-                            ? qsTr("Lits now forwards up to four controllers to the game. Connect or wake one and it joins the next free slot.")
+                            ? qsTr("Litsnow forwards up to four controllers to the game. Connect or wake one and it joins the next free slot.")
                             : glyphs.keyboard ? qsTr("Your current keyboard bindings for stream controls. Change them in Settings, outside the session.")
                             : qsTr("Keyboard bindings for stream controls, for reference only. On a controller, use the actions in this guide. Change bindings in Settings, outside the session.")
                         color: Theme.textMuted
@@ -784,7 +784,7 @@ FocusScope {
                                     width: parent.width
                                     elide: Text.ElideRight
                                     text: !slotCard.controller ? qsTr("Connect or press a button to join")
-                                        : slotCard.index === 0 ? qsTr("Player 1 · Guide button opens Lits now")
+                                        : slotCard.index === 0 ? qsTr("Player 1 · Guide button opens Litsnow")
                                         : qsTr("Player %1").arg(slotCard.index + 1)
                                     color: Theme.textMuted
                                     font.family: Theme.bodyFont; font.pixelSize: 15; font.weight: Font.Bold

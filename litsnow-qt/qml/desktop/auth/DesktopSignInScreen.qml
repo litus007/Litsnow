@@ -210,13 +210,13 @@ FocusScope {
             spacing: DesktopTokens.px(22)
             HeaderLink {
                 text: qsTr("Why an account?")
-                explanation: qsTr("Lits now is a native client for GeForce NOW and its alliance partners. Sign in with your provider to access your library, browse the stores and connect with friends.")
+                explanation: qsTr("Litsnow is a native client for GeForce NOW and its alliance partners. Sign in with your provider to access your library, browse the stores and connect with friends.")
             }
             HeaderLink { text: qsTr("Source"); destination: "https://github.com/litus007/Litsnow" }
             HeaderLink {
                 text: qsTr("Privacy")
-                explanation: qsTr("Lits now never sees your password. Sign-in happens on your provider's own page and only a session token comes back.")
-                    + "\n\n" + qsTr("Lits now prefers the OS keychain for saved session tokens. If it is unavailable, tokens are saved unencrypted on disk.")
+                explanation: qsTr("Litsnow never sees your password. Sign-in happens on your provider's own page and only a session token comes back.")
+                    + "\n\n" + qsTr("Litsnow prefers the OS keychain for saved session tokens. If it is unavailable, tokens are saved unencrypted on disk.")
             }
         }
     }
@@ -301,7 +301,7 @@ FocusScope {
                         BodyText {
                             width: parent.width
                             text: root.failed ? (ShellStore.authMessage || qsTr("Your provider returned without a usable session. Nothing was saved."))
-                                : root.waiting ? (root.qrRequested ? qsTr("Scan with your phone and approve the request on your provider. This screen moves on by itself.") : qsTr("A secure provider page is open. Approve it there and return to Lits now."))
+                                : root.waiting ? (root.qrRequested ? qsTr("Scan with your phone and approve the request on your provider. This screen moves on by itself.") : qsTr("A secure provider page is open. Approve it there and return to Litsnow."))
                                 : qsTr("Nothing works until your provider tells us who you are.")
                         }
                     }
@@ -442,7 +442,7 @@ FocusScope {
                                 anchors.verticalCenter: parent.verticalCenter
                                 spacing: DesktopTokens.px(2)
                                 BodyText { width: parent.width; text: qsTr("Stay signed in on this PC"); color: DesktopTokens.text; font.weight: Font.ExtraBold; lineHeight: DesktopTokens.px(17) }
-                                BodyText { width: parent.width; text: qsTr("Lits now prefers the OS keychain for saved session tokens. If it is unavailable, tokens are saved unencrypted on disk."); color: root.mutedInk; font.pixelSize: DesktopTokens.px(12); lineHeight: DesktopTokens.px(16) }
+                                BodyText { width: parent.width; text: qsTr("Litsnow prefers the OS keychain for saved session tokens. If it is unavailable, tokens are saved unencrypted on disk."); color: root.mutedInk; font.pixelSize: DesktopTokens.px(12); lineHeight: DesktopTokens.px(16) }
                             }
                             Rectangle {
                                 anchors.right: parent.right
@@ -517,7 +517,7 @@ FocusScope {
                                 }
                                 BodyText {
                                     width: parent.width
-                                    text: qsTr("While Lits now is in early testing, usage statistics and problem reports are sent to the developer automatically with your GeForce NOW username and redacted logs. You can turn this off anytime in Settings → Account → Privacy.")
+                                    text: qsTr("While Litsnow is in early testing, usage statistics and problem reports are sent to the developer automatically with your GeForce NOW username and redacted logs. You can turn this off anytime in Settings → Account → Privacy.")
                                     color: root.mutedInk
                                     font.pixelSize: DesktopTokens.px(12)
                                     lineHeight: DesktopTokens.px(16)
@@ -572,7 +572,7 @@ FocusScope {
                         }
                         BodyText {
                             width: parent.width - DesktopTokens.px(20)
-                            text: qsTr("Lits now never sees your password. Sign-in happens on your provider's own page and only a session token comes back.")
+                            text: qsTr("Litsnow never sees your password. Sign-in happens on your provider's own page and only a session token comes back.")
                             color: root.faintInk
                             font.pixelSize: DesktopTokens.px(12)
                             lineHeight: DesktopTokens.px(16)

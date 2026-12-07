@@ -20,7 +20,7 @@ Rectangle {
         case "stream_error": return qsTr("Your stream stopped with an error.")
         case "frame_drops": return qsTr("Your stream kept dropping frames.")
         case "library_error": return qsTr("Your library couldn't load.")
-        default: return qsTr("Lits now ran into a problem.")
+        default: return qsTr("Litsnow ran into a problem.")
         }
     }
 
@@ -28,7 +28,7 @@ Rectangle {
         : failed ? qsTr("Couldn't send the bug report")
         : qsTr("Bug reported to the developer")
     readonly property string body: !report ? ""
-        : failed && report.queued ? qsTr("It will be retried the next time Lits now starts.")
+        : failed && report.queued ? qsTr("It will be retried the next time Litsnow starts.")
         : failed ? String(report.message || qsTr("Check your connection."))
         : summary(String(report.kind)) + " " + (sending
             ? qsTr("Collecting logs for the developer.")

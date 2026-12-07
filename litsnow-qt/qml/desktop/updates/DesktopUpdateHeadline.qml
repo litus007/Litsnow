@@ -11,7 +11,7 @@ Text {
         : attention === "error" ? (updater.status === "error" ? qsTr("Couldn't check for updates") : qsTr("Update failed"))
         : updater.status === "checking" ? qsTr("Checking for updates")
         : updater.status === "not-available" && updater.lastCheckedAt ? qsTr("You're up to date")
-        : qsTr("Lits now updates")
+        : qsTr("Litsnow updates")
     color: Theme.label
     font.family: Theme.displayFont
     font.weight: Font.Black

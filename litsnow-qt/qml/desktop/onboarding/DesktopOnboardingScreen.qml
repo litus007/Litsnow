@@ -526,8 +526,8 @@ FocusScope {
                             x: DesktopTokens.px(66); anchors.verticalCenter: parent.verticalCenter
                             width: sponsorButton.x - x - DesktopTokens.px(16)
                             spacing: DesktopTokens.px(2)
-                            Copy { text: qsTr("Lits now is free and open source."); color: Theme.label; font.pixelSize: DesktopTokens.px(13); font.weight: Font.ExtraBold; lineHeight: DesktopTokens.px(17) }
-                            Copy { text: qsTr("If it earns a place on your computer, you can sponsor development. No payment is collected in Lits now."); font.pixelSize: DesktopTokens.px(12); lineHeight: DesktopTokens.px(16) }
+                            Copy { text: qsTr("Litsnow is free and open source."); color: Theme.label; font.pixelSize: DesktopTokens.px(13); font.weight: Font.ExtraBold; lineHeight: DesktopTokens.px(17) }
+                            Copy { text: qsTr("If it earns a place on your computer, you can sponsor development. No payment is collected in Litsnow."); font.pixelSize: DesktopTokens.px(12); lineHeight: DesktopTokens.px(16) }
                         }
                         Action {
                             id: sponsorButton

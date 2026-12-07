@@ -57,7 +57,7 @@ DesktopSettingsButton {
         onAccepted: ShellStore.installUpdate(true)
         contentItem: Label {
             wrapMode: Text.WordWrap
-            text: qsTr("Lits now will prepare the verified update, close, replace this installation, and restart. Continue?")
+            text: qsTr("Litsnow will prepare the verified update, close, replace this installation, and restart. Continue?")
         }
     }
 }

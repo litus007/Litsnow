@@ -199,7 +199,7 @@ QtObject {
         const offset = clockSkewMs > 0
             ? qsTr("Your computer's clock is %1 ahead of GeForce NOW.").arg(amount)
             : qsTr("Your computer's clock is %1 behind GeForce NOW.").arg(amount)
-        return offset + " " + qsTr("Signing in, your library and server list need the correct time. Turn on automatic date and time in your system settings, then restart Lits now.")
+        return offset + " " + qsTr("Signing in, your library and server list need the correct time. Turn on automatic date and time in your system settings, then restart Litsnow.")
     }
     property int providerRetryAttempts: 0
     property Timer providerRetryTimer: Timer {
@@ -877,11 +877,11 @@ QtObject {
         if (sessionPersistence === "local-file")
             return qsTr("Your session tokens are saved unencrypted on disk because the OS keychain is unavailable. Anyone who can read this file can access your account.")
         if (sessionPersistence === "unavailable")
-            return qsTr("Your saved session could not be restored. Unlock your OS keychain and restart Lits now, or sign in again.")
+            return qsTr("Your saved session could not be restored. Unlock your OS keychain and restart Litsnow, or sign in again.")
         if (sessionPersistence === "memory-only")
             return qsTr("This session is memory-only and will not last after you quit.")
         if (sessionPersistence === "migration-pending")
-            return qsTr("Secure account migration is pending. Unlock your system credential store and restart Lits now.")
+            return qsTr("Secure account migration is pending. Unlock your system credential store and restart Litsnow.")
         if (authWarnings.length > 0)
             return qsTr("Account credential cleanup is pending. Your saved data has been retained for recovery.")
         return ""
@@ -1004,7 +1004,7 @@ QtObject {
             // while a decoder/transport worker is still alive is unsafe.
             root.sessionRecoveryPending = false
             root.streamState = "error"
-            root.streamMessage = qsTr("The previous native stream is still stopping. Retry after cleanup finishes, or restart Lits now.")
+            root.streamMessage = qsTr("The previous native stream is still stopping. Retry after cleanup finishes, or restart Litsnow.")
             root.lastError = root.streamMessage
         }
     }
@@ -2980,7 +2980,7 @@ QtObject {
             consoleScreenshotRequested()
             return
         }
-        const title = selectedGame && selectedGame.title ? selectedGame.title : "Lits now"
+        const title = selectedGame && selectedGame.title ? selectedGame.title : "Litsnow"
         if (!AppController.captureStreamScreenshot(title))
             acceptStreamScreenshot("")
     }
@@ -3161,7 +3161,7 @@ QtObject {
         } else if (!streamReplayEnabled || !replayBufferRequested) {
             mediaMessage = qsTr("Enable replay buffering in Recording settings before starting a session")
         } else {
-            const title = selectedGame && selectedGame.title ? selectedGame.title : "Lits now"
+            const title = selectedGame && selectedGame.title ? selectedGame.title : "Litsnow"
             mediaClipTargetRequestId = CoreClient.request("media.recording.target", {
                 gameTitle: title + "-clip"
             }, 5000)
@@ -3199,7 +3199,7 @@ QtObject {
                 || streamRecordingStopRequestId !== ""
                 || (streamRecordingAttempt && (!streamRecordingAttempt.completed || streamRecordingAttempt.awaitingMedia)))
             return
-        const title = selectedGame && selectedGame.title ? selectedGame.title : "Lits now"
+        const title = selectedGame && selectedGame.title ? selectedGame.title : "Litsnow"
         mediaRecordingTargetSessionId = streamRecordingIntentSessionId
         mediaRecordingTargetRequestId = CoreClient.request("media.recording.target", {
             gameTitle: title
@@ -4502,7 +4502,7 @@ QtObject {
                 root.bugReportRequestId = ""
                 root.reportingState = "sent"
                 root.reportingMessage = result.queued
-                    ? qsTr("The report service is unreachable. Your report will be sent the next time Lits now starts.")
+                    ? qsTr("The report service is unreachable. Your report will be sent the next time Litsnow starts.")
                     : result.reportId
                     ? qsTr("Thanks — this bug has been sent to the developer. Reference %1").arg(result.reportId)
                     : qsTr("Thanks — this bug has been sent to the developer.")

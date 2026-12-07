@@ -38,7 +38,7 @@ Column {
         DesktopSettingsRow {
             visible: Qt.platform.os === "osx"
             width: parent.width; paperStyle: true; glyph: "mouse"; title: qsTr("Pointer lock")
-            description: qsTr("Capture the mouse for unrestricted movement. Temporarily released for menus and when Lits now loses focus.")
+            description: qsTr("Capture the mouse for unrestricted movement. Temporarily released for menus and when Litsnow loses focus.")
             DesktopSettingsToggle {
                 objectName: "macPointerLockToggle"
                 checked: controlsRoot.settingsScreen.boolSetting("macPointerLockEnabled", true)

@@ -67,8 +67,8 @@ Column {
             width: parent.width
             title: qsTr("Graphics processor")
             description: GraphicsDevices.savedDeviceUnavailable
-                ? qsTr("Saved GPU unavailable; using the first GPU that can hardware-decode. Changes apply after restarting Lits now.")
-                : qsTr("Automatic uses the first GPU that can hardware-decode and lists each GPU's codecs. The same GPU decodes and displays. Changes apply after restarting Lits now.")
+                ? qsTr("Saved GPU unavailable; using the first GPU that can hardware-decode. Changes apply after restarting Litsnow.")
+                : qsTr("Automatic uses the first GPU that can hardware-decode and lists each GPU's codecs. The same GPU decodes and displays. Changes apply after restarting Litsnow.")
             glyph: "monitor"
             items: GraphicsDevices.choices
             maximumColumns: 2

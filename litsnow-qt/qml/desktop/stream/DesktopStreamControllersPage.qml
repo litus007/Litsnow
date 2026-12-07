@@ -983,7 +983,7 @@ FocusScope {
             Text {
                 visible: root.pads.length >= 4
                 width: parent.width
-                text: qsTr("Lits now reads up to four pads. A fifth pad is ignored until one disconnects.")
+                text: qsTr("Litsnow reads up to four pads. A fifth pad is ignored until one disconnects.")
                 color: DesktopTokens.textFaint
                 font.family: DesktopTokens.bodyFont; font.pixelSize: 11; font.weight: Font.DemiBold
                 wrapMode: Text.WordWrap

@@ -65,7 +65,7 @@ Column {
             objectName: "suppressAwdlWhileStreamingRow"
             width: parent.width; paperStyle: true; glyph: "globe"
             title: qsTr("Suppress AWDL while streaming")
-            description: qsTr("May reduce Wi-Fi latency spikes. Temporarily interrupts AirDrop, AirPlay, Sidecar, Universal Control and other Continuity features for all users while a stream is active. AWDL is restored when the stream ends or Lits now disconnects.")
+            description: qsTr("May reduce Wi-Fi latency spikes. Temporarily interrupts AirDrop, AirPlay, Sidecar, Universal Control and other Continuity features for all users while a stream is active. AWDL is restored when the stream ends or Litsnow disconnects.")
             DesktopSettingsToggle {
                 objectName: "suppressAwdlWhileStreamingToggle"
                 enabled: !page.awdlController.busy
@@ -104,7 +104,7 @@ Column {
         DesktopSettingsRow {
             width: parent.width; paperStyle: true; glyph: "info"
             title: qsTr("Administrator authorization")
-            description: qsTr("Installing or removing the helper requires administrator approval once. Only install it if you trust this copy of Lits now. Ad-hoc signing does not verify the publisher.")
+            description: qsTr("Installing or removing the helper requires administrator approval once. Only install it if you trust this copy of Litsnow. Ad-hoc signing does not verify the publisher.")
             showDivider: false
         }
         DesktopSettingsRow {

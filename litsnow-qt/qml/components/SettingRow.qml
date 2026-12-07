@@ -418,7 +418,7 @@ ItemDelegate {
                 Row {
                     height: 34
                     spacing: 12
-                    Text { height: 34; verticalAlignment: Text.AlignVCenter; text: root.rowData.name || qsTr("Lits now profile"); color: Theme.label; font.family: Theme.displayFont; font.pixelSize: 28; font.weight: Font.Black }
+                    Text { height: 34; verticalAlignment: Text.AlignVCenter; text: root.rowData.name || qsTr("Litsnow profile"); color: Theme.label; font.family: Theme.displayFont; font.pixelSize: 28; font.weight: Font.Black }
                     Rectangle {
                         anchors.verticalCenter: parent.verticalCenter
                         width: tierText.implicitWidth + 20; height: 24; radius: 10

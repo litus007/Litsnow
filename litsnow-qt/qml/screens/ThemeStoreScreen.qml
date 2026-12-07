@@ -32,7 +32,7 @@ FocusScope {
         if (!selectedTheme)
             return
         if (!ShellStore.ready) {
-            statusMessage = qsTr("The Lits now core is still starting")
+            statusMessage = qsTr("The Litsnow core is still starting")
             return
         }
         ShellStore.applySetting("themePack", selectedTheme.id)

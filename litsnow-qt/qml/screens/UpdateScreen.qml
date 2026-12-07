@@ -31,7 +31,7 @@ FocusScope {
             }
             Column {
                 anchors.verticalCenter: parent.verticalCenter; spacing: 4
-                Text { text: root.available ? qsTr("Update available") : qsTr("Lits now updates"); color: Theme.label; font.family: Theme.displayFont; font.pixelSize: 32; font.weight: Font.Black; font.letterSpacing: -0.3 }
+                Text { text: root.available ? qsTr("Update available") : qsTr("Litsnow updates"); color: Theme.label; font.family: Theme.displayFont; font.pixelSize: 32; font.weight: Font.Black; font.letterSpacing: -0.3 }
                 Text { text: qsTr("Installed version %1 · %2 channel").arg(root.state.currentVersion || qsTr("unknown")).arg(ShellStore.settings.updateChannel === "nightly" ? qsTr("Nightly") : qsTr("Stable")); color: Theme.textMuted; font.family: Theme.monoFont; font.pixelSize: 14; font.weight: Font.Bold; font.letterSpacing: 0.6 }
             }
         }
@@ -41,7 +41,7 @@ FocusScope {
             x: 56; width: parent.width - 112; spacing: 14
             Text {
                 width: parent.width; wrapMode: Text.WordWrap
-                text: ShellStore.updaterError || root.state.message || qsTr("Check GitHub Releases for a newer Lits now build.")
+                text: ShellStore.updaterError || root.state.message || qsTr("Check GitHub Releases for a newer Litsnow build.")
                 color: Theme.label; font.family: Theme.bodyFont; font.pixelSize: 19; font.weight: Font.DemiBold; lineHeight: 1.25
                 Accessible.role: Accessible.StaticText
                 Accessible.name: text
@@ -167,7 +167,7 @@ FocusScope {
         danger: false
         eyebrow: qsTr("Updates")
         title: root.installText
-        message: qsTr("Lits now will prepare the verified update, close, replace this installation, and restart. Continue?")
+        message: qsTr("Litsnow will prepare the verified update, close, replace this installation, and restart. Continue?")
         safeText: qsTr("Not now")
         actionText: root.installText
         safeButtonObjectName: "updateInstallCancel"

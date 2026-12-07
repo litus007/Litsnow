@@ -31,7 +31,7 @@ DesktopSettingsPanel {
     DesktopSettingsRow {
         objectName: "confirmQuitWhenIdleRow"
         width: parent.width; paperStyle: true; glyph: "close"; title: qsTr("Confirm before quitting")
-        description: qsTr("Ask before closing Lits now from the title bar · active sessions always ask"); showDivider: false
+        description: qsTr("Ask before closing Litsnow from the title bar · active sessions always ask"); showDivider: false
         DesktopSettingsToggle { checked: page.settingsScreen.boolSetting("confirmQuitWhenIdle",true); onValueChangedByUser: value => page.settingsScreen.setSetting("confirmQuitWhenIdle",value) }
     }
 }

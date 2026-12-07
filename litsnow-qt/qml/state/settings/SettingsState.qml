@@ -86,7 +86,7 @@ QtObject {
         settings.webrtcCompatibilityMode, providerIdpId, providerCode])
     readonly property string gameLanguageDescription: qsTr("Requested when the game supports it; some games require an in-game change. Applies to the next session.")
     readonly property string keyboardLayoutDescription: qsTr("Physical key mapping requested from GeForce NOW. Applies to the next session.")
-    readonly property string interfaceLanguageDescription: qsTr("Lits now interface only. Community translated through Crowdin.")
+    readonly property string interfaceLanguageDescription: qsTr("Litsnow interface only. Community translated through Crowdin.")
     readonly property string colorDescription: qsTr("Availability follows the current backend, codec and HDR output. Saved unsupported choices are preserved; launch validates the profile.")
     readonly property bool softwareDecodeRequested: {
         const backend = String(settings.nativeVideoBackend || "auto")
@@ -219,12 +219,12 @@ QtObject {
             for (const key of Object.keys(writes)) {
                 if (!ownsConfirmedSetting(key) && key !== "gameCollections")
                     reconcileSetting(key, writes[key].coupledKeys)
-                settingWriteFinished(writes[key].token, null, qsTr("The Lits now core is not ready"))
+                settingWriteFinished(writes[key].token, null, qsTr("The Litsnow core is not ready"))
             }
             for (const key of Object.keys(deferred)) {
                 if (!ownsConfirmedSetting(key) && key !== "gameCollections")
                     reconcileSetting(key, Object.keys(settingValues(key, deferred[key].value)).filter(changedKey => changedKey !== key))
-                settingWriteFinished(deferred[key].token, null, qsTr("The Lits now core is not ready"))
+                settingWriteFinished(deferred[key].token, null, qsTr("The Litsnow core is not ready"))
             }
         }
     }
@@ -564,7 +564,7 @@ QtObject {
     }
 
     // ---- Frame generation: levels, target FPS, display refresh and capability profiles ----
-    // The shell window binds the refresh rate of the screen Lits now is on; a saved
+    // The shell window binds the refresh rate of the screen Litsnow is on; a saved
     // frameGenerationDisplayHz overrides it when detection is wrong or reports 0.
     property real detectedDisplayHz: 0
     property string frameGenerationGpu: ""
@@ -836,7 +836,7 @@ QtObject {
         switch (String((verdict.reasons || {})["2"] || "")) {
         case "display":
             return display > 0
-                ? qsTr("Your %1 Hz display cannot show %2 FPS (2× of the %3 FPS stream). Lower the stream frame rate or move Lits now to a faster display.").arg(display).arg(source * 2).arg(source)
+                ? qsTr("Your %1 Hz display cannot show %2 FPS (2× of the %3 FPS stream). Lower the stream frame rate or move Litsnow to a faster display.").arg(display).arg(source * 2).arg(source)
                 : qsTr("Display refresh unknown. Set the override under Advanced.")
         case "gpu":
             return qsTr("Too slow on this GPU: %1 ms per source frame at 2×, budget %2 ms at %3 FPS.")
@@ -884,7 +884,7 @@ QtObject {
         const detected = Math.round(Number(detectedDisplayHz || 0))
         const override = Number(settings.frameGenerationDisplayHz || 0)
         if (override > 0)
-            return qsTr("Override: %1 Hz (detected %2 Hz). Auto uses the display Lits now is on.").arg(override).arg(detected)
+            return qsTr("Override: %1 Hz (detected %2 Hz). Auto uses the display Litsnow is on.").arg(override).arg(detected)
         return detected > 0
             ? qsTr("Auto: %1 Hz detected on the current display. Only override this when detection is wrong.").arg(detected)
             : qsTr("Display refresh could not be detected. Choose it so the pacer can schedule frames.")
@@ -1152,7 +1152,7 @@ QtObject {
             consoleSurfaceDesiredValue = previous
             applySetting("launchInConsoleMode", previous)
             root.consoleSurfaceRequested(previous)
-            consoleSurfaceError = qsTr("Console mode could not be saved because the Lits now core is not ready. The previous mode was restored.")
+            consoleSurfaceError = qsTr("Console mode could not be saved because the Litsnow core is not ready. The previous mode was restored.")
             errorReported(consoleSurfaceError)
             accessibilityAnnounced(lastError)
             return ""
@@ -1189,7 +1189,7 @@ QtObject {
         if (!ready) {
             if (!ownsConfirmedSetting(key) && Object.prototype.hasOwnProperty.call(confirmedSettings, key))
                 reconcileSetting(key, Object.keys(settingValues(key, value)).filter(changedKey => changedKey !== key))
-            errorReported(qsTr("The Lits now core is not ready"))
+            errorReported(qsTr("The Litsnow core is not ready"))
             return ""
         }
         if (resetting) {
@@ -1216,7 +1216,7 @@ QtObject {
             return ""
         shortcutUpdateError = ""
         if (!ready) {
-            shortcutUpdateError = qsTr("The Lits now core is not ready")
+            shortcutUpdateError = qsTr("The Litsnow core is not ready")
             return ""
         }
         shortcutUpdateRequestId = coreClient.request("settings.shortcuts.update", {bindings: bindings}, 15000)
@@ -1228,7 +1228,7 @@ QtObject {
 
     function resetSettings() {
         if (!ready) {
-            errorReported(qsTr("The Lits now core is not ready"))
+            errorReported(qsTr("The Litsnow core is not ready"))
             return
         }
         if (resetting) return

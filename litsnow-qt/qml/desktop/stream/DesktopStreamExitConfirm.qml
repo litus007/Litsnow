@@ -21,7 +21,7 @@ FocusScope {
     focus: opened
     MotionProgress { id: reveal; shown: root.opened }
     Accessible.role: Accessible.Dialog
-    Accessible.name: root.quittingApplication ? qsTr("Quit Lits now confirmation")
+    Accessible.name: root.quittingApplication ? qsTr("Quit Litsnow confirmation")
         : root.switchingAccount ? qsTr("Switch account confirmation") : qsTr("End cloud session confirmation")
 
     signal cancelRequested()
@@ -73,7 +73,7 @@ FocusScope {
                 width: parent.width
                 topPadding: 10
                 elide: Text.ElideRight
-                text: root.quittingApplication ? qsTr("Quit Lits now?")
+                text: root.quittingApplication ? qsTr("Quit Litsnow?")
                     : root.switchingAccount ? qsTr("Switch to %1?").arg(root.switchTargetName)
                     : qsTr("End this cloud session?")
                 color: root.onDarkTitle
@@ -89,7 +89,7 @@ FocusScope {
                 elide: Text.ElideRight
                 maximumLineCount: 3
                 text: root.quittingApplication && !root.endingSessionOnQuit
-                    ? qsTr("Lits now will close and disconnect from any active cloud session.")
+                    ? qsTr("Litsnow will close and disconnect from any active cloud session.")
                     : root.switchingAccount
                     ? (root.sessionTitle !== ""
                         ? qsTr("%1 will close on the remote rig. This session cannot be resumed after it ends.").arg(root.sessionTitle)
@@ -113,7 +113,7 @@ FocusScope {
                     id: keepPlayingButton
                     objectName: root.quittingApplication ? "quitConfirmKeepOpen"
                         : root.switchingAccount ? "accountSwitchKeepPlaying" : "streamExitKeepPlaying"
-                    text: root.quittingApplication ? qsTr("Keep Lits now open")
+                    text: root.quittingApplication ? qsTr("Keep Litsnow open")
                         : AppController.route === "inserting" ? qsTr("Keep waiting") : qsTr("Keep playing")
                     shortcutText: qsTr("Esc")
                     primary: true
@@ -124,7 +124,7 @@ FocusScope {
                     id: endButton
                     objectName: root.quittingApplication ? "quitConfirmQuit"
                         : root.switchingAccount ? "accountSwitchEndSession" : "streamExitEndSession"
-                    text: root.quittingApplication ? qsTr("Quit Lits now")
+                    text: root.quittingApplication ? qsTr("Quit Litsnow")
                         : root.switchingAccount ? qsTr("End and switch") : qsTr("End session")
                     shortcutText: qsTr("Enter")
                     danger: true

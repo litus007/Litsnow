@@ -77,11 +77,11 @@ FocusScope {
             width: parent.width
             wrapMode: Text.WordWrap
             text: root.connected
-                  ? qsTr("Signed in as %1. Your NVIDIA password never passes through Lits now.").arg(ShellStore.authSession.user.displayName)
+                  ? qsTr("Signed in as %1. Your NVIDIA password never passes through Litsnow.").arg(ShellStore.authSession.user.displayName)
                   : ShellStore.providerDiscoveryDegraded
                       ? ShellStore.providers.length ? qsTr("Provider discovery is unavailable. Known providers are shown.")
                           : qsTr("No providers are available. Refresh to try again.")
-                  : qsTr("Lits now connects to your GeForce NOW account without storing your NVIDIA password. Sign in from your phone, then come straight back to the controller.")
+                  : qsTr("Litsnow connects to your GeForce NOW account without storing your NVIDIA password. Sign in from your phone, then come straight back to the controller.")
             color: Qt.rgba(Theme.label.r, Theme.label.g, Theme.label.b, 0.76)
             font.family: Theme.bodyFont
             font.pixelSize: 21
@@ -164,7 +164,7 @@ FocusScope {
             Text {
                 width: Math.min(640, loginControls.width) - 22
                 text: ShellStore.authState === "error" ? ShellStore.authMessage
-                      : ShellStore.authMessage || (ShellStore.ready ? qsTr("No password is entered in Lits now") : qsTr("Starting the secure Lits now core…"))
+                      : ShellStore.authMessage || (ShellStore.ready ? qsTr("No password is entered in Litsnow") : qsTr("Starting the secure Litsnow core…"))
                 color: ShellStore.authState === "error" ? Theme.coral : Theme.textMuted
                 elide: Text.ElideRight
                 font.family: Theme.bodyFont
@@ -246,7 +246,7 @@ FocusScope {
         }
     }
 
-    AppChrome { anchors.fill: parent; title: qsTr("Welcome to Lits now"); currentRoute: "home"; bottomVisible: false }
+    AppChrome { anchors.fill: parent; title: qsTr("Welcome to Litsnow"); currentRoute: "home"; bottomVisible: false }
 
     ConsoleChoiceSheet {
         id: providerSheet
@@ -268,7 +268,7 @@ FocusScope {
         opened: root.signOutOpen
         eyebrow: qsTr("Sign out")
         title: qsTr("Sign out of NVIDIA?")
-        message: qsTr("Lits now removes the NVIDIA token from this PC. My games stay.")
+        message: qsTr("Litsnow removes the NVIDIA token from this PC. My games stay.")
         safeText: qsTr("Stay signed in")
         actionText: qsTr("Sign out")
         onSafeRequested: root.closeSignOut()

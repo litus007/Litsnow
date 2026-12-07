@@ -12,7 +12,7 @@ FocusScope {
     onOpenedChanged: if (opened) Qt.callLater(root.restoreFocus)
     MotionProgress { id: reveal; shown: root.opened }
     Accessible.role: Accessible.Dialog
-    Accessible.name: qsTr("Help fix Lits now faster")
+    Accessible.name: qsTr("Help fix Litsnow faster")
 
     readonly property var items: [
         qsTr("Your GeForce NOW username, or your account e-mail if you have no username, and your provider"),
@@ -111,7 +111,7 @@ FocusScope {
                 }
                 Text {
                     width: parent.width
-                    text: qsTr("Help fix Lits now faster")
+                    text: qsTr("Help fix Litsnow faster")
                     color: DesktopTokens.text
                     font.family: DesktopTokens.displayFont
                     font.pixelSize: DesktopTokens.titleSize
@@ -120,7 +120,7 @@ FocusScope {
                 }
                 Text {
                     width: parent.width
-                    text: qsTr("Lits now is still experimental, so usage & bug reports are on by default. Usage statistics show what works, and when something breaks, a report goes straight to the developer.")
+                    text: qsTr("Litsnow is still experimental, so usage & bug reports are on by default. Usage statistics show what works, and when something breaks, a report goes straight to the developer.")
                     color: DesktopTokens.textBody
                     font.family: DesktopTokens.bodyFont
                     font.pixelSize: DesktopTokens.bodySize

@@ -6,7 +6,7 @@ import Litsnow
 ApplicationWindow {
     id: window
     // Frame-generation pacing and the capability test need the refresh rate of the
-    // display Lits now is on; SettingsState owns the override logic.
+    // display Litsnow is on; SettingsState owns the override logic.
     Binding {
         target: ShellStore.settingsOwnerState
         property: "detectedDisplayHz"
@@ -20,7 +20,7 @@ ApplicationWindow {
     visible: true
     visibility: ApplicationWindow.Windowed
     color: "black"
-    title: qsTr("Lits now")
+    title: qsTr("Litsnow")
     WindowTheme {
         id: windowTheme
         targetWindow: window
@@ -1133,21 +1133,21 @@ ApplicationWindow {
             panelInset: endingSession && !waitingForSession ? 48 : 0
             eyebrow: quittingApplication ? qsTr("QUIT") : switchingAccount ? qsTr("END SESSION TO SWITCH") : endingSession
                 ? (waitingForSession ? qsTr("LEAVE QUEUE") : qsTr("END SESSION")) : qsTr("UPDATE")
-            title: quittingApplication ? qsTr("Quit Lits now?")
+            title: quittingApplication ? qsTr("Quit Litsnow?")
                 : switchingAccount ? qsTr("Switch to %1?").arg(switchTargetName) : endingSession
                 ? (waitingForSession ? qsTr("Leave this session request?") : qsTr("End this session?"))
                 : qsTr("Update could not be completed")
             message: quittingApplication && !window.sessionQuitPending
-                ? qsTr("Lits now will close and disconnect from any active cloud session.")
+                ? qsTr("Litsnow will close and disconnect from any active cloud session.")
                 : switchingAccount || quittingApplication
                 ? qsTr("Your game will close on the remote rig. This session cannot be resumed after it ends.")
                 : endingSession
                 ? (waitingForSession ? qsTr("Your session request will be cancelled and you will leave the queue.")
                     : qsTr("Your game will close on the remote rig. Unsaved progress may be lost. This session cannot be resumed after it ends."))
                 : ShellStore.updaterFailureMessage
-            safeText: quittingApplication ? qsTr("Keep Lits now open") : endingSession
+            safeText: quittingApplication ? qsTr("Keep Litsnow open") : endingSession
                 ? (waitingForSession ? qsTr("Keep waiting") : qsTr("Keep playing")) : qsTr("Close")
-            actionText: quittingApplication ? qsTr("Quit Lits now") : switchingAccount ? qsTr("End and switch") : endingSession
+            actionText: quittingApplication ? qsTr("Quit Litsnow") : switchingAccount ? qsTr("End and switch") : endingSession
                 ? (waitingForSession ? qsTr("Cancel session") : qsTr("End session")) : ""
             danger: quittingApplication || endingSession
             safeButtonObjectName: quittingApplication ? "quitConfirmKeepOpen" : endingSession
@@ -1279,7 +1279,7 @@ ApplicationWindow {
         width: 1
         height: 1
         opacity: 0.01
-        Accessible.name: qsTr("Lits now status")
+        Accessible.name: qsTr("Litsnow status")
         Accessible.role: Accessible.StaticText
 
         function routeName(route) {

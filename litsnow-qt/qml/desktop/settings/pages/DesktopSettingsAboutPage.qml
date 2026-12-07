@@ -19,7 +19,7 @@ Column {
             width: parent.width; paperStyle: true; showDivider: false
             leadingIcon: "qrc:/qt/qml/Litsnow/res/brand/litsnow-mark.png"
             leadingIconWidth: DesktopTokens.px(30)
-            title: "Lits now " + String(ShellStore.updaterState.currentVersion || qsTr("unknown"))
+            title: "Litsnow " + String(ShellStore.updaterState.currentVersion || qsTr("unknown"))
             description: String(ShellStore.updaterState.message || ShellStore.updaterState.status || qsTr("idle"))
             DesktopSettingsButton {
                 objectName: "aboutOpenUpdates"
@@ -52,7 +52,7 @@ Column {
         DesktopSettingsSection { text: qsTr("LEGAL") }
         DesktopSettingsRow {
             width: parent.width; paperStyle: true; glyph: "info"; title: qsTr("Independent client")
-            description: qsTr("Lits now is not affiliated with, endorsed by or supported by NVIDIA. GeForce NOW is a trademark of NVIDIA Corporation. You bring your own account and subscription.")
+            description: qsTr("Litsnow is not affiliated with, endorsed by or supported by NVIDIA. GeForce NOW is a trademark of NVIDIA Corporation. You bring your own account and subscription.")
             showDivider: false
         }
     }
@@ -65,7 +65,7 @@ Column {
             description: ShellStore.onboardingReplayError || (ShellStore.activeSession || ShellStore.streamBusy
                 || ["idle", "error"].indexOf(ShellStore.streamState) < 0
                 ? qsTr("End your streaming session before replaying setup.")
-                : qsTr("Restart Lits now and walk through setup again. Your preferences are kept."))
+                : qsTr("Restart Litsnow and walk through setup again. Your preferences are kept."))
             showDivider: false
             DesktopSettingsButton {
                 objectName: "replayOnboardingButton"
@@ -80,7 +80,7 @@ Column {
         width: parent.width; paperStyle: true
         DesktopSettingsRow {
             width: parent.width; paperStyle: true; glyph: "sliders"; title: qsTr("Reset all settings")
-            description: page.confirmReset ? qsTr("This resets all Lits now preferences. Continue?") : qsTr("Restore Lits now preferences to their defaults")
+            description: page.confirmReset ? qsTr("This resets all Litsnow preferences. Continue?") : qsTr("Restore Litsnow preferences to their defaults")
             showDivider: false
             DesktopSettingsButton { visible: page.confirmReset; text: qsTr("Cancel"); onClicked: page.confirmReset = false }
             DesktopSettingsButton { text: page.confirmReset ? qsTr("Confirm reset") : qsTr("Reset"); danger: true; onClicked: { if (page.confirmReset) { ShellStore.resetSettings(); page.confirmReset = false } else page.confirmReset = true } }
@@ -116,7 +116,7 @@ Column {
         contentItem: Text {
             id: replayCopy
             width: replayConfirmation.contentWidth
-            text: qsTr("Lits now will restart to show the introduction and setup steps. Your saved preferences and account will not be reset.")
+            text: qsTr("Litsnow will restart to show the introduction and setup steps. Your saved preferences and account will not be reset.")
             color: Theme.textMuted
             font.family: Theme.bodyFont
             font.pixelSize: DesktopTokens.bodySize

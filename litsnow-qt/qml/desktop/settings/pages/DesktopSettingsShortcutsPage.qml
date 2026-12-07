@@ -25,7 +25,7 @@ Column {
         {h: qsTr("IN STREAM"), rows: [{l: qsTr("Session menu"), k: "Ctrl+G", locked: true}]},
         {h: qsTr("APP"), rows: [{l: qsTr("Command palette"), k: "Ctrl  K"}, {l: qsTr("Search this page"), k: "/"},
             {l: qsTr("Collapse or expand the sidebar"), k: "Ctrl  B"}, {l: qsTr("Switch to console mode"), k: "F10"},
-            {l: qsTr("Settings"), k: "Ctrl  ,"}, {l: qsTr("Quit Lits now"), k: "Ctrl  Q"}]},
+            {l: qsTr("Settings"), k: "Ctrl  ,"}, {l: qsTr("Quit Litsnow"), k: "Ctrl  Q"}]},
         {h: qsTr("LIBRARY AND STORE"), rows: [{l: qsTr("Move through covers"), k: "Arrows"}, {l: qsTr("Play or resume"), k: "Enter"},
             {l: qsTr("Game details"), k: "Space"}, {l: qsTr("Toggle favourite"), k: "F"}, {l: qsTr("Context menu"), k: "Shift  F10"}]},
         {h: qsTr("GAMEPAD · CONSOLE MODE"), rows: [{l: qsTr("Select · back"), k: "A · B", gamepad: true},
