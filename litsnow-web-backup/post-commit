@@ -1,0 +1,8 @@
+#!/bin/sh
+# Installed by install-hook.cmd: keep litsnow-web-backup/litsnow-web.bundle in
+# sync after every commit so wiping .work cannot lose the web client work.
+root="$(git rev-parse --show-toplevel 2>/dev/null)" || exit 0
+[ -n "$root" ] || exit 0
+sh "$root/../../litsnow-web-backup/refresh.sh" ||
+	echo "warning: could not refresh litsnow-web-backup/litsnow-web.bundle" >&2
+exit 0
