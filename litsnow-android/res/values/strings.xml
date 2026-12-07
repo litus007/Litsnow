@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Litsnow</string>
+    <!-- Default origin; the in-app dialog overrides it and is remembered afterwards. -->
+    <string name="app_url">https://litsnow-web.onrender.com</string>
+    <string name="server_dialog_title">Servidor</string>
+    <string name="server_dialog_message">Indica l\'adreça del client web de Litsnow. S\'accepta http:// o https://; si no poses cap esquema, s\'afegeix https://.</string>
+    <string name="server_save">Desa</string>
+    <string name="server_cancel">Cancel·la</string>
+    <string name="server_exit">Surt</string>
+    <string name="server_invalid">L\'adreça no és vàlida. Ha de tenir un amfitrió, per exemple https://litsnow-web.onrender.com.</string>
+    <string name="server_changed">Servidor desat.</string>
+    <string name="server_unreachable">No s\'ha pogut carregar el servidor. Comprova l\'adreça (torna enrere per editar-la) o espera uns segons si el servei estava adormit.</string>
+</resources>

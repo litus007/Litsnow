@@ -71,3 +71,9 @@ native/litsnow-streamer/vendor/**/.cargo-ok
 
 # Session scratch (translation lots, helper scripts)
 /.work/
+
+# Personal Android shell build outputs
+/litsnow-android/build/
+/litsnow-android/*.apk
+/litsnow-android/*.apk.idsig
+/litsnow-android/*.keystore
