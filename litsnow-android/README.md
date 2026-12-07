@@ -6,10 +6,11 @@ botiga i no inclou cap dependència d'AndroidX ni Gradle. L'APK fa uns 38 KB.
 
 ## Què fa
 
-- Carrega l'origen configurat i recorda l'adreça entre arrencaments.
-- **Primer arrencament**: demana la URL del servidor; si cancel·les, es tanca.
-- **Canviar la URL després**: prem enrere quan la web ja no pot retrocedir més i
-  surt el diàleg «Servidor» (amb un botó **Surt**). No cal reinstal·lar res.
+- Arrenca directament al client desplegat a `https://litsnow-web.onrender.com`,
+  que va inclòs a l'APK: no cal configurar res el primer cop.
+- **Canviar la URL**: prem el botó **⚙** de la cantonada inferior dreta, o
+  enrere quan la web ja no pot retrocedir més i surt el diàleg «Servidor».
+  L'adreça queda desada entre arrençaments; no cal reinstal·lar res.
 - Accepta `http://` i `https://`; si no poses esquema s'hi afegeix `https://`, i
   només es desa l'origen (sense camí).
 - Avisa amb un toast si el servidor no respon (el pla gratuït de Render s'adorm).
@@ -46,13 +47,13 @@ aplicació.
 
 ## Canviar la URL del servidor
 
-1. Obre Litsnow; al primer arrencament surt el diàleg «Servidor».
-2. Escriu l'origen, per exemple `https://litsnow-web.onrender.com` (o
-   `http://192.168.1.50:3210` per a un servidor de la teva xarxa).
-3. **Desa**: la pàgina es recarrega a l'instant.
+1. Obre Litsnow: entra sol al client de Render.
+2. Prem el botó **⚙** de la cantonada inferior dreta i surt el diàleg «Servidor».
+3. Escriu l'origen, per exemple `http://192.168.1.50:3210` per a un servidor de
+   la teva xarxa.
+4. **Desa**: la pàgina es recarrega a l'instant i l'adreça queda desada.
 
-Més endavant: prem **enrere** fins que la web ja no retrocedeixi (o al primer
-arrencament), i torna a sortir el diàleg per editar-la.
+També pots obrir el diàleg prement **enrere** quan la web ja no retrocedeix.
 
 ## Limitacions conegudes
 

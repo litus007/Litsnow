@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Litsnow</string>
-    <!-- Default origin; the in-app dialog overrides it and is remembered afterwards. -->
+    <!-- Default origin, opened straight away; the gear button overrides it and it is remembered. -->
     <string name="app_url">https://litsnow-web.onrender.com</string>
+    <string name="server_button">Canvia el servidor</string>
     <string name="server_dialog_title">Servidor</string>
-    <string name="server_dialog_message">Indica l\'adreça del client web de Litsnow. S\'accepta http:// o https://; si no poses cap esquema, s\'afegeix https://.</string>
+    <string name="server_dialog_message">Indica l\'adreça del client web de Litsnow. S\'accepta http:// o https://; si no poses cap esquema, s\'afegeix https://. Per tornar a aquest diàleg, prem el botó \u2699 de la cantonada.</string>
     <string name="server_save">Desa</string>
     <string name="server_cancel">Cancel·la</string>
     <string name="server_exit">Surt</string>

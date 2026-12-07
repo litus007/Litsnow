@@ -10,7 +10,9 @@ import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.graphics.drawable.GradientDrawable;
 import android.text.InputType;
+import android.view.Gravity;
 import android.view.View;
 import android.view.WindowManager;
 import android.webkit.PermissionRequest;
@@ -22,6 +24,7 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.EditText;
 import android.widget.FrameLayout;
+import android.widget.TextView;
 import android.widget.Toast;
 
 /** Full-screen WebView shell around the hosted Litsnow web client (personal sideload build). */
@@ -41,7 +44,13 @@ public class MainActivity extends Activity {
         preferences = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
 
         webView = new WebView(this);
-        setContentView(webView);
+
+        FrameLayout root = new FrameLayout(this);
+        root.addView(webView, new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.MATCH_PARENT));
+        root.addView(buildServerButton(), buildServerButtonParams());
+        setContentView(root);
 
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);
@@ -98,12 +107,43 @@ public class MainActivity extends Activity {
 
         applyImmersiveMode();
 
-        String savedUrl = preferences.getString(KEY_SERVER_URL, "");
-        if (savedUrl == null || savedUrl.length() == 0) {
-            showServerDialog(true, false);
-        } else {
-            webView.loadUrl(savedUrl);
-        }
+        // Straight into the client: the compiled-in origin is used until one is saved.
+        webView.loadUrl(configuredUrl());
+    }
+
+    /** Small overlay button that opens the server settings from anywhere in the app. */
+    private View buildServerButton() {
+        TextView button = new TextView(this);
+        button.setText("\u2699");
+        button.setTextSize(20);
+        button.setTextColor(0xFFFFFFFF);
+        button.setGravity(Gravity.CENTER);
+        button.setAlpha(0.55f);
+        button.setContentDescription(getString(R.string.server_button));
+        button.setClickable(true);
+        button.setFocusable(true);
+
+        float density = getResources().getDisplayMetrics().density;
+        GradientDrawable background = new GradientDrawable();
+        background.setColor(0x99000000);
+        background.setCornerRadius(20 * density);
+        button.setBackground(background);
+        button.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                showServerDialog(true);
+            }
+        });
+        return button;
+    }
+
+    private FrameLayout.LayoutParams buildServerButtonParams() {
+        int size = (int) (40 * getResources().getDisplayMetrics().density);
+        int margin = (int) (8 * getResources().getDisplayMetrics().density);
+        FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(size, size);
+        params.gravity = Gravity.BOTTOM | Gravity.END;
+        params.setMargins(margin, margin, margin, margin);
+        return params;
     }
 
     /** Saved server address, falling back to the value compiled into the APK. */
@@ -116,10 +156,9 @@ public class MainActivity extends Activity {
     }
 
     /**
-     * @param firstRun true when nothing is stored yet, so cancelling must leave the app.
-     * @param offerExit true to offer an explicit way out from the browser root.
+     * @param offerExit true to offer an explicit way out of the app.
      */
-    private void showServerDialog(boolean firstRun, boolean offerExit) {
+    private void showServerDialog(boolean offerExit) {
         if (serverDialog != null && serverDialog.isShowing()) {
             return;
         }
@@ -141,20 +180,18 @@ public class MainActivity extends Activity {
                 .setTitle(R.string.server_dialog_title)
                 .setMessage(R.string.server_dialog_message)
                 .setView(container)
-                .setCancelable(!firstRun)
+                .setCancelable(true)
                 .setPositiveButton(R.string.server_save, new DialogInterface.OnClickListener() {
                     @Override
                     public void onClick(DialogInterface dialog, int which) {
                         applyServerUrl(input.getText().toString());
                     }
                 })
-                .setNegativeButton(firstRun ? R.string.server_exit : R.string.server_cancel,
+                .setNegativeButton(R.string.server_cancel,
                         new DialogInterface.OnClickListener() {
                             @Override
                             public void onClick(DialogInterface dialog, int which) {
-                                if (firstRun) {
-                                    finish();
-                                }
+                                // Nothing to undo: the page keeps running with its origin.
                             }
                         });
 
@@ -198,7 +235,7 @@ public class MainActivity extends Activity {
 
     private void toastAndReopen() {
         Toast.makeText(this, R.string.server_invalid, Toast.LENGTH_LONG).show();
-        showServerDialog(false, false);
+        showServerDialog(false);
     }
 
     private void applyImmersiveMode() {
@@ -226,7 +263,7 @@ public class MainActivity extends Activity {
             return;
         }
         // At the browser root, back opens the server settings instead of closing blindly.
-        showServerDialog(false, true);
+        showServerDialog(true);
     }
 
     @Override
